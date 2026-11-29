@@ -3,6 +3,7 @@ const ctCache=new Map();
 function correctTile(tx,ty){const key=tx+','+ty;let pr=ctCache.get(key);if(pr)return pr;
  pr=(async()=>{const lonW=fx2lon(tx),lonE=fx2lon(tx+1),latN=fy2lat(ty),latS=fy2lat(ty+1);
   await demBox(latS-.006,latN+.006,lonW-.009,lonE+.009);const Ls=await layersOf(tx,ty);
+  const tq=Date.now();PROF.x_ctn=(PROF.x_ctn||0)+1;
   const W=G+1,raw=new Float32Array(W*W);for(let r=0;r<=G;r++)for(let c=0;c<=G;c++)raw[r*W+c]=rawL(tx*G+c,ty*G+r);
   const mask=new Uint8Array(W*W),wm=new Uint8Array(W*W),lvl=new Float32Array(W*W);
   const raster=(L,F,cb,pre)=>{const s=G/L.extent;for(const P of polyGroups(rings(F.geom))){const o=P.o.map(q=>[q[0]*s,q[1]*s]),poly={o,h:P.h.map(h=>h.map(q=>[q[0]*s,q[1]*s]))};
@@ -32,5 +33,15 @@ function correctTile(tx,ty){const key=tx+','+ty;let pr=ctCache.get(key);if(pr)re
     const dh=h[i]-road;h[i]=d<=3?road:road+Math.max(-(d-3)*.5,Math.min((d-3)*.4,dh));}}
   // a korrigált rács csempénként, tömbben tárolva (Map-bejegyzések helyett: töredék memória, iPhone-on nem fogy el)
   CTG.set(tx*100000+ty,h);if(CTG.size>(LOWMEM?16:40))CTG.delete(CTG.keys().next().value);
-  return{h,wm};})();
+  PROF.x_ct=(PROF.x_ct||0)+Date.now()-tq;return{h,wm};})();
  ctCache.set(key,pr);pr.catch(()=>ctCache.delete(key));if(ctCache.size>(LOWMEM?12:30))ctCache.delete(ctCache.keys().next().value);return pr;}
+
+/* csak a vízfelület-maszk (hidakhoz, alagutakhoz): ugyanaz a raszterezés, mint a correctTile-ban, de a drága domborzatjavítás nélkül; a messzi csempéket nem kell teljesen feldolgozni */
+const wmCache=new Map();
+function waterMaskTile(tx,ty){const key=tx+','+ty;const c=ctCache.get(key);if(c)return c.then(r=>({wm:r&&r.wm}));let pr=wmCache.get(key);if(pr)return pr;
+ pr=(async()=>{const Ls=await layersOf(tx,ty);const W=G+1,wm=new Uint8Array(W*W);
+  if(Ls.water){const L=Ls.water,s=G/L.extent;for(const F of L.feats){if(F.type!==3)continue;for(const P of polyGroups(rings(F.geom))){const o=P.o.map(q=>[q[0]*s,q[1]*s]),poly={o,h:P.h.map(h=>h.map(q=>[q[0]*s,q[1]*s]))};
+   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of o){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);}
+   for(let r=Math.max(0,Math.ceil(y0));r<=Math.min(G,Math.floor(y1));r++)for(let c2=Math.max(0,Math.ceil(x0));c2<=Math.min(G,Math.floor(x1));c2++)if(pip(c2,r,poly))wm[r*W+c2]=1;}}}
+  return{wm};})();
+ wmCache.set(key,pr);pr.catch(()=>wmCache.delete(key));if(wmCache.size>(LOWMEM?24:80))wmCache.delete(wmCache.keys().next().value);return pr;}

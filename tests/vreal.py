@@ -1,10 +1,33 @@
 import os,sys,json,math
 from v2 import cdn,osrm,nomi,sync_playwright
+
+# ---- rögzített tesztadat: a térkép-, domborzat- és részletadat-kéréseket lemezről szolgáljuk ki (ha még nincs, egyszer letöltjük és elmentjük),
+# így két futás ugyanazt az adatot látja; VJ_LIVE=1 kikapcsolja. Hálózati hiba is rögzül (502), hogy az is ismétlődjön.
+import hashlib
+FROZEN=os.environ.get('VJ_CACHE','/home/claude/vjcache')
+_FH=('tiles.openfreemap.org','s3.amazonaws.com/elevation-tiles-prod','overpass','tiles.mapillary.com','graph.mapillary.com')
+def _frozen_match(url): return any(h in url for h in _FH)
+def _frozen(route):
+    rq=route.request;key=hashlib.sha1((rq.method+' '+rq.url+' '+(rq.post_data or '')).encode()).hexdigest()
+    os.makedirs(FROZEN,exist_ok=True);fb=os.path.join(FROZEN,key+'.bin');fj=os.path.join(FROZEN,key+'.json')
+    if os.path.exists(fj):
+        m=json.load(open(fj));route.fulfill(status=m['status'],headers=m['headers'],body=open(fb,'rb').read());return
+    try:
+        r=route.fetch(timeout=60000);body=r.body();st=r.status;hd={k:v for k,v in r.headers.items() if k.lower() in ('content-type','content-encoding')}
+        if 'content-encoding' in hd: hd.pop('content-encoding')
+    except Exception as e:
+        st,body,hd=502,b'',{}
+    if st>=500 and 'overpass' not in rq.url:
+        route.fulfill(status=st,headers=hd,body=body);return
+    hd['access-control-allow-origin']='*'
+    open(fb,'wb').write(body);json.dump({'status':st,'headers':hd,'url':rq.url[:200]},open(fj,'w'))
+    route.fulfill(status=st,headers=hd,body=body)
 def setup_real(p,lat=None,lon=None):
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome',proxy={'server':os.environ['HTTPS_PROXY']},args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     ctx=br.new_context(viewport={'width':844,'height':390},is_mobile=True,has_touch=True,device_scale_factor=3) if os.environ.get('MOBILE') else br.new_context(viewport={'width':1280,'height':720},ignore_https_errors=False)
     ctx.route('https://cdn.jsdelivr.net/**',cdn);ctx.route('https://unpkg.com/**',cdn)
     ctx.route('https://router.project-osrm.org/**',osrm);ctx.route('https://nominatim.openstreetmap.org/**',nomi)
+    if os.environ.get('VJ_LIVE')!='1':ctx.route(_frozen_match,_frozen)
     pg=ctx.new_page();logs=[]
     pg.on('console',lambda m: logs.append(f'{m.type}: {m.text}'));pg.on('pageerror',lambda e: logs.append(f'PAGEERROR: {e}'))
     pg.on('worker',lambda wk: wk.on('console',lambda m: logs.append('W '+m.text)))

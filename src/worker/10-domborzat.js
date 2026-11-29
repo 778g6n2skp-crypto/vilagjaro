@@ -13,7 +13,8 @@ async function pngRGB(B){if(typeof DecompressionStream==='undefined')return null
   for(let x=0;x<W;x++){out[(y*W+x)*3]=cur[x*bpp];out[(y*W+x)*3+1]=cur[x*bpp+1];out[(y*W+x)*3+2]=cur[x*bpp+2];}prev.set(cur);}
  return out;}
 // adathibák (üres foltok, -8000 m-es tüskék) kiszűrése: a pont jóval többet tér el a 9×9-es keret mediánjától, mint amennyit a környék meredeksége indokol → keret-medián (foltoknál kívülről befelé, több körben)
-function despike(h){const RX=new Int8Array(32),RY=new Int8Array(32);let nr=0;for(let d=-4;d<=4;d++){RX[nr]=d;RY[nr++]=-4;RX[nr]=d;RY[nr++]=4;if(d>-4&&d<4){RX[nr]=-4;RY[nr++]=d;RX[nr]=4;RY[nr++]=d;}}
+function despike(h){const tq1=Date.now();try{return despike0(h);}finally{PROF.x_despike=(PROF.x_despike||0)+Date.now()-tq1;}}
+function despike0(h){const RX=new Int8Array(32),RY=new Int8Array(32);let nr=0;for(let d=-4;d<=4;d++){RX[nr]=d;RY[nr++]=-4;RX[nr]=d;RY[nr++]=4;if(d>-4&&d<4){RX[nr]=-4;RY[nr++]=d;RX[nr]=4;RY[nr++]=d;}}
  const v=new Float32Array(nr),w=new Float32Array(nr),P8=new Float32Array(8);let tot=0;
  for(let it=0;it<6;it++){const fix=[];
   for(let y=0;y<256;y++){const y0=y<4?0:y-4,y1=y>251?255:y+4;for(let x=0;x<256;x++){const c=h[y*256+x],x0=x<4?0:x-4,x1=x>251?255:x+4;
@@ -25,7 +26,7 @@ function despike(h){const RX=new Int8Array(32),RY=new Int8Array(32);let nr=0;for
 function loadDem(x,y){const k=x+'/'+y;let p=tilesP.get(k);if(p)return p;
  p=(async()=>{for(let a=0;a<3;a++){try{
   const r=await fetch('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+DZ+'/'+x+'/'+y+'.png');if(!r.ok)throw 0;
-  const buf=new Uint8Array(await r.arrayBuffer());let px=null;try{px=await pngRGB(buf);}catch(e){px=null;}DEMDEC=px?'saját PNG-dekóder':'vászon';
+  const buf=new Uint8Array(await r.arrayBuffer());let px=null;const tq0=Date.now();try{px=await pngRGB(buf);}catch(e){px=null;}PROF.x_png=(PROF.x_png||0)+Date.now()-tq0;PROF.x_pngn=(PROF.x_pngn||0)+1;DEMDEC=px?'saját PNG-dekóder':'vászon';
   if(!px){// tartalék: vászon, színkezelés nélkül (Safari különben „szépíti” a színeket, és elcsúsznak a magasságok)
    const bm=await createImageBitmap(new Blob([buf],{type:'image/png'}),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true,colorSpace:'srgb'});
    g.drawImage(bm,0,0);const d=g.getImageData(0,0,256,256).data;px=new Uint8Array(65536*3);for(let i=0;i<65536;i++){px[i*3]=d[i*4];px[i*3+1]=d[i*4+1];px[i*3+2]=d[i*4+2];}}

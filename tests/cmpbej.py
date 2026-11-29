@@ -16,11 +16,14 @@ def load(d, pl):
 
 
 A, B = sys.argv[1], sys.argv[2]
-print(f"{'hely':18} {'hiba/km':>13} " + ' '.join(f'{t[:7]:>9}' for t in ORDER))
-ta = tb = ka = kb = 0
+# minőségi küszöb (elfogadva 2026-11-29): legfeljebb 1 hibahely/km, borulás és elakadás nincs
+def kuszob(km, c): return sum(c.values()) / km <= 1 and c['borulás'] == 0 and c['elakadás'] == 0
+print(f"{'hely':18} {'hiba/km':>13} " + ' '.join(f'{t[:7]:>9}' for t in ORDER) + '  küszöb')
+ta = tb = ka = kb = 0; ok = np = 0
 for pl in places:
     a, b = load(A, pl), load(B, pl)
     if not a or not b: continue
+    np += 1; ok += kuszob(*b)
     na, nb = sum(a[1].values()), sum(b[1].values()); ta += na; tb += nb; ka += a[0]; kb += b[0]
-    print(f"{pl:18} {na / a[0]:5.1f}→{nb / b[0]:5.1f} " + ' '.join(f"{str(a[1][t]) + '→' + str(b[1][t]):>9}" for t in ORDER))
-print(f"{'összesen':18} {ta / max(ka, .1):5.1f}→{tb / max(kb, .1):5.1f}   hibahely {ta}→{tb}, km {ka:.0f}→{kb:.0f}")
+    print(f"{pl:18} {na / a[0]:5.1f}→{nb / b[0]:5.1f} " + ' '.join(f"{str(a[1][t]) + '→' + str(b[1][t]):>9}" for t in ORDER) + ('  OK' if kuszob(*b) else '  –'))
+print(f"{'összesen':18} {ta / max(ka, .1):5.1f}→{tb / max(kb, .1):5.1f}   hibahely {ta}→{tb}, km {ka:.0f}→{kb:.0f}, küszöbön belül {ok}/{np} hely")

@@ -78,5 +78,5 @@ function streaming(){const sp=Math.hypot(car.vx,car.vz),look=Math.min(6*sp,500),
  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const tx=tc+dx,ty=tr+dy,key=tx+','+ty,ch=chunks.get(key);
   if(ch&&!(ch.state==='failed'&&now>ch.retry))continue;const r=tileRect(tx,ty),d1=rectD(r,car.x,car.z),d2=rectD(r,px,pz);
   if(d1<LOAD_R||d2<LOOK_R){if(ch)chunks.delete(key);want.push([Math.min(d1,d2*.8),tx,ty,key]);}}
- want.sort((a,b)=>a[0]-b[0]);for(const w of want){if(inflight>=MAXF)break;request(w[1],w[2],w[3]);}
+ want.sort((a,b)=>a[0]-b[0]);const mf=MAXF;for(const w of want){if(inflight>=mf)break;request(w[1],w[2],w[3]);}if(!want.length||inflight===0)reDetail();// indulás előtt csak a kezdő csempe épül, hogy minél hamarabb vezetni lehessen
  for(const ch of [...chunks.values()])if(rectD(ch.rect,car.x,car.z)>UNLOAD_R)dispose(ch);}
