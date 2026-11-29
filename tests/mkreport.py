@@ -68,7 +68,7 @@ a{{color:inherit}}details{{margin-top:10px}}summary{{cursor:pointer;font-weight:
 ul.leg{{font-size:14px;color:var(--mut);padding-left:18px}}ul.leg b{{color:var(--ink)}}
 </style></head><body><main class=band>
 <h1>Tesztautó-bejárás: {sum(tot.values())} hibahely {tot_km:.0f} km úton</h1>
-<p class=lead>A tesztautó 13 helyen, helyenként kb. 4 km-t vezetett végig a betöltött utakon, és minden szokatlan eseményt feljegyzett. Az egymáshoz 15 m-en belül eső, azonos típusú események egy hibahelynek számítanak. Verzió: v21. Összesen: {esc(totline)}.</p>
+<p class=lead>A tesztautó 13 helyen, helyenként kb. 4 km-t vezetett végig a betöltött utakon, és minden szokatlan eseményt feljegyzett. Az egymáshoz 15 m-en belül eső, azonos típusú események egy hibahelynek számítanak. Verzió: v22. Összesen: {esc(totline)}.</p>
 <div class=scroll><table><thead><tr><th>Hely</th><th class=n>km</th><th class=n>bejárva</th>{''.join(f'<th class=n>{k}</th>' for k in ORDER)}<th class=n>hiba/km</th></tr></thead><tbody>{trs}</tbody></table></div>
 <h2>Mit jelentenek</h2><ul class=leg>{leg}</ul>
 <h2>Helyszínek, a legsúlyosabb hibák képével</h2>{sec}
