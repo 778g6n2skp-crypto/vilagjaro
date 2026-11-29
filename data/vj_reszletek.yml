@@ -1,0 +1,297 @@
+schema_name: Vilagjaro reszletek
+schema_description: Nyers OSM-cimkek a Vilagjaro jatekhoz (epuletek, utak reszletei,
+  fak, utcabutor, teruletek), z14
+attribution: <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy;
+  OpenStreetMap contributors</a>
+args:
+  area:
+    description: Geofabrik kivonat neve
+    default: hungary
+sources:
+  osm:
+    type: osm
+    url: geofabrik:${ args.area }
+    local_path: ${ args.area }.osm.pbf
+layers:
+- id: vj_epulet
+  features:
+  - source: osm
+    geometry: polygon
+    min_zoom: 14
+    include_when:
+      __any__:
+      - building: __any__
+      - building:part: __any__
+    attributes:
+    - key: building
+    - key: building:part
+    - key: building:levels
+    - key: building:min_level
+    - key: height
+    - key: min_height
+    - key: roof:shape
+    - key: roof:colour
+    - key: roof:material
+    - key: roof:height
+    - key: roof:levels
+    - key: roof:direction
+    - key: roof:orientation
+    - key: building:colour
+    - key: building:material
+    - key: colour
+    - key: name
+    - key: wikidata
+    - key: amenity
+    - key: man_made
+    - key: historic
+    - key: shop
+    - key: religion
+    - key: tower:type
+    - key: layer
+    - key: tourism
+    - key: denomination
+- id: vj_ut
+  features:
+  - source: osm
+    geometry: line
+    min_zoom: 14
+    include_when:
+      highway:
+      - motorway
+      - trunk
+      - primary
+      - secondary
+      - tertiary
+      - unclassified
+      - residential
+      - living_street
+      - service
+      - motorway_link
+      - trunk_link
+      - primary_link
+      - secondary_link
+      - tertiary_link
+      - pedestrian
+      - footway
+      - path
+      - cycleway
+      - steps
+      - track
+    attributes:
+    - key: highway
+    - key: footway
+    - key: lanes
+    - key: lanes:forward
+    - key: lanes:backward
+    - key: width
+    - key: sidewalk
+    - key: sidewalk:both
+    - key: sidewalk:left
+    - key: sidewalk:right
+    - key: maxspeed
+    - key: oneway
+    - key: layer
+    - key: level
+    - key: bridge
+    - key: bridge:structure
+    - key: tunnel
+    - key: covered
+    - key: surface
+    - key: name
+    - key: ref
+    - key: junction
+    - key: cycleway
+    - key: lit
+    - key: incline
+    - key: service
+    - key: parking:lane:both
+    - key: parking:both
+- id: vj_pont
+  features:
+  - source: osm
+    geometry: point
+    min_zoom: 14
+    include_when:
+      __any__:
+      - natural:
+        - tree
+      - highway:
+        - traffic_signals
+        - crossing
+        - stop
+        - give_way
+        - street_lamp
+        - bus_stop
+      - amenity: __any__
+      - shop: __any__
+      - leisure: __any__
+      - tourism: __any__
+      - man_made: __any__
+      - emergency:
+        - fire_hydrant
+    attributes:
+    - key: natural
+    - key: highway
+    - key: amenity
+    - key: shop
+    - key: leisure
+    - key: tourism
+    - key: man_made
+    - key: emergency
+    - key: railway
+    - key: name
+    - key: brand
+    - key: cuisine
+    - key: species
+    - key: leaf_type
+    - key: height
+    - key: circumference
+    - key: direction
+    - key: crossing
+    - key: support
+    - key: barrier
+- id: vj_terulet
+  features:
+  - source: osm
+    geometry: polygon
+    min_zoom: 14
+    include_when:
+      __any__:
+      - amenity: __any__
+      - leisure: __any__
+      - landuse: __any__
+      - highway:
+        - rest_area
+        - services
+        - pedestrian
+      - natural:
+        - wood
+        - scrub
+        - grassland
+        - heath
+        - sand
+        - beach
+        - water
+        - wetland
+      - tourism: __any__
+      - man_made: __any__
+    exclude_when:
+      building: __any__
+    attributes:
+    - key: amenity
+    - key: leisure
+    - key: landuse
+    - key: highway
+    - key: parking
+    - key: sport
+    - key: surface
+    - key: name
+    - key: access
+    - key: building
+    - key: natural
+    - key: tourism
+    - key: shop
+    - key: place
+    - key: man_made
+    - key: layer
+    - key: location
+- id: vj_sor
+  features:
+  - source: osm
+    geometry: line
+    min_zoom: 14
+    include_when:
+      __any__:
+      - natural:
+        - tree_row
+        - hedge
+      - barrier:
+        - fence
+        - wall
+        - hedge
+        - retaining_wall
+        - guard_rail
+        - city_wall
+    attributes:
+    - key: natural
+    - key: barrier
+    - key: height
+    - key: man_made
+    - key: material
+    - key: leaf_type
+examples:
+- name: ut sav
+  input:
+    source: osm
+    geometry: line
+    tags:
+      highway: primary
+      lanes: '4'
+      sidewalk: both
+      bridge: 'yes'
+      bridge:structure: arch
+  output:
+    layer: vj_ut
+    min_zoom: 14
+    tags:
+      highway: primary
+      lanes: '4'
+      sidewalk: both
+      bridge: 'yes'
+      bridge:structure: arch
+- name: epulet
+  input:
+    source: osm
+    geometry: polygon
+    tags:
+      building: church
+      roof:shape: gabled
+      height: '40'
+      name: Matyas-templom
+  output:
+    layer: vj_epulet
+    min_zoom: 14
+    tags:
+      building: church
+      roof:shape: gabled
+      height: '40'
+      name: Matyas-templom
+- name: fa
+  input:
+    source: osm
+    geometry: point
+    tags:
+      natural: tree
+      species: Platanus
+  output:
+    layer: vj_pont
+    min_zoom: 14
+    tags:
+      natural: tree
+      species: Platanus
+- name: parkolo
+  input:
+    source: osm
+    geometry: polygon
+    tags:
+      amenity: parking
+      parking: surface
+  output:
+    layer: vj_terulet
+    min_zoom: 14
+    tags:
+      amenity: parking
+      parking: surface
+- name: kerites
+  input:
+    source: osm
+    geometry: line
+    tags:
+      barrier: fence
+      height: '2'
+  output:
+    layer: vj_sor
+    min_zoom: 14
+    tags:
+      barrier: fence
+      height: '2'

@@ -22,12 +22,26 @@ def _frozen(route):
     hd['access-control-allow-origin']='*'
     open(fb,'wb').write(body);json.dump({'status':st,'headers':hd,'url':rq.url[:200]},open(fj,'w'))
     route.fulfill(status=st,headers=hd,body=body)
+PACKDIR=os.environ.get('VJ_PACKDIR','/home/claude/bdata')
+_PSTAT={'n':0,'bytes':0}
+def _pack(route):
+    rq=route.request;fn=os.path.join(PACKDIR,rq.url.split('vjpack.test/')[1].split('?')[0]);
+    if not os.path.exists(fn): route.fulfill(status=404,body=b'');return
+    size=os.path.getsize(fn);rg=rq.headers.get('range')
+    if rg:
+        a,b=rg.split('=')[1].split('-');a=int(a);b=min(int(b),size-1)
+        with open(fn,'rb') as f: f.seek(a);body=f.read(b-a+1)
+        _PSTAT['n']+=1;_PSTAT['bytes']+=len(body)
+        route.fulfill(status=206,headers={'content-range':f'bytes {a}-{b}/{size}','access-control-allow-origin':'*','accept-ranges':'bytes'},body=body)
+    else: route.fulfill(status=200,headers={'access-control-allow-origin':'*'},body=open(fn,'rb').read())
 def setup_real(p,lat=None,lon=None):
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome',proxy={'server':os.environ['HTTPS_PROXY']},args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     ctx=br.new_context(viewport={'width':844,'height':390},is_mobile=True,has_touch=True,device_scale_factor=3) if os.environ.get('MOBILE') else br.new_context(viewport={'width':1280,'height':720},ignore_https_errors=False)
     ctx.route('https://cdn.jsdelivr.net/**',cdn);ctx.route('https://unpkg.com/**',cdn)
     ctx.route('https://router.project-osrm.org/**',osrm);ctx.route('https://nominatim.openstreetmap.org/**',nomi)
     if os.environ.get('VJ_LIVE')!='1':ctx.route(_frozen_match,_frozen)
+    ctx.route(lambda u:'vjpack.test/' in u,_pack)
+    if os.environ.get('VJ_PACKS'):ctx.add_init_script("localStorage.setItem('vj_packs',JSON.stringify(%s))"%json.dumps(os.environ['VJ_PACKS'].split(',')))
     pg=ctx.new_page();logs=[]
     pg.on('console',lambda m: logs.append(f'{m.type}: {m.text}'));pg.on('pageerror',lambda e: logs.append(f'PAGEERROR: {e}'))
     pg.on('worker',lambda wk: wk.on('console',lambda m: logs.append('W '+m.text)))

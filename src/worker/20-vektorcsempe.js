@@ -5,7 +5,9 @@ async function idbGet(k){const d=await db();if(!d)return null;return new Promise
 async function idbPut(k,v){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').put(v,k);}catch(e){}}
 async function tilejson(){for(let a=0;!tileURL;a++){try{const r=await fetch('https://tiles.openfreemap.org/planet');const j=await r.json();tileURL=j.tiles[0];}
  catch(e){say('A térképszolgáltatás nem érhető el, újrapróbálom…');await sleep(Math.min(8000,1000*2**a));}}return tileURL;}
-async function getTile(x,y){const url=(await tilejson()).replace('{z}',TZ).replace('{x}',x).replace('{y}',y);
+async function getTile(x,y){const pk=await packFor(x,y);if(pk){try{const t=await pmGet(pk,TZ,x,y);return t?t.buffer.slice(t.byteOffset,t.byteOffset+t.byteLength):new ArrayBuffer(0);}catch(e){say('A saját térképcsomag nem érhető el, a nyilvános forrást használom');}}
+ return getTile0(x,y);}
+async function getTile0(x,y){const url=(await tilejson()).replace('{z}',TZ).replace('{x}',x).replace('{y}',y);
  const c=await idbGet(url);if(c)return c;
  for(let a=0;a<6;a++){try{const r=await fetch(url);if(r.status===204||r.status===404)return new ArrayBuffer(0);if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();idbPut(url,b);return b;}catch(e){say('Térképrész újrapróbálása… ('+(e.message||e)+')');await sleep(800*2**a);}}

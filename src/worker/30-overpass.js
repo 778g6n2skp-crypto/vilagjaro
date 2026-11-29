@@ -2,7 +2,8 @@
 const OPS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];let opi=0,opActive=0;
 const dCache=new Map();
 function detailOf(tx,ty){const k=tx+','+ty;let p=dCache.get(k);if(p)return p;
- p=(async()=>{const key='d3:'+k,c=await idbGet(key);if(c){try{return JSON.parse(c);}catch(e){}}
+ p=(async()=>{const dp=await packFor(tx,ty,'detail');if(dp){try{return await detailFromPack(dp,tx,ty);}catch(e){}}
+  const key='d3:'+k,c=await idbGet(key);if(c){try{return JSON.parse(c);}catch(e){}}
   const bb=[fy2lat(ty+1),fx2lon(tx),fy2lat(ty),fx2lon(tx+1)].map(v=>v.toFixed(6)).join(',');
   const q='[out:json][timeout:90][bbox:'+bb+'];(way["building"]["roof:shape"];way["building"]["building:colour"];way["building"]["roof:colour"];way["building"]["building:material"];way["building:part"];way["building"~"^(church|cathedral|chapel|basilica|mosque|synagogue|temple|shrine)$"];way["amenity"="place_of_worship"]["building"];way["building"]["name"];way["building"]["wikidata"];way["man_made"="tower"];way["historic"~"^(castle|fort|palace)$"];way["building"~"^(palace|government|civic|train_station|castle|fortress|tower|public|museum)$"];way["amenity"~"^(townhall|theatre)$"];relation["type"="multipolygon"]["building"];relation["type"="multipolygon"]["building:part"];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"];way["footway"="sidewalk"];node["natural"="tree"];way["natural"="tree_row"];node["highway"="traffic_signals"];);out tags geom qt;';
   for(let a=0;a<6;a++){while(opActive>=2)await sleep(300);opActive++;const url=OPS[opi++%OPS.length];

@@ -23,5 +23,5 @@ with sync_playwright() as p:
     r=pg.evaluate("""()=>{const v=window.__vj,o={};const tl=v.toLL;for(const ch of v.chunks.values()){if(ch.state!=='ready')continue;
       const a=ch.rseg,r=[];for(let k=0;k<a.length;k+=14)r.push(+a[k+2].toFixed(2),+a[k+5].toFixed(2));
       const g=[];if(ch.h)for(let i=0;i<ch.h.length;i+=97)g.push(+ch.h[i].toFixed(2));o[ch.key]={r,g,n:a.length/14};}return o;}""")
-    json.dump(r,open(f'/tmp/det_{name}_{tag}.json','w'));print('csempék',len(r))
+    import vreal;json.dump(r,open(f'/tmp/det_{name}_{tag}.json','w'));print('csempék',len(r),'csomag-kérések',vreal._PSTAT)
     br.close()

@@ -238,6 +238,53 @@ function sL(a,b){const k=a*4e7+b;let v=smemo.get(k);if(v!==undefined)return v;co
 const sAt=(lat,lon)=>bil(sL,lat,lon);
 function demBox(s,n,w,e){const a=dxy(n,w),b=dxy(s,e),p=[];for(let x=Math.floor(a[0]);x<=Math.floor(b[0]);x++)for(let y=Math.floor(a[1]);y<=Math.floor(b[1]);y++)p.push(loadDem(x,y));return Promise.all(p);}
 
+/* ---------- saját térképcsomag (PMTiles v3) ----------
+   Egy fájlban az összes z14-es csempe; a játék HTTP Range kérésekkel csak a szükséges darabot tölti le.
+   Ha a csomag nem fedi a csempét, vagy nem érhető el, a getTile a régi forrásra (OpenFreeMap) esik vissza. */
+let PACKS=[];
+const PMH=new Map();
+async function gunzip(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer());}
+async function pmRange(url,off,len){const r=await fetch(url,{headers:{Range:'bytes='+off+'-'+(off+len-1)}});if(!(r.status===206||r.status===200))throw new Error('PMTiles HTTP '+r.status);
+ const b=new Uint8Array(await r.arrayBuffer());if(r.status===200&&b.length>len)return b.subarray(off,off+len);return b;}
+const u64=(dv,o)=>dv.getUint32(o,true)+dv.getUint32(o+4,true)*4294967296;
+function pmHeader(url){let p=PMH.get(url);if(p)return p;
+ p=(async()=>{const b=await pmRange(url,0,16384),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  if(String.fromCharCode(...b.subarray(0,7))!=='PMTiles'||b[7]!==3)throw new Error('nem PMTiles v3');
+  const h={rootOff:u64(dv,8),rootLen:u64(dv,16),leafOff:u64(dv,40),dataOff:u64(dv,56),ic:b[97],tc:b[98],tt:b[99],minz:b[100],maxz:b[101],
+   minLon:dv.getInt32(102,true)/1e7,minLat:dv.getInt32(106,true)/1e7,maxLon:dv.getInt32(110,true)/1e7,maxLat:dv.getInt32(114,true)/1e7,dirs:new Map()};
+  const rb=h.rootOff+h.rootLen<=b.length?b.subarray(h.rootOff,h.rootOff+h.rootLen):await pmRange(url,h.rootOff,h.rootLen);
+  h.root=await pmDir(h,rb);return h;})();
+ PMH.set(url,p);p.catch(()=>{});return p;}
+async function pmDir(h,raw){const b=h.ic===2?await gunzip(raw):raw;let p=0;const vi=()=>{let r=0,s=1,c;do{c=b[p++];r+=(c&127)*s;s*=128;}while(c&128);return r;};
+ const n=vi(),ids=new Float64Array(n),rl=new Uint32Array(n),ln=new Uint32Array(n),of=new Float64Array(n);let last=0;
+ for(let i=0;i<n;i++){last+=vi();ids[i]=last;}for(let i=0;i<n;i++)rl[i]=vi();for(let i=0;i<n;i++)ln[i]=vi();
+ for(let i=0;i<n;i++){const v=vi();of[i]=v===0&&i>0?of[i-1]+ln[i-1]:v-1;}
+ return{ids,rl,ln,of};}
+// Hilbert-görbe szerinti csempeazonosító (a PMTiles v3 szabvány szerint)
+function pmTileId(z,x,y){let acc=0;for(let t=0;t<z;t++)acc+=4**t;const n=2**z;let d=0,rx,ry,s,X=x,Y=y;
+ for(s=n/2;s>=1;s/=2){rx=(X&s)>0?1:0;ry=(Y&s)>0?1:0;d+=s*s*((3*rx)^ry);if(ry===0){if(rx===1){X=s-1-X;Y=s-1-Y;}const t=X;X=Y;Y=t;}}return acc+d;}
+function pmFind(D,id){let lo=0,hi=D.ids.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(D.ids[m]<id)lo=m+1;else if(D.ids[m]>id)hi=m-1;else return m;}
+ const m=hi;if(m>=0&&(D.rl[m]===0||id-D.ids[m]<D.rl[m]))return m;return -1;}
+async function pmGet(url,z,x,y){const h=await pmHeader(url);if(z<h.minz||z>h.maxz)return null;
+ const id=pmTileId(z,x,y);let D=h.root;
+ for(let depth=0;depth<4;depth++){const i=pmFind(D,id);if(i<0)return null;
+  if(D.rl[i]>0){const raw=await pmRange(url,h.dataOff+D.of[i],D.ln[i]);return h.tc===2?await gunzip(raw):raw;}
+  const key=D.of[i];let L=h.dirs.get(key);if(!L){L=pmRange(url,h.leafOff+D.of[i],D.ln[i]).then(r=>pmDir(h,r));h.dirs.set(key,L);if(h.dirs.size>64)h.dirs.delete(h.dirs.keys().next().value);}D=await L;}
+ return null;}
+// a csempét lefedő csomag (a fejléc befoglaló téglalapja alapján); null, ha egyik sem
+// a PACKS elemei: 'url' (alaptérkép, OpenMapTiles-séma) vagy {url,kind:'detail'} (nyers OSM-részletek, a vj_reszletek.yml séma szerint)
+async function packFor(x,y,kind){if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
+ for(const p of PACKS){const u=typeof p==='string'?p:p.url,k=typeof p==='string'?'base':(p.kind||'base');if(k!==kind)continue;
+  try{const h=await pmHeader(u);if(lon>=h.minLon&&lon<=h.maxLon&&lat>=h.minLat&&lat<=h.maxLat)return u;}catch(e){}}return null;}
+// részletcsomag csempéje az Overpass-válasz alakjában (a feldolgozó kód változatlan): pontok node-ként, vonalak és sokszögek külső gyűrűi way-ként
+async function detailFromPack(url,tx,ty){const t=await pmGet(url,TZ,tx,ty);if(!t)return{elements:[]};const Ls=readMVT(t.buffer.slice(t.byteOffset,t.byteOffset+t.byteLength)),els=[];
+ for(const L of Object.values(Ls)){const E=L.extent,ll=q=>({lon:fx2lon(tx+q[0]/E),lat:fy2lat(ty+q[1]/E)});
+  for(const F of L.feats){const tags=props(L,F),R=rings(F.geom);
+   if(F.type===1){for(const r of R)for(const q of r){const p=ll(q);els.push({type:'node',id:F.id,lat:p.lat,lon:p.lon,tags});}}
+   else if(F.type===2){for(const r of R)if(r.length>=2)els.push({type:'way',id:F.id,tags,geometry:r.map(ll)});}
+   else if(F.type===3){for(const P of polyGroups(R)){const o=P.o;if(o.length<3)continue;const g=o.map(ll);g.push(g[0]);els.push({type:'way',id:F.id,tags,geometry:g});}}}}
+ return{elements:els};}
+
 /* ---------- vektorcsempe ---------- */
 let dbp=null;
 function db(){if(!dbp)dbp=new Promise(res=>{try{const r=indexedDB.open('vilagjaro2',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});return dbp;}
@@ -245,7 +292,9 @@ async function idbGet(k){const d=await db();if(!d)return null;return new Promise
 async function idbPut(k,v){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').put(v,k);}catch(e){}}
 async function tilejson(){for(let a=0;!tileURL;a++){try{const r=await fetch('https://tiles.openfreemap.org/planet');const j=await r.json();tileURL=j.tiles[0];}
  catch(e){say('A térképszolgáltatás nem érhető el, újrapróbálom…');await sleep(Math.min(8000,1000*2**a));}}return tileURL;}
-async function getTile(x,y){const url=(await tilejson()).replace('{z}',TZ).replace('{x}',x).replace('{y}',y);
+async function getTile(x,y){const pk=await packFor(x,y);if(pk){try{const t=await pmGet(pk,TZ,x,y);return t?t.buffer.slice(t.byteOffset,t.byteOffset+t.byteLength):new ArrayBuffer(0);}catch(e){say('A saját térképcsomag nem érhető el, a nyilvános forrást használom');}}
+ return getTile0(x,y);}
+async function getTile0(x,y){const url=(await tilejson()).replace('{z}',TZ).replace('{x}',x).replace('{y}',y);
  const c=await idbGet(url);if(c)return c;
  for(let a=0;a<6;a++){try{const r=await fetch(url);if(r.status===204||r.status===404)return new ArrayBuffer(0);if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();idbPut(url,b);return b;}catch(e){say('Térképrész újrapróbálása… ('+(e.message||e)+')');await sleep(800*2**a);}}
@@ -286,7 +335,8 @@ const area=R=>{let a=0;for(let k=0;k<R.length;k++){const p=R[k],q=R[(k+1)%R.leng
 const OPS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];let opi=0,opActive=0;
 const dCache=new Map();
 function detailOf(tx,ty){const k=tx+','+ty;let p=dCache.get(k);if(p)return p;
- p=(async()=>{const key='d3:'+k,c=await idbGet(key);if(c){try{return JSON.parse(c);}catch(e){}}
+ p=(async()=>{const dp=await packFor(tx,ty,'detail');if(dp){try{return await detailFromPack(dp,tx,ty);}catch(e){}}
+  const key='d3:'+k,c=await idbGet(key);if(c){try{return JSON.parse(c);}catch(e){}}
   const bb=[fy2lat(ty+1),fx2lon(tx),fy2lat(ty),fx2lon(tx+1)].map(v=>v.toFixed(6)).join(',');
   const q='[out:json][timeout:90][bbox:'+bb+'];(way["building"]["roof:shape"];way["building"]["building:colour"];way["building"]["roof:colour"];way["building"]["building:material"];way["building:part"];way["building"~"^(church|cathedral|chapel|basilica|mosque|synagogue|temple|shrine)$"];way["amenity"="place_of_worship"]["building"];way["building"]["name"];way["building"]["wikidata"];way["man_made"="tower"];way["historic"~"^(castle|fort|palace)$"];way["building"~"^(palace|government|civic|train_station|castle|fortress|tower|public|museum)$"];way["amenity"~"^(townhall|theatre)$"];relation["type"="multipolygon"]["building"];relation["type"="multipolygon"]["building:part"];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"];way["footway"="sidewalk"];node["natural"="tree"];way["natural"="tree_row"];node["highway"="traffic_signals"];);out tags geom qt;';
   for(let a=0;a<6;a++){while(opActive>=2)await sleep(300);opActive++;const url=OPS[opi++%OPS.length];
@@ -1423,7 +1473,7 @@ self.onmessage=e=>{const m=e.data;
  if(m.t==='cfg'){MLY=m.mly||'';if(m.lowmem)LOWMEM=true;return;}
  if(m.t==='memdbg'){let dem=0;for(const v of tileD.values())if(v&&v.byteLength)dem+=v.byteLength;self.postMessage({t:'memdbg',s:{prof:PROF,tilesP:tilesP.size,tileD:tileD.size,demMB:Math.round(dem/1e6),rmemo:rmemo.size,memo:memo.size,CTG:CTG.size,vmemo:vmemo.size,smemo:smemo.size,dCache:dCache.size,ctCache:ctCache.size,lcache:lcache.size,bpCache:bpCache.size,HOV:HOV.size,mCache:mCache.size,queue:queue.length}});return;}
  if(m.t==='hov'){const L=m.list;for(let i=0;i<L.length;i+=3)HOV.set(Math.round(L[i])+','+Math.round(L[i+1]),L[i+2]);return;}
- if(m.t==='init'){lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
+ if(m.t==='init'){if(m.packs)PACKS=m.packs;lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
  else if(m.t==='chunk'){if(m.gen>GEN){GEN=m.gen;for(let i=queue.length-1;i>=0;i--)if(queue[i].gen<GEN)queue.splice(i,1);}queue.push(m);if(!m.rebuild)prefetch(m.tx,m.ty);pump();}};// új helyre ugráskor a régi helyhez tartozó, még várakozó csempék kimaradnak
 // a sorban váró csempék hálózati adatai (vektorcsempe, domborzat, részletes OSM) már most, párhuzamosan töltődnek – a feldolgozás így nem vár a hálózatra
 function prefetch(tx,ty){try{layersOf(tx,ty).catch(()=>{});detailOf(tx,ty).catch(()=>{});const latN=fy2lat(ty),latS=fy2lat(ty+1),lonW=fx2lon(tx),lonE=fx2lon(tx+1);demBox(latS-.006,latN+.006,lonW-.009,lonE+.009).catch(()=>{});}catch(e){}}
@@ -1768,7 +1818,9 @@ const WSRC=URL.createObjectURL(new Blob([$('wsrc').textContent],{type:'text/java
 const wkOf=(tx,ty)=>WKS[(((tx*7+ty*13)%NWK)+NWK)%NWK];
 const wk={postMessage(m){if(m.t==='chunk'){wkOf(m.tx,m.ty).postMessage(m);return;}if(m.t==='memdbg'){for(const w of WKS)w.postMessage(m);return;}for(const w of WKS)w.postMessage(m);}};
 for(let i=0;i<NWK;i++){const w=new Worker(WSRC);w.onerror=e=>{console.error('worker',e.message,e.lineno);status('Hiba a térképfeldolgozásban: '+e.message,8);};w.onmessage=e=>wkMsg(e);WKS.push(w);}
-wk.postMessage({t:'init',lat0,lon0});
+// saját térképcsomagok (PMTiles): a játék mellett a tiles/ mappában; teszteléshez localStorage 'vj_packs' (JSON-lista) felülírja
+const PACKS=(()=>{try{const o=JSON.parse(localStorage.getItem('vj_packs')||'null');if(Array.isArray(o))return o;}catch(e){}return(window.VJ_PACKS||[]).map(u=>new URL(u,location.href).href);})();
+wk.postMessage({t:'init',lat0,lon0,packs:PACKS});
 function wkMsg(e){const m=e.data;
  if(m.t==='status'){status(m.msg,5);return;}
  if(m.t==='fail'){if(m.gen!==gen)return;const ch=chunks.get(m.tx+','+m.ty);if(ch&&ch.state==='loading'){inflight--;ch.state='failed';ch.retry=performance.now()+6000;status('Egy térképrész nem töltött be, újrapróbálom.',4);}return;}
