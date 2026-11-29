@@ -1,0 +1,69 @@
+# Részletes térképcsomag gyártása a nyers OpenStreetMap-adatból (Planetiler, data/vj_reszletek.yml séma), ingyenes GitHub-gépen.
+# Indítás: a data/terkep-keres.txt módosítása (push), kézzel (Actions fül → Run workflow), vagy havonta automatikusan.
+# Az eredmény (méret, idő, hiba) a 'statusz' ágra kerül: statusz/<terület>.json
+name: terkepcsomag
+on:
+  push:
+    paths: ['data/terkep-keres.txt', 'data/vj_reszletek.yml', '.github/workflows/terkep.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 2 * *'
+permissions:
+  contents: write
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      areas: ${{ steps.l.outputs.areas }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "areas=$(grep -v '^#' data/terkep-keres.txt | grep -v '^\s*$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  gyart:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        area: ${{ fromJson(needs.lista.outputs.areas) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Planetiler
+        run: curl -sSL -o planetiler.jar https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
+      - name: Gyártás
+        id: gy
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          java -Xmx11g -jar planetiler.jar generate-custom --schema=data/vj_reszletek.yml --area=${{ matrix.area }} --download --output=out/${{ matrix.area }}.pmtiles --force 2>&1 | tail -40 > out/naplo.txt || true
+          echo "sec=$(( $(date +%s) - START ))" >> "$GITHUB_OUTPUT"
+          ls -la out
+      - name: Feltöltés (Hugging Face)
+        id: hf
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: ${{ vars.HF_REPO }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_REPO" ] || [ ! -s out/${{ matrix.area }}.pmtiles ]; then echo "res=kihagyva" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install -q huggingface_hub
+          python3 tools/hf_feltolt.py out/${{ matrix.area }}.pmtiles ${{ matrix.area }} > out/hf.txt 2>&1 && echo "res=ok" >> "$GITHUB_OUTPUT" || echo "res=hiba" >> "$GITHUB_OUTPUT"
+          URL="https://huggingface.co/datasets/$HF_REPO/resolve/main/reszletek/${{ matrix.area }}.pmtiles"
+          curl -sSL -D out/fejlec.txt -o /dev/null -H "Origin: https://778g6n2skp-crypto.github.io" -H "Range: bytes=0-126" "$URL" || true
+      - name: Állapot a statusz ágra
+        run: |
+          SZ=$(stat -c %s out/${{ matrix.area }}.pmtiles 2>/dev/null || echo 0)
+          jq -n --arg a "${{ matrix.area }}" --arg sec "${{ steps.gy.outputs.sec }}" --arg sz "$SZ" --arg hf "${{ steps.hf.outputs.res }}" \
+            --rawfile naplo out/naplo.txt --arg hfout "$(cat out/hf.txt 2>/dev/null)" --arg fejlec "$(cat out/fejlec.txt 2>/dev/null)" \
+            '{terulet:$a, masodperc:($sec|tonumber), bajt:($sz|tonumber), hf:$hf, hf_kimenet:$hfout, cors_range_fejlec:$fejlec, naplo:$naplo, ido:(now|todate)}' > /tmp/st.json
+          git config user.name "terkepgyarto"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin statusz 2>/dev/null && git checkout -B statusz origin/statusz || git checkout --orphan statusz
+            git rm -rqf --cached . 2>/dev/null || true
+            mkdir -p statusz && cp /tmp/st.json statusz/${{ matrix.area }}.json
+            git add statusz/${{ matrix.area }}.json && git commit -qm "állapot: ${{ matrix.area }}" && git push -q origin statusz && break
+            sleep $((RANDOM % 20 + 5))
+          done
