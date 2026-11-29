@@ -1,6 +1,9 @@
 /* ---------- vektorcsempe ---------- */
 let dbp=null;
-function db(){if(!dbp)dbp=new Promise(res=>{try{const r=indexedDB.open('vilagjaro2',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});return dbp;}
+let dbH=null;
+function db(){if(!dbp)dbp=new Promise(res=>{try{const r=indexedDB.open('vilagjaro2',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>{dbH=r.result;res(r.result);};r.onerror=()=>res(null);}catch(e){res(null);}});return dbp;}
+db();
+async function idbDel(k){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').delete(k);}catch(e){}}
 async function idbGet(k){const d=await db();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null);}});}
 async function idbPut(k,v){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').put(v,k);}catch(e){}}
 async function tilejson(){for(let a=0;!tileURL;a++){try{const r=await fetch('https://tiles.openfreemap.org/planet');const j=await r.json();tileURL=j.tiles[0];}

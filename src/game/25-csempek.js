@@ -7,7 +7,9 @@ const wk={postMessage(m){if(m.t==='chunk'){wkOf(m.tx,m.ty).postMessage(m);return
 for(let i=0;i<NWK;i++){const w=new Worker(WSRC);w.onerror=e=>{console.error('worker',e.message,e.lineno);status('Hiba a térképfeldolgozásban: '+e.message,8);};w.onmessage=e=>wkMsg(e);WKS.push(w);}
 // saját térképcsomagok (PMTiles): a játék mellett a tiles/ mappában; teszteléshez localStorage 'vj_packs' (JSON-lista) felülírja
 const PACKS=(()=>{try{const o=JSON.parse(localStorage.getItem('vj_packs')||'null');if(Array.isArray(o))return o;}catch(e){}return(window.VJ_PACKS||[]).map(u=>new URL(u,location.href).href);})();
-wk.postMessage({t:'init',lat0,lon0,packs:PACKS});
+// a saját részletcsomagok jegyzéke (Hugging Face); teszthez localStorage 'vj_pidx' felülírja, üres = kikapcsolva
+const PACK_INDEX=localStorage.getItem('vj_pidx')??(window.VJ_PACK_INDEX||'');
+wk.postMessage({t:'init',lat0,lon0,packs:PACKS,packIndex:PACK_INDEX,ver:VERSION,bcache:localStorage.getItem('vj_nobc')?0:1});
 function wkMsg(e){const m=e.data;
  if(m.t==='status'){status(m.msg,5);return;}
  if(m.t==='fail'){if(m.gen!==gen)return;const ch=chunks.get(m.tx+','+m.ty);if(ch&&ch.state==='loading'){inflight--;ch.state='failed';ch.retry=performance.now()+6000;status('Egy térképrész nem töltött be, újrapróbálom.',4);}return;}

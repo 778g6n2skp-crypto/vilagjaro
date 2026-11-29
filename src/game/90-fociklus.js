@@ -4,7 +4,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  streamT-=dt;if(streamT<=0){streamT=.25;streaming();}trySpawn();
  if(car.spawned){if(started){acc+=dt;while(acc>=1/120){physics(1/120);acc-=1/120;}}
   if(car.impact>2.5)thud(car.impact);const ri=updateCar(dt);updateCam(dt);updSignals(dt);updTrees(dt);updPolice(dt);updMission(dt);checkViolations(dt);updMly(dt);updPhotos(dt);updShopSigns(dt);if(window.__fc){camera.position.set(...window.__fc[0]);if(window.__fc[2])camera.up.set(...window.__fc[2]);camera.lookAt(...window.__fc[1]);camera.up.set(0,1,0);if(window.__fc[3]){camera.fov=window.__fc[3];camera.aspect=window.__fc[4];camera.updateProjectionMatrix();}}updTraffic(dt);updTrams(dt);updRoute(dt);updPlace(dt);setWhere(ri&&ri.d<15?ri.name:'');}
- else{camH+=dt*.12;const g=terrainH(0,0),y=isNaN(g)?100:g;camera.position.set(Math.sin(camH)*90,y+55,Math.cos(camH)*90);camera.lookAt(0,y,0);}
+ else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}
  applyTime(dt);sky.position.copy(camera.position);
  for(const ch of chunks.values()){if(ch.state!=='ready'||!ch.rise)continue;const f=Math.min(1,(now-ch.t0)/900);if(f<1||ch.rise.scale.y!==1){const e=1-(1-f)**3;ch.rise.scale.y=Math.max(.001,e);ch.rise.position.y=ch.baseY*(1-e);}}
  texWater.offset.set(now*.00002,now*.000012);

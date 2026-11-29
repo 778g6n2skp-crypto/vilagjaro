@@ -33,7 +33,13 @@ async function pmGet(url,z,x,y){const h=await pmHeader(url);if(z<h.minz||z>h.max
  return null;}
 // a csempét lefedő csomag (a fejléc befoglaló téglalapja alapján); null, ha egyik sem
 // a PACKS elemei: 'url' (alaptérkép, OpenMapTiles-séma) vagy {url,kind:'detail'} (nyers OSM-részletek, a vj_reszletek.yml séma szerint)
-async function packFor(x,y,kind){if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
+// csomagjegyzék (index.json): {packs:[{area,kind,path,bbox:[minLon,minLat,maxLon,maxLat]}]} – a csomagok útvonala a jegyzékhez képest értendő
+let PIDX=null;
+function packIndex(){if(!PACK_INDEX)return Promise.resolve([]);if(!PIDX)PIDX=(async()=>{for(let a=0;a<3;a++){try{const r=await fetch(PACK_INDEX,{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();
+  return(j.packs||[]).map(p=>({url:new URL(p.path,PACK_INDEX).href,kind:p.kind||'base',bbox:p.bbox}));}catch(e){await sleep(1000*2**a);}}return[];})();return PIDX;}
+let PACK_INDEX='';
+async function packFor(x,y,kind){const ix=await packIndex();if(ix.length){const lon=fx2lon(x+.5),lat=fy2lat(y+.5),k0=kind||'base';for(const p of ix)if(p.kind===k0&&lon>=p.bbox[0]&&lon<=p.bbox[2]&&lat>=p.bbox[1]&&lat<=p.bbox[3])return p.url;}
+ if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
  for(const p of PACKS){const u=typeof p==='string'?p:p.url,k=typeof p==='string'?'base':(p.kind||'base');if(k!==kind)continue;
   try{const h=await pmHeader(u);if(lon>=h.minLon&&lon<=h.maxLon&&lat>=h.minLat&&lat<=h.maxLat)return u;}catch(e){}}return null;}
 // részletcsomag csempéje az Overpass-válasz alakjában (a feldolgozó kód változatlan): pontok node-ként, vonalak és sokszögek külső gyűrűi way-ként

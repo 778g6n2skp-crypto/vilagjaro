@@ -12,7 +12,10 @@ const MLAT=110574,TZ=14,NT=1<<TZ,G=256,CELL=20,RS=14;
 // telefonon jóval kisebb betöltési/megtartási sugár: egy z14 csempe ~1,6 km, a régi 2,3 km-es megtartással 8-9 csempe maradt a memóriában (iOS ettől újratölti a lapot)
 const MOBILE=(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1)&&!matchMedia('(pointer:fine)').matches;
 const LOAD_R=MOBILE?600:950,LOOK_R=MOBILE?320:500,UNLOAD_R=MOBILE?1050:2300,MAXF=MOBILE?3:6;
-let lat0=47.50320,lon0=19.06010,mlon=111320*Math.cos(lat0*Math.PI/180),gen=1;
+// a világ origója egy 40 km-es (z10) rács sarkára esik: a csempeépítés kerekítései (0,5 m-es csomópont-rács, 16 m-es keresőrács) ehhez igazodnak,
+// így ugyanaz a hely minden ugrás és indítás után ugyanazt a pályát adja (a célponthoz kötött origónál akár méteres eltérések voltak)
+function originFor(lat,lon){const n=1024,fx=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,fy=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return[+(Math.atan(Math.sinh(Math.PI*(1-2*fy/n)))*180/Math.PI).toFixed(7),+(fx/n*360-180).toFixed(7)];}
+let [lat0,lon0]=originFor(47.50320,19.06010),mlon=111320*Math.cos(lat0*Math.PI/180),gen=1;
 /* bal oldali közlekedés országai (durva határolódobozok, a szomszéd jobbos országokat kizárva) */
 function leftHand(la,lo){const B=(a,b,c,d)=>la>=a&&la<=b&&lo>=c&&lo<=d;
  if(B(49.8,61,-8.7,1.9)&&!B(48,51.1,-5,2.6)||B(51.4,55.5,-10.7,-5.9))return true; // UK, Írország (Franciao. északi partja nélkül)

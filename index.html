@@ -273,7 +273,13 @@ async function pmGet(url,z,x,y){const h=await pmHeader(url);if(z<h.minz||z>h.max
  return null;}
 // a csempét lefedő csomag (a fejléc befoglaló téglalapja alapján); null, ha egyik sem
 // a PACKS elemei: 'url' (alaptérkép, OpenMapTiles-séma) vagy {url,kind:'detail'} (nyers OSM-részletek, a vj_reszletek.yml séma szerint)
-async function packFor(x,y,kind){if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
+// csomagjegyzék (index.json): {packs:[{area,kind,path,bbox:[minLon,minLat,maxLon,maxLat]}]} – a csomagok útvonala a jegyzékhez képest értendő
+let PIDX=null;
+function packIndex(){if(!PACK_INDEX)return Promise.resolve([]);if(!PIDX)PIDX=(async()=>{for(let a=0;a<3;a++){try{const r=await fetch(PACK_INDEX,{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();
+  return(j.packs||[]).map(p=>({url:new URL(p.path,PACK_INDEX).href,kind:p.kind||'base',bbox:p.bbox}));}catch(e){await sleep(1000*2**a);}}return[];})();return PIDX;}
+let PACK_INDEX='';
+async function packFor(x,y,kind){const ix=await packIndex();if(ix.length){const lon=fx2lon(x+.5),lat=fy2lat(y+.5),k0=kind||'base';for(const p of ix)if(p.kind===k0&&lon>=p.bbox[0]&&lon<=p.bbox[2]&&lat>=p.bbox[1]&&lat<=p.bbox[3])return p.url;}
+ if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
  for(const p of PACKS){const u=typeof p==='string'?p:p.url,k=typeof p==='string'?'base':(p.kind||'base');if(k!==kind)continue;
   try{const h=await pmHeader(u);if(lon>=h.minLon&&lon<=h.maxLon&&lat>=h.minLat&&lat<=h.maxLat)return u;}catch(e){}}return null;}
 // részletcsomag csempéje az Overpass-válasz alakjában (a feldolgozó kód változatlan): pontok node-ként, vonalak és sokszögek külső gyűrűi way-ként
@@ -287,7 +293,10 @@ async function detailFromPack(url,tx,ty){const t=await pmGet(url,TZ,tx,ty);if(!t
 
 /* ---------- vektorcsempe ---------- */
 let dbp=null;
-function db(){if(!dbp)dbp=new Promise(res=>{try{const r=indexedDB.open('vilagjaro2',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});return dbp;}
+let dbH=null;
+function db(){if(!dbp)dbp=new Promise(res=>{try{const r=indexedDB.open('vilagjaro2',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>{dbH=r.result;res(r.result);};r.onerror=()=>res(null);}catch(e){res(null);}});return dbp;}
+db();
+async function idbDel(k){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').delete(k);}catch(e){}}
 async function idbGet(k){const d=await db();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null);}});}
 async function idbPut(k,v){const d=await db();if(!d)return;try{d.transaction('t','readwrite').objectStore('t').put(v,k);}catch(e){}}
 async function tilejson(){for(let a=0;!tileURL;a++){try{const r=await fetch('https://tiles.openfreemap.org/planet');const j=await r.json();tileURL=j.tiles[0];}
@@ -1451,18 +1460,26 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    if(!best)continue;const ul=Math.hypot(best.dx,best.dz)||1,ux=best.dx/ul,uz=best.dz/ul,rx=-uz,rz=ux;let side=(x-best.px)*rx+(z-best.pz)*rz>=0?1:-1;
    if(bd<best.hw+1){x=best.px+rx*side*(best.hw+1.3);z=best.pz+rz*side*(best.hw+1.3);}const f=side>0?[-ux,-uz]:[ux,uz];SGN.push(x,MH(x,z),z,Math.atan2(f[0],f[1]),code);}}
  const F32=a=>new Float32Array(a),U32=a=>new Uint32Array(a);
- const out={t:'chunk',signs:SGN,tx,ty,gen:g,h:hg,wm,baseY:hsum/nV,
+ const out={t:'chunk',dOK:!!(D&&D.elements),signs:SGN,tx,ty,gen:g,h:hg,wm,baseY:hsum/nV,
   ground:{p:F32(gp),c:F32(gc),u:F32(gu),i:U32(gi),nV},roads:R.map(b=>({p:F32(b.p),u:F32(b.u),i:U32(b.i)})),walk:{p:F32(SW.p),u:F32(SW.u),i:U32(SW.i)},
   bed:{p:F32(BED.p),i:U32(BED.i)},rail:{p:F32(RAIL.p),i:U32(RAIL.i)},bridge:{p:F32(BR.p),n:F32(BR.n)},tlamp:{p:F32(TLM.p),n:F32(TLM.n)},
   wu:{p:F32(WU.p),n:F32(WU.n),u:F32(WU.u),c:F32(WU.c)},wg:{p:F32(WG.p),n:F32(WG.n),u:F32(WG.u),c:F32(WG.c)},roofs:{p:F32(RF.p),n:F32(RF.n),c:F32(RF.c)},
   water:{p:F32(WA.p),i:U32(WA.i)},trees:F32(TR),lamps:F32(lamps),demdec:DEMDEC,shs:F32(SHS),shn:SHN,fdbg:FUELP.map(f=>[+f.x.toFixed(1),+f.z.toFixed(1),f.mode||0,f.n,inBld(f.x,f.z)?1:0,f.dbgB||null,f.why||null]),rseg:F32(rseg),tseg:F32(tseg),cseg:F32(cseg),csrc:Uint8Array.from(CSRC),names,marks,rebuild:!!rebuild,ms:{p:F32(MS.p),i:U32(MS.i)},md:{p:F32(MD.p),u:F32(MD.u),i:U32(MD.i)},sig:F32(SG),sigN:F32(sigN),bx:{p:F32(BX.p),n:F32(BX.n),c:F32(BX.c)},wmo:{p:F32(WM.p),n:F32(WM.n),u:F32(WM.u),c:F32(WM.c)},wbr:{p:F32(WK.p),n:F32(WK.n),u:F32(WK.u),c:F32(WK.c)},style:ST.key,bidx:F32(bIdx),bunk:F32(BU),fac:F32(FAC),wpa:{p:F32(WP.p),n:F32(WP.n),u:F32(WP.u),c:F32(WP.c)}};
  const tl=[hg.buffer,wm.buffer,out.sig.buffer,out.sigN.buffer,out.trees.buffer,out.lamps.buffer,out.rseg.buffer,out.tseg.buffer,out.cseg.buffer];
  for(const o of [out.ground,out.ms,out.md,out.bx,out.wmo,out.wpa,...out.roads,out.walk,out.bed,out.rail,out.bridge,out.wu,out.wg,out.roofs,out.water])for(const k in o)if(o[k]&&o[k].buffer)tl.push(o[k].buffer);
- tm('vege');postMessage(out,tl);}
+ tm('vege');bcPut(out);postMessage(out,tl);}
 
 self.addEventListener('unhandledrejection',e=>console.error('W rej',e.reason&&e.reason.stack||e.reason));
 const queue=[];let busy=false,GEN=-1;
-async function pump(){if(busy)return;busy=true;while(queue.length){const m=queue.shift();try{await build(m.tx,m.ty,m.gen,m.rebuild);}catch(err){console.error('build',err&&err.stack);postMessage({t:'fail',tx:m.tx,ty:m.ty,gen:m.gen,msg:String(err&&err.message||err)});}}busy=false;}
+/* kész csempék gyorsítótára (IndexedDB): kulcs = verzió + origó + csempe; minden felépült csempe bekerül (a részletadattal való újraépítés felülírja; ha a tárolt csempéből hiányzik a részlet, betöltéskor újra kéri).
+   Ugyanoda visszatérve a csempe azonnal jön, feldolgozás nélkül. Méretkorlát: gépen 600 MB, telefonon 200 MB (a legrégebbiek törlődnek). */
+let BVER='',BCACHE=false,BIDX=null;const bKey=(tx,ty)=>'bt:'+BVER+':'+lat0.toFixed(6)+','+lon0.toFixed(6)+':'+tx+','+ty;
+async function bcGet(tx,ty){if(!BCACHE||!BVER)return null;try{return await idbGet(bKey(tx,ty));}catch(e){return null;}}
+async function bcIndex(){if(!BIDX){BIDX=(await idbGet('bt:index'))||{v:BVER,list:[]};if(BIDX.v!==BVER){for(const it of BIDX.list)idbDel(it[0]);BIDX={v:BVER,list:[]};}}return BIDX;}
+function bcPut(out){if(!BCACHE||!BVER||!dbH)return;let sz=0;const walk=o=>{if(!o||typeof o!=='object')return;if(ArrayBuffer.isView(o)){sz+=o.byteLength;return;}for(const k in o)walk(o[k]);};walk(out);
+ const k=bKey(out.tx,out.ty);try{dbH.transaction('t','readwrite').objectStore('t').put(out,k);}catch(e){return;}
+ bcIndex().then(ix=>{ix.list=ix.list.filter(it=>it[0]!==k);ix.list.push([k,sz]);let tot=0;for(const it of ix.list)tot+=it[1];const cap=(LOWMEM?200:600)*1048576;while(tot>cap&&ix.list.length>1){const it=ix.list.shift();tot-=it[1];idbDel(it[0]);}idbPut('bt:index',ix);});}
+async function pump(){if(busy)return;busy=true;while(queue.length){const m=queue.shift();try{if(!m.rebuild){const c=await bcGet(m.tx,m.ty);if(c&&c.gen!==undefined){c.gen=m.gen;c.cached=1;postMessage(c);if(!c.dOK){const g0=m.gen;detailOf(m.tx,m.ty).then(d=>{if(d)postMessage({t:'detail',tx:m.tx,ty:m.ty,gen:g0});});}continue;}}await build(m.tx,m.ty,m.gen,m.rebuild);}catch(err){console.error('build',err&&err.stack);postMessage({t:'fail',tx:m.tx,ty:m.ty,gen:m.gen,msg:String(err&&err.message||err)});}}busy=false;}
 let MLY='';const mCache=new Map();
 function mlySigns(tx,ty){const k=tx+','+ty;let p=mCache.get(k);if(p)return p;
  p=(async()=>{try{const r=await fetch('https://tiles.mapillary.com/maps/vtp/mly_map_feature_traffic_sign/2/14/'+tx+'/'+ty+'?access_token='+encodeURIComponent(MLY));if(!r.ok)return[];const L=readMVT(await r.arrayBuffer()),lay=L.traffic_sign||Object.values(L)[0];if(!lay)return[];
@@ -1473,7 +1490,7 @@ self.onmessage=e=>{const m=e.data;
  if(m.t==='cfg'){MLY=m.mly||'';if(m.lowmem)LOWMEM=true;return;}
  if(m.t==='memdbg'){let dem=0;for(const v of tileD.values())if(v&&v.byteLength)dem+=v.byteLength;self.postMessage({t:'memdbg',s:{prof:PROF,tilesP:tilesP.size,tileD:tileD.size,demMB:Math.round(dem/1e6),rmemo:rmemo.size,memo:memo.size,CTG:CTG.size,vmemo:vmemo.size,smemo:smemo.size,dCache:dCache.size,ctCache:ctCache.size,lcache:lcache.size,bpCache:bpCache.size,HOV:HOV.size,mCache:mCache.size,queue:queue.length}});return;}
  if(m.t==='hov'){const L=m.list;for(let i=0;i<L.length;i+=3)HOV.set(Math.round(L[i])+','+Math.round(L[i+1]),L[i+2]);return;}
- if(m.t==='init'){if(m.packs)PACKS=m.packs;lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
+ if(m.t==='init'){if(m.packs)PACKS=m.packs;if(m.packIndex)PACK_INDEX=m.packIndex;if(m.ver){BVER=m.ver;BCACHE=!!m.bcache;}lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
  else if(m.t==='chunk'){if(m.gen>GEN){GEN=m.gen;for(let i=queue.length-1;i>=0;i--)if(queue[i].gen<GEN)queue.splice(i,1);}queue.push(m);if(!m.rebuild)prefetch(m.tx,m.ty);pump();}};// új helyre ugráskor a régi helyhez tartozó, még várakozó csempék kimaradnak
 // a sorban váró csempék hálózati adatai (vektorcsempe, domborzat, részletes OSM) már most, párhuzamosan töltődnek – a feldolgozás így nem vár a hálózatra
 function prefetch(tx,ty){try{layersOf(tx,ty).catch(()=>{});detailOf(tx,ty).catch(()=>{});const latN=fy2lat(ty),latS=fy2lat(ty+1),lonW=fx2lon(tx),lonE=fx2lon(tx+1);demBox(latS-.006,latN+.006,lonW-.009,lonE+.009).catch(()=>{});}catch(e){}}
@@ -1488,13 +1505,16 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
-const VERSION='v24';// a build.mjs tölti ki a VERSION fájlból
+const VERSION='v25';// a build.mjs tölti ki a VERSION fájlból
 
 const MLAT=110574,TZ=14,NT=1<<TZ,G=256,CELL=20,RS=14;
 // telefonon jóval kisebb betöltési/megtartási sugár: egy z14 csempe ~1,6 km, a régi 2,3 km-es megtartással 8-9 csempe maradt a memóriában (iOS ettől újratölti a lapot)
 const MOBILE=(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1)&&!matchMedia('(pointer:fine)').matches;
 const LOAD_R=MOBILE?600:950,LOOK_R=MOBILE?320:500,UNLOAD_R=MOBILE?1050:2300,MAXF=MOBILE?3:6;
-let lat0=47.50320,lon0=19.06010,mlon=111320*Math.cos(lat0*Math.PI/180),gen=1;
+// a világ origója egy 40 km-es (z10) rács sarkára esik: a csempeépítés kerekítései (0,5 m-es csomópont-rács, 16 m-es keresőrács) ehhez igazodnak,
+// így ugyanaz a hely minden ugrás és indítás után ugyanazt a pályát adja (a célponthoz kötött origónál akár méteres eltérések voltak)
+function originFor(lat,lon){const n=1024,fx=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,fy=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return[+(Math.atan(Math.sinh(Math.PI*(1-2*fy/n)))*180/Math.PI).toFixed(7),+(fx/n*360-180).toFixed(7)];}
+let [lat0,lon0]=originFor(47.50320,19.06010),mlon=111320*Math.cos(lat0*Math.PI/180),gen=1;
 /* bal oldali közlekedés országai (durva határolódobozok, a szomszéd jobbos országokat kizárva) */
 function leftHand(la,lo){const B=(a,b,c,d)=>la>=a&&la<=b&&lo>=c&&lo<=d;
  if(B(49.8,61,-8.7,1.9)&&!B(48,51.1,-5,2.6)||B(51.4,55.5,-10.7,-5.9))return true; // UK, Írország (Franciao. északi partja nélkül)
@@ -1820,7 +1840,9 @@ const wk={postMessage(m){if(m.t==='chunk'){wkOf(m.tx,m.ty).postMessage(m);return
 for(let i=0;i<NWK;i++){const w=new Worker(WSRC);w.onerror=e=>{console.error('worker',e.message,e.lineno);status('Hiba a térképfeldolgozásban: '+e.message,8);};w.onmessage=e=>wkMsg(e);WKS.push(w);}
 // saját térképcsomagok (PMTiles): a játék mellett a tiles/ mappában; teszteléshez localStorage 'vj_packs' (JSON-lista) felülírja
 const PACKS=(()=>{try{const o=JSON.parse(localStorage.getItem('vj_packs')||'null');if(Array.isArray(o))return o;}catch(e){}return(window.VJ_PACKS||[]).map(u=>new URL(u,location.href).href);})();
-wk.postMessage({t:'init',lat0,lon0,packs:PACKS});
+// a saját részletcsomagok jegyzéke (Hugging Face); teszthez localStorage 'vj_pidx' felülírja, üres = kikapcsolva
+const PACK_INDEX=localStorage.getItem('vj_pidx')??(window.VJ_PACK_INDEX||'');
+wk.postMessage({t:'init',lat0,lon0,packs:PACKS,packIndex:PACK_INDEX,ver:VERSION,bcache:localStorage.getItem('vj_nobc')?0:1});
 function wkMsg(e){const m=e.data;
  if(m.t==='status'){status(m.msg,5);return;}
  if(m.t==='fail'){if(m.gen!==gen)return;const ch=chunks.get(m.tx+','+m.ty);if(ch&&ch.state==='loading'){inflight--;ch.state='failed';ch.retry=performance.now()+6000;status('Egy térképrész nem töltött be, újrapróbálom.',4);}return;}
@@ -2107,14 +2129,15 @@ function collide(){const fx=Math.sin(car.h),fz=Math.cos(car.h);
   for(const pc of police){if(Math.abs(pc.y-car.y)>2.5||Math.abs(pc.x-cx)>8||Math.abs(pc.z-cz)>8)continue;const sx=Math.sin(pc.vh),sz=Math.cos(pc.vh);for(const o of [1.2,-1.2]){const hit=pushOff(cx,cz,pc.x+sx*o,pc.z+sz*o,2.0,sx*pc.v,sz*pc.v);if(hit!=null){cx=car.x+fx*off;cz=car.z+fz*off;if(hit>3&&Math.abs(car.vF)>5&&performance.now()>crashT){crashT=performance.now()+3000;crime(1,'Nekimentél a rendőrautónak!');}}}}
   for(const t of trams)for(const s of t.sec){if(Math.abs(s.x-cx)>12||Math.abs(s.z-cz)>12||Math.abs(s.y-car.y)>3)continue;
    for(const o of [-3.2,0,3.2]){const hit=pushOff(cx,cz,s.x+Math.sin(s.h)*o,s.z+Math.cos(s.h)*o,2.35,Math.sin(s.h)*t.v,Math.cos(s.h)*t.v);if(hit!=null){cx=car.x+fx*off;cz=car.z+fz*off;if(hit>1)bell();}}}}}
-function resetCar(atOrigin){const x0=atOrigin?0:car.x,z0=atOrigin?0:car.z;let best=null,bd=1e9;
+const SPAWN={x:0,z:0};// az indulási pont (ugráskor a célpont helyi koordinátája)
+function resetCar(atOrigin){const x0=atOrigin?SPAWN.x:car.x,z0=atOrigin?SPAWN.z:car.z;let best=null,bd=1e9;
  forSegs(x0,z0,350,0,(a,k)=>{if(a[k+9]>1||a[k+7])return;const r=proj(x0,z0,a[k],a[k+1],a[k+3],a[k+4]),sc=r.d-(a[k+9]===0?20:0);if(sc<bd){bd=sc;best=[r.px,r.pz,a[k+3]-a[k],a[k+4]-a[k+1],a[k+6]];}});
- if(!best){if(atOrigin&&!isNaN(terrainH(0,0)))best=[0,0,0,1,0];else{status('Nincs út a közelben – még épül a város.',3);return;}}
+ if(!best){if(atOrigin&&!isNaN(terrainH(x0,z0)))best=[x0,z0,0,1,0];else{status('Nincs út a közelben – még épül a város.',3);return;}}
  let hd=Math.atan2(best[2],best[3]);if(!atOrigin&&Math.abs(wrap(hd-car.h))>Math.PI/2)hd+=Math.PI;
  const off=Math.min(best[4]*.45,2.2);car.x=best[0]-Math.cos(hd)*off;car.z=best[1]+Math.sin(hd)*off;car.h=hd;
  car.vx=car.vz=car.vF=car.vy=0;car.w=0;car.ax=0;car.steer=0;car.wet=0;GB.g=1;car.y=surfaceAt(car.x,car.z,1e4);if(isNaN(car.y))car.y=0;car.ground=true;
  if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';}}
-function trySpawn(){if(car.spawned)return;const t=tileOf(0,0),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}
+function trySpawn(){if(car.spawned)return;const t=tileOf(SPAWN.x,SPAWN.z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}
 
 /* ---------- forgalom ---------- */
 const traffic=[],trams=[];let aiSpawnT=0;const TST={flip:0,gone:0};// forgalom-statisztika a tesztekhez
@@ -2390,7 +2413,8 @@ async function search(){const q=$('q').value.trim();if(!q)return;
  catch(e){status('A keresés most nem elérhető.',3);}}
 $('qgo').onclick=search;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search();});$('clr').onclick=clearRoute;$('mclose').onclick=()=>toggleMap();
 function jump(lat,lon,label){gen++;for(const ch of [...chunks.values()])dispose(ch);inflight=0;for(const t of trams)scene.remove(t.grp);trams.length=0;traffic.length=0;
- lat0=lat;lon0=lon;LHT=leftHand(lat,lon);mlon=111320*Math.cos(lat0*Math.PI/180);wk.postMessage({t:'init',lat0,lon0});Object.assign(car,{x:0,z:0,vx:0,vz:0,vF:0,spawned:false});carMesh.visible=false;
+ // a világ origója rögzített rácspont (lásd originFor): ugyanarra a helyre visszatérve ugyanaz a koordinátarendszer és ugyanaz a pálya, a felépített csempék a gyorsítótárból azonnal jöhetnek
+ {const o=originFor(lat,lon);lat0=o[0];lon0=o[1];}LHT=leftHand(lat,lon);mlon=111320*Math.cos(lat0*Math.PI/180);wk.postMessage({t:'init',lat0,lon0});{const p=toXZ(lat,lon);SPAWN.x=p[0];SPAWN.z=p[1];Object.assign(car,{x:p[0],z:p[1],vx:0,vz:0,vF:0,spawned:false});}carMesh.visible=false;
  routeLocal();if(routeMesh){scene.remove(routeMesh);routeMesh.geometry.dispose();routeMesh=null;}placeT=0;cruise=null;$('where').textContent='';status('Ugrás: '+label+' – a város épül…',5);}
 
 /* ---------- hol vagyok ---------- */
@@ -2617,7 +2641,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  streamT-=dt;if(streamT<=0){streamT=.25;streaming();}trySpawn();
  if(car.spawned){if(started){acc+=dt;while(acc>=1/120){physics(1/120);acc-=1/120;}}
   if(car.impact>2.5)thud(car.impact);const ri=updateCar(dt);updateCam(dt);updSignals(dt);updTrees(dt);updPolice(dt);updMission(dt);checkViolations(dt);updMly(dt);updPhotos(dt);updShopSigns(dt);if(window.__fc){camera.position.set(...window.__fc[0]);if(window.__fc[2])camera.up.set(...window.__fc[2]);camera.lookAt(...window.__fc[1]);camera.up.set(0,1,0);if(window.__fc[3]){camera.fov=window.__fc[3];camera.aspect=window.__fc[4];camera.updateProjectionMatrix();}}updTraffic(dt);updTrams(dt);updRoute(dt);updPlace(dt);setWhere(ri&&ri.d<15?ri.name:'');}
- else{camH+=dt*.12;const g=terrainH(0,0),y=isNaN(g)?100:g;camera.position.set(Math.sin(camH)*90,y+55,Math.cos(camH)*90);camera.lookAt(0,y,0);}
+ else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}
  applyTime(dt);sky.position.copy(camera.position);
  for(const ch of chunks.values()){if(ch.state!=='ready'||!ch.rise)continue;const f=Math.min(1,(now-ch.t0)/900);if(f<1||ch.rise.scale.y!==1){const e=1-(1-f)**3;ch.rise.scale.y=Math.max(.001,e);ch.rise.position.y=ch.baseY*(1-e);}}
  texWater.offset.set(now*.00002,now*.000012);

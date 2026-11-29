@@ -27,5 +27,6 @@ async function search(){const q=$('q').value.trim();if(!q)return;
  catch(e){status('A keresés most nem elérhető.',3);}}
 $('qgo').onclick=search;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search();});$('clr').onclick=clearRoute;$('mclose').onclick=()=>toggleMap();
 function jump(lat,lon,label){gen++;for(const ch of [...chunks.values()])dispose(ch);inflight=0;for(const t of trams)scene.remove(t.grp);trams.length=0;traffic.length=0;
- lat0=lat;lon0=lon;LHT=leftHand(lat,lon);mlon=111320*Math.cos(lat0*Math.PI/180);wk.postMessage({t:'init',lat0,lon0});Object.assign(car,{x:0,z:0,vx:0,vz:0,vF:0,spawned:false});carMesh.visible=false;
+ // a világ origója rögzített rácspont (lásd originFor): ugyanarra a helyre visszatérve ugyanaz a koordinátarendszer és ugyanaz a pálya, a felépített csempék a gyorsítótárból azonnal jöhetnek
+ {const o=originFor(lat,lon);lat0=o[0];lon0=o[1];}LHT=leftHand(lat,lon);mlon=111320*Math.cos(lat0*Math.PI/180);wk.postMessage({t:'init',lat0,lon0});{const p=toXZ(lat,lon);SPAWN.x=p[0];SPAWN.z=p[1];Object.assign(car,{x:p[0],z:p[1],vx:0,vz:0,vF:0,spawned:false});}carMesh.visible=false;
  routeLocal();if(routeMesh){scene.remove(routeMesh);routeMesh.geometry.dispose();routeMesh=null;}placeT=0;cruise=null;$('where').textContent='';status('Ugrás: '+label+' – a város épül…',5);}

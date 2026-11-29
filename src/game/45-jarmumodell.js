@@ -54,11 +54,12 @@ function collide(){const fx=Math.sin(car.h),fz=Math.cos(car.h);
   for(const pc of police){if(Math.abs(pc.y-car.y)>2.5||Math.abs(pc.x-cx)>8||Math.abs(pc.z-cz)>8)continue;const sx=Math.sin(pc.vh),sz=Math.cos(pc.vh);for(const o of [1.2,-1.2]){const hit=pushOff(cx,cz,pc.x+sx*o,pc.z+sz*o,2.0,sx*pc.v,sz*pc.v);if(hit!=null){cx=car.x+fx*off;cz=car.z+fz*off;if(hit>3&&Math.abs(car.vF)>5&&performance.now()>crashT){crashT=performance.now()+3000;crime(1,'Nekimentél a rendőrautónak!');}}}}
   for(const t of trams)for(const s of t.sec){if(Math.abs(s.x-cx)>12||Math.abs(s.z-cz)>12||Math.abs(s.y-car.y)>3)continue;
    for(const o of [-3.2,0,3.2]){const hit=pushOff(cx,cz,s.x+Math.sin(s.h)*o,s.z+Math.cos(s.h)*o,2.35,Math.sin(s.h)*t.v,Math.cos(s.h)*t.v);if(hit!=null){cx=car.x+fx*off;cz=car.z+fz*off;if(hit>1)bell();}}}}}
-function resetCar(atOrigin){const x0=atOrigin?0:car.x,z0=atOrigin?0:car.z;let best=null,bd=1e9;
+const SPAWN={x:0,z:0};// az indulási pont (ugráskor a célpont helyi koordinátája)
+function resetCar(atOrigin){const x0=atOrigin?SPAWN.x:car.x,z0=atOrigin?SPAWN.z:car.z;let best=null,bd=1e9;
  forSegs(x0,z0,350,0,(a,k)=>{if(a[k+9]>1||a[k+7])return;const r=proj(x0,z0,a[k],a[k+1],a[k+3],a[k+4]),sc=r.d-(a[k+9]===0?20:0);if(sc<bd){bd=sc;best=[r.px,r.pz,a[k+3]-a[k],a[k+4]-a[k+1],a[k+6]];}});
- if(!best){if(atOrigin&&!isNaN(terrainH(0,0)))best=[0,0,0,1,0];else{status('Nincs út a közelben – még épül a város.',3);return;}}
+ if(!best){if(atOrigin&&!isNaN(terrainH(x0,z0)))best=[x0,z0,0,1,0];else{status('Nincs út a közelben – még épül a város.',3);return;}}
  let hd=Math.atan2(best[2],best[3]);if(!atOrigin&&Math.abs(wrap(hd-car.h))>Math.PI/2)hd+=Math.PI;
  const off=Math.min(best[4]*.45,2.2);car.x=best[0]-Math.cos(hd)*off;car.z=best[1]+Math.sin(hd)*off;car.h=hd;
  car.vx=car.vz=car.vF=car.vy=0;car.w=0;car.ax=0;car.steer=0;car.wet=0;GB.g=1;car.y=surfaceAt(car.x,car.z,1e4);if(isNaN(car.y))car.y=0;car.ground=true;
  if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';}}
-function trySpawn(){if(car.spawned)return;const t=tileOf(0,0),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}
+function trySpawn(){if(car.spawned)return;const t=tileOf(SPAWN.x,SPAWN.z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}

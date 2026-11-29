@@ -41,6 +41,7 @@ def setup_real(p,lat=None,lon=None):
     ctx.route('https://router.project-osrm.org/**',osrm);ctx.route('https://nominatim.openstreetmap.org/**',nomi)
     if os.environ.get('VJ_LIVE')!='1':ctx.route(_frozen_match,_frozen)
     ctx.route(lambda u:'vjpack.test/' in u,_pack)
+    if os.environ.get('VJ_PIDX'):ctx.add_init_script("localStorage.setItem('vj_pidx',%s)"%json.dumps(os.environ['VJ_PIDX']))
     if os.environ.get('VJ_PACKS'):ctx.add_init_script("localStorage.setItem('vj_packs',JSON.stringify(%s))"%json.dumps(os.environ['VJ_PACKS'].split(',')))
     pg=ctx.new_page();logs=[]
     pg.on('console',lambda m: logs.append(f'{m.type}: {m.text}'));pg.on('pageerror',lambda e: logs.append(f'PAGEERROR: {e}'))

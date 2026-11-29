@@ -867,18 +867,26 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    if(!best)continue;const ul=Math.hypot(best.dx,best.dz)||1,ux=best.dx/ul,uz=best.dz/ul,rx=-uz,rz=ux;let side=(x-best.px)*rx+(z-best.pz)*rz>=0?1:-1;
    if(bd<best.hw+1){x=best.px+rx*side*(best.hw+1.3);z=best.pz+rz*side*(best.hw+1.3);}const f=side>0?[-ux,-uz]:[ux,uz];SGN.push(x,MH(x,z),z,Math.atan2(f[0],f[1]),code);}}
  const F32=a=>new Float32Array(a),U32=a=>new Uint32Array(a);
- const out={t:'chunk',signs:SGN,tx,ty,gen:g,h:hg,wm,baseY:hsum/nV,
+ const out={t:'chunk',dOK:!!(D&&D.elements),signs:SGN,tx,ty,gen:g,h:hg,wm,baseY:hsum/nV,
   ground:{p:F32(gp),c:F32(gc),u:F32(gu),i:U32(gi),nV},roads:R.map(b=>({p:F32(b.p),u:F32(b.u),i:U32(b.i)})),walk:{p:F32(SW.p),u:F32(SW.u),i:U32(SW.i)},
   bed:{p:F32(BED.p),i:U32(BED.i)},rail:{p:F32(RAIL.p),i:U32(RAIL.i)},bridge:{p:F32(BR.p),n:F32(BR.n)},tlamp:{p:F32(TLM.p),n:F32(TLM.n)},
   wu:{p:F32(WU.p),n:F32(WU.n),u:F32(WU.u),c:F32(WU.c)},wg:{p:F32(WG.p),n:F32(WG.n),u:F32(WG.u),c:F32(WG.c)},roofs:{p:F32(RF.p),n:F32(RF.n),c:F32(RF.c)},
   water:{p:F32(WA.p),i:U32(WA.i)},trees:F32(TR),lamps:F32(lamps),demdec:DEMDEC,shs:F32(SHS),shn:SHN,fdbg:FUELP.map(f=>[+f.x.toFixed(1),+f.z.toFixed(1),f.mode||0,f.n,inBld(f.x,f.z)?1:0,f.dbgB||null,f.why||null]),rseg:F32(rseg),tseg:F32(tseg),cseg:F32(cseg),csrc:Uint8Array.from(CSRC),names,marks,rebuild:!!rebuild,ms:{p:F32(MS.p),i:U32(MS.i)},md:{p:F32(MD.p),u:F32(MD.u),i:U32(MD.i)},sig:F32(SG),sigN:F32(sigN),bx:{p:F32(BX.p),n:F32(BX.n),c:F32(BX.c)},wmo:{p:F32(WM.p),n:F32(WM.n),u:F32(WM.u),c:F32(WM.c)},wbr:{p:F32(WK.p),n:F32(WK.n),u:F32(WK.u),c:F32(WK.c)},style:ST.key,bidx:F32(bIdx),bunk:F32(BU),fac:F32(FAC),wpa:{p:F32(WP.p),n:F32(WP.n),u:F32(WP.u),c:F32(WP.c)}};
  const tl=[hg.buffer,wm.buffer,out.sig.buffer,out.sigN.buffer,out.trees.buffer,out.lamps.buffer,out.rseg.buffer,out.tseg.buffer,out.cseg.buffer];
  for(const o of [out.ground,out.ms,out.md,out.bx,out.wmo,out.wpa,...out.roads,out.walk,out.bed,out.rail,out.bridge,out.wu,out.wg,out.roofs,out.water])for(const k in o)if(o[k]&&o[k].buffer)tl.push(o[k].buffer);
- tm('vege');postMessage(out,tl);}
+ tm('vege');bcPut(out);postMessage(out,tl);}
 
 self.addEventListener('unhandledrejection',e=>console.error('W rej',e.reason&&e.reason.stack||e.reason));
 const queue=[];let busy=false,GEN=-1;
-async function pump(){if(busy)return;busy=true;while(queue.length){const m=queue.shift();try{await build(m.tx,m.ty,m.gen,m.rebuild);}catch(err){console.error('build',err&&err.stack);postMessage({t:'fail',tx:m.tx,ty:m.ty,gen:m.gen,msg:String(err&&err.message||err)});}}busy=false;}
+/* kész csempék gyorsítótára (IndexedDB): kulcs = verzió + origó + csempe; minden felépült csempe bekerül (a részletadattal való újraépítés felülírja; ha a tárolt csempéből hiányzik a részlet, betöltéskor újra kéri).
+   Ugyanoda visszatérve a csempe azonnal jön, feldolgozás nélkül. Méretkorlát: gépen 600 MB, telefonon 200 MB (a legrégebbiek törlődnek). */
+let BVER='',BCACHE=false,BIDX=null;const bKey=(tx,ty)=>'bt:'+BVER+':'+lat0.toFixed(6)+','+lon0.toFixed(6)+':'+tx+','+ty;
+async function bcGet(tx,ty){if(!BCACHE||!BVER)return null;try{return await idbGet(bKey(tx,ty));}catch(e){return null;}}
+async function bcIndex(){if(!BIDX){BIDX=(await idbGet('bt:index'))||{v:BVER,list:[]};if(BIDX.v!==BVER){for(const it of BIDX.list)idbDel(it[0]);BIDX={v:BVER,list:[]};}}return BIDX;}
+function bcPut(out){if(!BCACHE||!BVER||!dbH)return;let sz=0;const walk=o=>{if(!o||typeof o!=='object')return;if(ArrayBuffer.isView(o)){sz+=o.byteLength;return;}for(const k in o)walk(o[k]);};walk(out);
+ const k=bKey(out.tx,out.ty);try{dbH.transaction('t','readwrite').objectStore('t').put(out,k);}catch(e){return;}
+ bcIndex().then(ix=>{ix.list=ix.list.filter(it=>it[0]!==k);ix.list.push([k,sz]);let tot=0;for(const it of ix.list)tot+=it[1];const cap=(LOWMEM?200:600)*1048576;while(tot>cap&&ix.list.length>1){const it=ix.list.shift();tot-=it[1];idbDel(it[0]);}idbPut('bt:index',ix);});}
+async function pump(){if(busy)return;busy=true;while(queue.length){const m=queue.shift();try{if(!m.rebuild){const c=await bcGet(m.tx,m.ty);if(c&&c.gen!==undefined){c.gen=m.gen;c.cached=1;postMessage(c);if(!c.dOK){const g0=m.gen;detailOf(m.tx,m.ty).then(d=>{if(d)postMessage({t:'detail',tx:m.tx,ty:m.ty,gen:g0});});}continue;}}await build(m.tx,m.ty,m.gen,m.rebuild);}catch(err){console.error('build',err&&err.stack);postMessage({t:'fail',tx:m.tx,ty:m.ty,gen:m.gen,msg:String(err&&err.message||err)});}}busy=false;}
 let MLY='';const mCache=new Map();
 function mlySigns(tx,ty){const k=tx+','+ty;let p=mCache.get(k);if(p)return p;
  p=(async()=>{try{const r=await fetch('https://tiles.mapillary.com/maps/vtp/mly_map_feature_traffic_sign/2/14/'+tx+'/'+ty+'?access_token='+encodeURIComponent(MLY));if(!r.ok)return[];const L=readMVT(await r.arrayBuffer()),lay=L.traffic_sign||Object.values(L)[0];if(!lay)return[];
@@ -889,7 +897,7 @@ self.onmessage=e=>{const m=e.data;
  if(m.t==='cfg'){MLY=m.mly||'';if(m.lowmem)LOWMEM=true;return;}
  if(m.t==='memdbg'){let dem=0;for(const v of tileD.values())if(v&&v.byteLength)dem+=v.byteLength;self.postMessage({t:'memdbg',s:{prof:PROF,tilesP:tilesP.size,tileD:tileD.size,demMB:Math.round(dem/1e6),rmemo:rmemo.size,memo:memo.size,CTG:CTG.size,vmemo:vmemo.size,smemo:smemo.size,dCache:dCache.size,ctCache:ctCache.size,lcache:lcache.size,bpCache:bpCache.size,HOV:HOV.size,mCache:mCache.size,queue:queue.length}});return;}
  if(m.t==='hov'){const L=m.list;for(let i=0;i<L.length;i+=3)HOV.set(Math.round(L[i])+','+Math.round(L[i+1]),L[i+2]);return;}
- if(m.t==='init'){if(m.packs)PACKS=m.packs;lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
+ if(m.t==='init'){if(m.packs)PACKS=m.packs;if(m.packIndex)PACK_INDEX=m.packIndex;if(m.ver){BVER=m.ver;BCACHE=!!m.bcache;}lat0=m.lat0;lon0=m.lon0;mlon=111320*Math.cos(lat0*Math.PI/180);queue.length=0;}
  else if(m.t==='chunk'){if(m.gen>GEN){GEN=m.gen;for(let i=queue.length-1;i>=0;i--)if(queue[i].gen<GEN)queue.splice(i,1);}queue.push(m);if(!m.rebuild)prefetch(m.tx,m.ty);pump();}};// új helyre ugráskor a régi helyhez tartozó, még várakozó csempék kimaradnak
 // a sorban váró csempék hálózati adatai (vektorcsempe, domborzat, részletes OSM) már most, párhuzamosan töltődnek – a feldolgozás így nem vár a hálózatra
 function prefetch(tx,ty){try{layersOf(tx,ty).catch(()=>{});detailOf(tx,ty).catch(()=>{});const latN=fy2lat(ty),latS=fy2lat(ty+1),lonW=fx2lon(tx),lonE=fx2lon(tx+1);demBox(latS-.006,latN+.006,lonW-.009,lonE+.009).catch(()=>{});}catch(e){}}
