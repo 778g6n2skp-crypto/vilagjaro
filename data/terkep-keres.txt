@@ -1,3 +1,3 @@
 # Térképcsomag-gyártási kérés. Ha ez a fájl változik (push), a GitHub legyártja az itt felsorolt területek részletcsomagját.
-# Egy sor = egy Geofabrik-terület neve (pl. hungary, austria, europe/germany helyett: germany). A # kezdetű sor megjegyzés.
-hungary
+# Egy sor: Geofabrik-terület neve (pl. hungary, austria, germany), vagy kivágat: terület@név:minLon,minLat,maxLon,maxLat (tesztcsomag).
+hungary@budapest:18.92,47.40,19.20,47.60
