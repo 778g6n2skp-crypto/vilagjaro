@@ -1,0 +1,13 @@
+KÉSZ SanFrancisco km 4.4 láncok 38 lefedettség% 46 {'út alatt': 5, 'döccenés': 1, 'letérés': 3, 'leesés': 2}
+KÉSZ Tokio_Shibuya km 4.1 láncok 39 lefedettség% 24 {'elakadás': 12, 'út alatt': 17, 'leesés': 3, 'ütközés': 14, 'döccenés': 5, 'letérés': 3}
+KÉSZ Zermatt km 1.0 láncok 8 lefedettség% 100 {}
+KÉSZ Rio_SantaTeresa km 4.2 láncok 17 lefedettség% 48 {'döccenés': 1, 'letérés': 2, 'ütközés': 2, 'elakadás': 1}
+KÉSZ Manhattan km 4.0 láncok 19 lefedettség% 47 {'elakadás': 2}
+KÉSZ Mumbai km 4.3 láncok 21 lefedettség% 29 {'letérés': 1, 'leesés': 1, 'út alatt': 12}
+KÉSZ Nairobi km 4.0 láncok 28 lefedettség% 29 {'döccenés': 15, 'letérés': 6, 'leesés': 5, 'út alatt': 8, 'levegőben': 1}
+KÉSZ Lisszabon_Alfama km 4.4 láncok 28 lefedettség% 35 {'levegőben': 1, 'ütközés': 9, 'elakadás': 9, 'döccenés': 4, 'letérés': 3}
+KÉSZ Iowa_videk km 4.4 láncok 14 lefedettség% 38 {'döccenés': 8}
+KÉSZ Dubai km 4.5 láncok 25 lefedettség% 40 {'borulás': 2, 'ütközés': 2, 'elakadás': 4, 'letérés': 1, 'döccenés': 3}
+KÉSZ Budapest_Buda km 4.1 láncok 22 lefedettség% 46 {'döccenés': 2}
+KÉSZ Hongkong_Central km 4.1 láncok 41 lefedettség% 24 {'borulás': 8, 'leesés': 3, 'ütközés': 6, 'elakadás': 16, 'út alatt': 5, 'döccenés': 12, 'letérés': 5, 'levegőben': 3}
+KÉSZ Budapest_Taban km 4.1 láncok 26 lefedettség% 48 {'elakadás': 4, 'ütközés': 2, 'letérés': 1, 'út alatt': 7}

@@ -15,7 +15,7 @@ function updateCar(dt){const fx=Math.sin(car.h),fz=Math.cos(car.h),px=Math.cos(c
  for(const w of carParts.wheels)w.rotation.x+=car.vF*dt/.4;for(const p of carParts.pivots)p.rotation.y=car.steer;
  carParts.tail.emissiveIntensity=inp.brk&&car.vF>0?3:.5+tCur.night*1.5;
  const ri=roadInfo(car.x,car.z);car.onRoad=!!(ri&&ri.d<.6&&ri.cls<2)||!!(ri&&ri.d<.3);
- const th=terrainH(car.x,car.z),inW=!isNaN(th)&&car.ground&&car.y<th+.05&&waterAt();
+ const th=terrainH(car.x,car.z),inW=!isNaN(th)&&car.ground&&car.y<th+.05&&car.y>th-2.5&&waterAt();
  if(inW){car.wet+=dt;if(car.wet>1.2){status('Csobbanás! Vissza az útra…',2.5);resetCar(false);}}else car.wet=0;
  return ri;}
 function waterAt(){const t=tileOf(car.x,car.z),ch=chunks.get(t[0]+','+t[1]);if(!ch||!ch.wm)return false;const [la,lo]=toLL(car.x,car.z);
@@ -35,7 +35,7 @@ function updateCam(dt){const sp=Math.hypot(car.vx,car.vz);let dx=Math.sin(car.h)
  if(car.spawned)carMesh.visible=camMode!==3;// lökhárító-kamera: a saját autó nem lóg bele a képbe
  if(camMode===3){const hl2=(CAR.len||4.4)/2;cam.pos.set(car.x+Math.sin(car.h)*hl2*.9,car.y+1.05,car.z+Math.cos(car.h)*hl2*.9);cam.look.set(car.x+Math.sin(car.h)*30,car.y+1+Math.sin(car.pitch)*30,car.z+Math.cos(car.h)*30);camera.position.copy(cam.pos);}
  else{if(!dragging&&performance.now()-dragT>1600){camYaw*=Math.exp(-dt*2.2);camPit*=Math.exp(-dt*2.2);}const ch2=camH+camYaw;
-  let [d,h]=camMode===0?[7.2+s*.035,2.7+s*.01]:[14+s*.05,6.5];d*=camZoom;h=h*camZoom+camPit*d;const tx=car.x-Math.sin(ch2)*d,tz=car.z-Math.cos(ch2)*d;let ty=car.y+h;const g=terrainH(tx,tz);if(!isNaN(g))ty=Math.max(ty,g+1.2);
+  let [d,h]=camMode===0?[7.2+s*.035,2.7+s*.01]:[14+s*.05,6.5];d*=camZoom;h=h*camZoom+camPit*d;const tx=car.x-Math.sin(ch2)*d,tz=car.z-Math.cos(ch2)*d;let ty=car.y+h;const g=terrainH(tx,tz),gC=terrainH(car.x,car.z);if(!isNaN(gC)&&car.y<gC-3)ty=Math.min(ty,car.y+3.6);else if(!isNaN(g))ty=Math.max(ty,g+1.2);// alagútban a kamera a födém alatt marad
   const k=1-Math.exp(-dt*9);cam.pos.x+=(tx-cam.pos.x)*k;cam.pos.z+=(tz-cam.pos.z)*k;cam.pos.y+=(ty-cam.pos.y)*(1-Math.exp(-dt*5));
   cam.look.set(car.x+Math.sin(ch2)*4,car.y+1.2,car.z+Math.cos(ch2)*4);camera.position.copy(cam.pos);}
  const sk=CFG.shake?cam.shake+(s>30?(s-30)*.0008:0):0;camera.position.x+=(Math.random()-.5)*sk;camera.position.y+=(Math.random()-.5)*sk;

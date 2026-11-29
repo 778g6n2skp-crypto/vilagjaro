@@ -51,7 +51,7 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  const L=m.lamps,nl=L.length/4;
  if(nl){const pl=new THREE.InstancedMesh(GEO.pole,MAT.pole,nl),he=new THREE.InstancedMesh(GEO.head,MAT.lampHead,nl),pool=new THREE.InstancedMesh(GEO.pool,MAT.pool,nl);
   for(let q=0;q<nl;q++){L[q*4+1]=snap(L[q*4],L[q*4+1],L[q*4+2]);dummy.position.set(L[q*4],L[q*4+1],L[q*4+2]);dummy.rotation.set(0,L[q*4+3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();pl.setMatrixAt(q,dummy.matrix);he.setMatrixAt(q,dummy.matrix);
-   dummy.position.set(L[q*4]+Math.sin(L[q*4+3])*1.5,L[q*4+1]+.25,L[q*4+2]+Math.cos(L[q*4+3])*1.5);dummy.updateMatrix();pool.setMatrixAt(q,dummy.matrix);}
+   {const px=L[q*4]+Math.sin(L[q*4+3])*1.5,pz=L[q*4+2]+Math.cos(L[q*4+3])*1.5;dummy.position.set(px,snap(px,L[q*4+1]+.5,pz)+.06,pz);}dummy.updateMatrix();pool.setMatrixAt(q,dummy.matrix);}
   pl.castShadow=true;for(const im of [pl,he,pool])im.computeBoundingSphere();rise.add(pl,he);grp.add(pool);}
  const SG=m.sig,ns=SG.length/5;if(ns){const a=new THREE.InstancedMesh(GEO.sig,MAT.sigPole,ns),b=new THREE.InstancedMesh(GEO.sigBox,MAT.sigLamp,ns);
   const lamps=[0,1].map(g=>GEO.sigLamp.map((lg,ci)=>{const im=new THREE.InstancedMesh(lg,MAT.sigL[g][ci],ns);im.count=0;return im;}));
@@ -62,7 +62,7 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  if(swap&&oldGrp){scene.remove(oldGrp);oldGrp.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}
  if(route)routeDirty=true;
  if(swap)spDropChunk(key);
- Object.assign(ch,{demdec:m.demdec,baseCol:null,bunk:m.bunk,shs:m.shs,shn:m.shn,fdbg:m.fdbg,state:'ready',grp,rise,trees,fac:m.fac,bver:(ch.bver||0)+1,marks:m.marks,sigN:m.sigN,style:m.style,bidx:m.bidx,wallM,mly:0,h:m.h,rseg:m.rseg,tseg:m.tseg,cseg:m.cseg,names:m.names,wm:m.wm,baseY:m.baseY,t0:swap?-1e9:performance.now(),
+ Object.assign(ch,{demdec:m.demdec,baseCol:null,bunk:m.bunk,shs:m.shs,shn:m.shn,fdbg:m.fdbg,state:'ready',grp,rise,trees,fac:m.fac,bver:(ch.bver||0)+1,marks:m.marks,sigN:m.sigN,style:m.style,bidx:m.bidx,wallM,mly:0,h:m.h,rseg:m.rseg,tseg:m.tseg,cseg:m.cseg,csrc:m.csrc,names:m.names,wm:m.wm,baseY:m.baseY,t0:swap?-1e9:performance.now(),
   rh:mkHash(m.rseg,RS,3,-1),chh:mkHash(m.cseg,6,2,0),th:mkHash(m.tseg,6,3,2),rst:new Uint32Array(m.rseg.length/RS),cst:new Uint32Array(m.cseg.length/6),tst:new Uint32Array(m.tseg.length/6)});
  if(swap)resnap(ch);mlyApply(ch);phDropChunk(ch.key);}
 function resnap(ch){for(let i=traffic.length-1;i>=0;i--){const c=traffic[i];if(c.ch!==ch)continue;const a=ch.rseg;let best=-1,bd=4;

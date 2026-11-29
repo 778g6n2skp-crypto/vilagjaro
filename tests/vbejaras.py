@@ -45,7 +45,7 @@ JS_CHAIN = r"""
   // lefedettség
   for(let k=Math.max(0,pi-2);k<Math.min(segIds.length,pi+1);k++){const s=S[segIds[k]];const mx=(s.x0+s.x1)/2,mz=(s.z0+s.z1)/2;if(Math.hypot(c.x-mx,c.z-mz)<s.hw+2+s.L/2)s.cov=true;}
   // kormányzás és sebesség
-  const la=at(si+Math.max(7,c.vF*.9)),want=Math.atan2(la[0]-c.x,la[1]-c.z),he=Math.atan2(Math.sin(want-c.h),Math.cos(want-c.h));
+  const la=at(si+Math.max(4.5,c.vF*.8)),want=Math.atan2(la[0]-c.x,la[1]-c.z),he=Math.atan2(Math.sin(want-c.h),Math.cos(want-c.h));
   const ah=at(si+25),a2=at(si+6);const turnAhead=Math.abs(Math.atan2(Math.sin(Math.atan2(ah[0]-a2[0],ah[1]-a2[1])-Math.atan2(a2[0]-px,a2[1]-pz)),Math.cos(Math.atan2(ah[0]-a2[0],ah[1]-a2[1])-Math.atan2(a2[0]-px,a2[1]-pz))));
   const vt=turnAhead>.9?6:turnAhead>.45?9:(S[segIds[Math.min(segIds.length-1,pi-1)]].cls===0?15:11);
   v.inp.steer=Math.max(-1,Math.min(1,he*2.2));v.inp.thr=c.vF<vt?.8:0;v.inp.brk=c.vF>vt+3?.6:0;
