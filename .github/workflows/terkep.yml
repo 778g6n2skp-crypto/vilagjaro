@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p out
           START=$(date +%s)
-          java -Xmx11g -jar planetiler.jar generate-custom --schema=data/vj_reszletek.yml --area=${{ matrix.area }} --download --output=out/${{ matrix.area }}.pmtiles --force 2>&1 | tail -40 > out/naplo.txt || true
+          java -Xmx11g -jar planetiler.jar generate-custom --schema=data/vj_reszletek.yml --osm_url=geofabrik:${{ matrix.area }} --osm_path=data/sources/${{ matrix.area }}.osm.pbf --download --output=out/${{ matrix.area }}.pmtiles --force 2>&1 | tail -40 > out/naplo.txt || true
           echo "sec=$(( $(date +%s) - START ))" >> "$GITHUB_OUTPUT"
           ls -la out
       - name: Feltöltés (Hugging Face)

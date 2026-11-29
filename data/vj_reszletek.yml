@@ -3,15 +3,11 @@ schema_description: Nyers OSM-cimkek a Vilagjaro jatekhoz (epuletek, utak reszle
   fak, utcabutor, teruletek), z14
 attribution: <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy;
   OpenStreetMap contributors</a>
-args:
-  area:
-    description: Geofabrik kivonat neve
-    default: hungary
 sources:
   osm:
     type: osm
-    url: geofabrik:${ args.area }
-    local_path: ${ args.area }.osm.pbf
+    url: geofabrik:hungary
+    local_path: data/sources/hungary.osm.pbf
 layers:
 - id: vj_epulet
   features:
