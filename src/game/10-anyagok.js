@@ -75,6 +75,7 @@ const MAT={
  road:texRoad.map((t,k)=>detail(toon({map:t,roughness:.82,...po(-2-k,-3-k)}),.08,.07)),
  walk:toon({map:texWalk,roughness:.9,...po(-1,-2)}),bed:toon({color:0x8d8394,...po(-1,-2)}),rail:toon({color:0xd8dce6,...po(-6,-8)}),
  bridge:toon({color:0xa9a59d,roughness:.85,side:THREE.DoubleSide}),
+ tlamp:new THREE.MeshBasicMaterial({color:0xffe2a8,side:THREE.DoubleSide}),
  wu:pbrW(facade,{vertexColors:true}),wg:pbrW(shopT,{}),
  roof:toon({vertexColors:true,roughness:.72}),
  wmo:pbrW(modernT,{}),wbr:pbrW(brickT,{vertexColors:true}),wpa:pbrW(panelT,{vertexColors:true}),

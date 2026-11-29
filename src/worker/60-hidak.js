@@ -92,8 +92,8 @@ async function tunnelProfile(tx,ty,E,R,pr){
  for(const e of [full[0],full[full.length-1]]){try{await correctTile(Math.floor(lon2fx(e[0])),Math.floor(lat2fy(e[1])));}catch(err){}}
  let la0=90,la1=-90,lo0=180,lo1=-180;for(const q of full){la0=Math.min(la0,q[1]);la1=Math.max(la1,q[1]);lo0=Math.min(lo0,q[0]);lo1=Math.max(lo1,q[0]);}
  await demBox(la0-.003,la1+.003,lo0-.004,lo1+.004);
- const C=6.5;
- for(let i=0;i<=N;i++){const [lon,lat]=P[i];ter[i]=sAt(lat,lon);U[i]=ter[i]-C;const fx=lon2fx(lon),fy=lat2fy(lat),t2=[Math.floor(fx),Math.floor(fy)];let ct=null;try{ct=await correctTile(t2[0],t2[1]);}catch(e){}
+ const C=6.5,CTL=new Map();
+ for(let i=0;i<=N;i++){const [lon,lat]=P[i];ter[i]=sAt(lat,lon);U[i]=ter[i]-C;const fx=lon2fx(lon),fy=lat2fy(lat),t2=[Math.floor(fx),Math.floor(fy)],tk2=t2[0]+','+t2[1];let ct=CTL.get(tk2);if(ct===undefined){ct=null;try{ct=await correctTile(t2[0],t2[1]);}catch(e){}CTL.set(tk2,ct);}
   if(ct&&ct.wm){const c=Math.round((fx-t2[0])*G),r=Math.round((fy-t2[1])*G);if(ct.wm[r*(G+1)+c]&&i>0&&i<N){wet=true;U[i]=Math.min(U[i],waterLvl(lat,lon)-11);}}}
  // fedés: a két végpont terepét összekötő egyenes fölé emelkedő domb, víz vagy keresztező út/sín – ha egyik sincs, ez csak fedett útszakasz (kapualj, aluljáró-tető nélküli adat), a felszínen marad
  let hump=0;for(let i=1;i<N;i++)hump=Math.max(hump,ter[i]-(ter[0]+(ter[N]-ter[0])*i/N));

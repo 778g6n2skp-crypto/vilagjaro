@@ -30,6 +30,7 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  rib(m.walk,MAT.walk,1);if(m.ms.p.length)rib(m.ms,MAT.mark,6,false);if(m.md.p.length)rib(m.md,MAT.markD,6);m.roads.forEach((r,k)=>rib(r,MAT.road[k],[4,3,2][k]));rib(m.bed,MAT.bed,2,false);rib(m.rail,MAT.rail,5,false);
  if(m.water.p.length){const p=m.water.p,uv=new Float32Array(p.length/3*2);for(let q=0,v=0;q<p.length;q+=3,v+=2){uv[v]=p[q]/14;uv[v+1]=p[q+2]/14;}grp.add(mesh(geo({position:[p,3],uv:[uv,2],normal:[upN(p),3]},m.water.i),MAT.water));}
  if(m.bridge.p.length)grp.add(mesh(geo({position:[m.bridge.p,3],normal:[m.bridge.n,3]}),MAT.bridge,{cast:1}));
+ if(m.tlamp&&m.tlamp.p.length)grp.add(mesh(geo({position:[m.tlamp.p,3],normal:[m.tlamp.n,3]}),MAT.tlamp));
  if(m.signs&&m.signs.length){const S=m.signs,by=new Map();for(let k=0;k<S.length;k+=5){const c=S[k+4];if(!by.has(c))by.set(c,[]);by.get(c).push(k);}
   const np=S.length/5,pole=new THREE.InstancedMesh(signPole,MAT.pole,np),back=new THREE.InstancedMesh(signBack,signBackMat,np);let j=0;
   for(const [code,ks] of by){const face=new THREE.InstancedMesh(signGeo,signMat(code),ks.length);ks.forEach((k,i)=>{S[k+1]=snap(S[k],S[k+1],S[k+2]);dummy.position.set(S[k],S[k+1],S[k+2]);dummy.rotation.set(0,S[k+3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();face.setMatrixAt(i,dummy.matrix);pole.setMatrixAt(j,dummy.matrix);back.setMatrixAt(j++,dummy.matrix);});face.computeBoundingSphere();grp.add(face);}
