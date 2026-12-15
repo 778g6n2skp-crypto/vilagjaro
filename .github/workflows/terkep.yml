@@ -52,9 +52,10 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: ${{ vars.HF_REPO }}
         run: |
+          echo "token=$([ -n "$HF_TOKEN" ] && echo van || echo NINCS) repo=${HF_REPO:-NINCS}" > out/hf.txt
           if [ "${{ steps.gy.outputs.cut }}" = "1" ] || [ -z "$HF_TOKEN" ] || [ -z "$HF_REPO" ] || [ ! -s out/${{ steps.gy.outputs.name }}.pmtiles ]; then echo "res=kihagyva" >> "$GITHUB_OUTPUT"; exit 0; fi
           pip install -q huggingface_hub
-          python3 tools/hf_feltolt.py out/${{ steps.gy.outputs.name }}.pmtiles ${{ steps.gy.outputs.name }} > out/hf.txt 2>&1 && echo "res=ok" >> "$GITHUB_OUTPUT" || echo "res=hiba" >> "$GITHUB_OUTPUT"
+          python3 tools/hf_feltolt.py out/${{ steps.gy.outputs.name }}.pmtiles ${{ steps.gy.outputs.name }} >> out/hf.txt 2>&1 && echo "res=ok" >> "$GITHUB_OUTPUT" || echo "res=hiba" >> "$GITHUB_OUTPUT"
           URL="https://huggingface.co/datasets/$HF_REPO/resolve/main/reszletek/${{ steps.gy.outputs.name }}.pmtiles"
           curl -sSL -D out/fejlec.txt -o /dev/null -H "Origin: https://778g6n2skp-crypto.github.io" -H "Range: bytes=0-126" "$URL" || true
       - name: Kivágat a tesztcsomag ágra
