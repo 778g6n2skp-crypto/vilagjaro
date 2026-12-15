@@ -1,4 +1,5 @@
 # Részletes térképcsomag gyártása a nyers OpenStreetMap-adatból (Planetiler, data/vj_reszletek.yml séma), ingyenes GitHub-gépen.
+# futtatás: 2026-12-16 HF_TOKEN javítva
 # Indítás: a data/terkep-keres.txt módosítása (push), kézzel (Actions fül → Run workflow), vagy havonta automatikusan.
 # Az eredmény (méret, idő, hiba) a 'statusz' ágra kerül: statusz/<terület>.json
 name: terkepcsomag
