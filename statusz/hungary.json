@@ -1,10 +1,10 @@
 {
-  "terulet": "budapest",
-  "masodperc": 3,
+  "terulet": "hungary",
+  "masodperc": 2,
   "bajt": 0,
   "hf": "kihagyva",
   "hf_kimenet": "",
   "cors_range_fejlec": "",
   "naplo": "You are using Java 21 but Planetiler requires 25 or later. Install a newer Java (ie. from https://adoptium.net) or see https://github.com/onthegomap/planetiler#install for other ways to run planetiler.\n",
-  "ido": "2026-12-02T05:12:53Z"
+  "ido": "2026-12-15T23:25:56Z"
 }
