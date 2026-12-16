@@ -6,12 +6,10 @@ addEventListener('pointermove',e=>{if(!dragging)return;camYaw-=(e.clientX-lastPX
 $('c').addEventListener('wheel',e=>{camZoom=Math.max(.6,Math.min(2.2,camZoom*(e.deltaY>0?1.08:.93)));e.preventDefault();},{passive:false});
 const cam={pos:new THREE.Vector3(0,5,-10),look:new THREE.Vector3(),shake:0};
 function updateCar(dt){const fx=Math.sin(car.h),fz=Math.cos(car.h),px=Math.cos(car.h),pz=-Math.sin(car.h);
- const hf=surfaceAt(car.x+fx*1.4,car.z+fz*1.4,car.y),hb=surfaceAt(car.x-fx*1.4,car.z-fz*1.4,car.y),hl=surfaceAt(car.x+px*.8,car.z+pz*.8,car.y),hr=surfaceAt(car.x-px*.8,car.z-pz*.8,car.y);
- car.slope=Math.max(-.5,Math.min(.5,(hf-hb)/2.8));const tp=car.ground?Math.atan2(hf-hb,2.8):car.pitch*.98,tr=car.ground?Math.atan2(hl-hr,1.6):car.roll;
- car.pitch+=(tp-car.pitch)*Math.min(1,dt*12);car.roll+=(tr-car.roll)*Math.min(1,dt*12);
- const lat=car.vF*car.vF*Math.tan(car.steer)/(CAR.len*.6);car.lean+=(Math.max(-.07,Math.min(.07,-lat*.005))-car.lean)*Math.min(1,dt*6);
- const acc=inp.brk&&car.vF>1?.04:inp.thr?-.022:0;car.dip+=(acc-car.dip)*Math.min(1,dt*5);
- carMesh.position.set(car.x,car.y,car.z);carMesh.rotation.set(-car.pitch,car.h,car.roll,'YXZ');carParts.body.rotation.set(car.dip,0,car.lean);
+ // a kerekek a talajsíkon állnak, a karosszéria a felfüggesztés szerint bólint, dől és emelkedik (lásd suspension)
+ if(car.ground&&car.gc!=null){carMesh.position.set(car.x,car.gc,car.z);carMesh.rotation.set(-car.gp,car.h,car.gr,'YXZ');
+  carParts.body.rotation.set(-((car.pitch||0)-car.gp),0,(car.roll||0)-car.gr);carParts.body.position.y=Math.max(-.12,Math.min(.25,car.y-car.gc));}
+ else{carMesh.position.set(car.x,car.y,car.z);carMesh.rotation.set(-(car.pitch||0),car.h,car.roll||0,'YXZ');carParts.body.rotation.set(0,0,0);carParts.body.position.y=0;}
  for(const w of carParts.wheels)w.rotation.x+=car.vF*dt/.4;for(const p of carParts.pivots)p.rotation.y=car.steer;
  carParts.tail.emissiveIntensity=inp.brk&&car.vF>0?3:.5+tCur.night*1.5;
  const ri=roadInfo(car.x,car.z);car.onRoad=!!(ri&&ri.d<.6&&ri.cls<2)||!!(ri&&ri.d<.3);

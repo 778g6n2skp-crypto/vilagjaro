@@ -5,17 +5,36 @@ function place(c,S){const a=c.ch[S===RS?'rseg':'tseg'],k=c.k,[ax,az,bx,bz]=segDi
  const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||.01,ux=dx/L,uz=dz/L;c.L=L;c.ux=ux;c.uz=uz;
  let off=0;if(S===RS){const hw=a[k+6],ow=a[k+10],L=a[k+11];if(L>=2||(ow&&hw>3.2)){const LL=L||2,lw=2*hw/LL;if(ow)off=hw-((c.lane%LL)+.5)*lw;else{const n=Math.max(1,Math.floor(LL/2));off=((c.lane%n)+.5)*lw;}}else off=ow?0:Math.min(hw*.48,2.3);}
  if(LHT)off=-off;c.tx_=ax+dx*c.t-uz*off;c.tz_=az+dz*c.t+ux*off;c.ty_=ay+(by-ay)*c.t;}
-function nextSeg(c,S){const a=c.ch[S===RS?'rseg':'tseg'],k=c.k,[,,bx,bz]=segDir(a,k,c.dir),ux=c.ux,uz=c.uz,cands=[];
+function chooseNext(c,S){const a=c.ch[S===RS?'rseg':'tseg'],k=c.k,[,,bx,bz]=segDir(a,k,c.dir),ux=c.ux,uz=c.uz,cands=[];
  forSegs(bx,bz,2.6,S===RS?0:2,(s,q,ch)=>{if(ch===c.ch&&q===k)return;if(S===RS&&s[q+9]>1)return;const ow=S===RS&&!c.chase?s[q+10]:0,opts=[];
   const d1=Math.hypot(s[q]-bx,s[q+1]-bz),d2=Math.hypot(s[q+3]-bx,s[q+4]-bz);
   if(d1<2.6&&ow>=0)opts.push([1,0]);if(d2<2.6&&ow<=0)opts.push([-1,0]);
   if(!opts.length){const r=proj(bx,bz,s[q],s[q+1],s[q+3],s[q+4]);if(r.d<1.8&&r.t>.01&&r.t<.99){const sx=s[q+3]-s[q],sz=s[q+4]-s[q+1],sl=Math.hypot(sx,sz)||1,dd=(sx*ux+sz*uz)/sl;
    if(dd>.8&&ow>=0)opts.push([1,r.t]);else if(dd<-.8&&ow<=0)opts.push([-1,1-r.t]);}}
   for(const o of opts){const dx=(s[q+3]-s[q])*o[0],dz=(s[q+4]-s[q+1])*o[0],l=Math.hypot(dx,dz)||1,dot=(dx*ux+dz*uz)/l;if(dot<-.2)continue;cands.push({ch,k:q,dir:o[0],t:o[1],dot});}});
- if(!cands.length)return false;cands.sort((p,q)=>q.dot-p.dot);
+ if(!cands.length)return null;cands.sort((p,q)=>q.dot-p.dot);
  let pick=cands[0];if(cands.length>1&&S===RS){const cr=a[k+13];let tot=0;const w=cands.map(q=>{const r=q.ch.rseg[q.k+13],st=Math.max(0,q.dot);let x=(.12+st*st*2.2)*(RW(r)+.04)/(RW(cr)+.04);if(r>cr+.9)x*=.35;if(q.ch.rseg[q.k+8]===a[k+8]&&a[k+8]>=0)x*=1.6;tot+=x;return x;});let rr=Math.random()*tot;for(let i=0;i<cands.length;i++){rr-=w[i];if(rr<=0){pick=cands[i];break;}}}
  else if(cands.length>1&&Math.random()>.65)pick=cands[1+Math.floor(Math.random()*(cands.length-1))];
  if(c.chase){const tx=car.x-bx,tz=car.z-bz,tl=Math.hypot(tx,tz)||1;const sc=q=>{const a2=q.ch[S===RS?'rseg':'tseg'],k2=q.k,dx=(a2[k2+3]-a2[k2])*q.dir,dz=(a2[k2+4]-a2[k2+1])*q.dir,l=Math.hypot(dx,dz)||1;return -(dx*tx+dz*tz)/(l*tl)-q.dot*.15;};pick=cands.reduce((b,q)=>sc(q)<sc(b)?q:b,cands[0]);}
+ pick.nc=cands.length;return pick;}
+// a szakasz iránya és hossza (a terv bejárásához)
+function segU(ch,k,dir,S){const a=ch[S===RS?'rseg':'tseg'],[ax,az,bx,bz]=segDir(a,k,dir),dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||.01;return[dx/L,dz/L,L];}
+/* előretervezés: az autó ~70 m-re előre eldönti, merre megy, így a kanyar vagy a zsákutca előtt időben, kényelmesen lassít.
+   c.plan: a következő szakaszok listája; c.planEnd: igaz, ha a terv vége zsákutca (nincs tovább). */
+function planAhead(c){if(!c.plan)c.plan=[];const P=c.plan;
+ while(P.length&&P[0].ch.state!=='ready')P.length=0;
+ let len=(1-c.t)*c.L;for(const q of P)len+=q.L*(1-q.t);
+ let n=0;while(!c.planEnd&&len<70&&P.length<14&&n++<4){const last=P.length?P[P.length-1]:null,tmp=last?{ch:last.ch,k:last.k,dir:last.dir,ux:last.ux,uz:last.uz,chase:c.chase}:c;
+  const pk=chooseNext(tmp,RS);if(!pk){c.planEnd=true;break;}const u=segU(pk.ch,pk.k,pk.dir,RS);pk.ux=u[0];pk.uz=u[1];pk.L=u[2];P.push(pk);len+=pk.L*(1-pk.t);}}
+// a terv alapján megengedett sebesség: minden kanyar előtt ~2 m/s²-es lassítással elérhető kanyarsebesség (oldalgyorsulás ~2,6 m/s²)
+function planSpeed(c){let tgt=1e9,d=(1-c.t)*c.L,Lp=c.L;const P=c.plan||[];
+ for(let i=0;i<P.length;i++){const q=P[i],th=Math.acos(Math.max(-1,Math.min(1,q.dot)));if(th>.06){let R=Math.max(5,Math.min(Lp,q.L)/th);if(q.nc>1&&th>.35)R=Math.min(R,9);
+   const vc=Math.sqrt(2.6*R);tgt=Math.min(tgt,Math.sqrt(vc*vc+4*Math.max(0,d-1.5)));}
+  d+=q.L*(1-q.t);Lp=q.L;if(d>80)break;}
+ if(c.planEnd)tgt=Math.min(tgt,Math.max(1.3,Math.sqrt(5*Math.max(0,d-3))));return tgt;}
+function nextSeg(c,S){let pick=null;
+ if(S===RS&&c.plan&&c.plan.length&&c.plan[0].ch.state==='ready'&&!c.chase)pick=c.plan.shift();else{if(c.plan)c.plan.length=0;c.planEnd=false;pick=chooseNext(c,S);}
+ if(!pick){if(c.plan)c.plan.length=0;c.planEnd=false;return false;}
  c.ch=pick.ch;c.k=pick.k;c.dir=pick.dir;c.t=pick.t;if(pick.dot<.75)c.turn=1.2;if(S===RS&&!c.chase){const sp=c.ch.rseg[c.k+12];c.vmax=c.base*(sp>0?sp/3.6:c.ch.rseg[c.k+9]===0?13.5:8.5);}return true;}
 function advance(c,ds,S){c.t+=ds/c.L;let n=0;while(c.t>=1&&n++<6){const over=(c.t-1)*c.L;if(!nextSeg(c,S))return false;place(c,S);c.t+=over/c.L;}place(c,S);return true;}
 const RW=r=>r<1?1.45:r<2?1.3:r<3?1:r<4?.78:r<5?.5:r<5.5?.075:r<6.5?.025:0;
@@ -38,26 +57,35 @@ function trafficTarget(){let len=0;for(const ch of chunks.values()){if(ch.state!
 function updTraffic(dt){wantT-=dt;if(wantT<=0){wantT=2;trafficTarget();}aiSpawnT-=dt;if(aiSpawnT<=0&&traffic.length<wantAI){aiSpawnT=.04;spawnAI();spawnAI();}
  for(let i=traffic.length-1;i>=0;i--){const c=traffic[i];
   if(c.ch.state!=='ready'||Math.hypot(c.x-car.x,c.z-car.z)>420){traffic.splice(i,1);continue;}
-  const fx=Math.sin(c.vh),fz=Math.cos(c.vh);let tgt=c.turn>0?5:Math.min(c.vmax,c.ch.rseg[c.k+6]<2.6?5.5:c.vmax);
+  const fx=Math.sin(c.vh),fz=Math.cos(c.vh);let tgt=Math.min(c.vmax,c.ch.rseg[c.k+6]<2.6?5.5:c.vmax);let lead=null;
+  if(!c.chase){planAhead(c);tgt=Math.min(tgt,planSpeed(c));}
   const myL=AITYPES[c.type].len/2;const look=(ox,oz,len,oh,oid,ov)=>{const rx=ox-c.x,rz=oz-c.z,al=rx*fx+rz*fz,lt=Math.abs(rx*fz-rz*fx);
-   if(oid!=null&&al>-.2&&al<myL+.3&&lt<1.9&&oh!=null&&fx*Math.sin(oh)+fz*Math.cos(oh)>.5&&c.id>oid){tgt=Math.min(tgt,Math.max(0,(ov||0)-2));return;}
+   if(oid!=null&&al>-.2&&al<myL+.3&&lt<1.9&&oh!=null&&fx*Math.sin(oh)+fz*Math.cos(oh)>.5&&c.id>oid){if((ov||0)>1)tgt=Math.min(tgt,Math.max(0,(ov||0)-2));return;}
    if(al<myL+.3||al>10+len+c.v*1.6)return;
-   const ch2=oh==null?1:fx*Math.sin(oh)+fz*Math.cos(oh);if(ch2<-.3){if(lt<1&&al<14)tgt=Math.min(tgt,Math.max(1.2,(al-6)*.5));return;}if(lt<2.1)tgt=Math.min(tgt,Math.max(0,(al-3.2-len)/1.35));};
+   const ch2=oh==null?1:fx*Math.sin(oh)+fz*Math.cos(oh);if(ch2<-.3){if(lt<1&&al<14)tgt=Math.min(tgt,Math.max(1.2,(al-6)*.5));return;}
+   if(lt<2.1){const gap=al-len-2.5;
+    // azonos irányú: követés; keresztben álló: csak ha egészen közel van, és holtpontnál az azonosító dönt (az egyik mindig elindul)
+    if(ch2>.6){const vl=(ov||0)*ch2;if(!lead||gap<lead.s)lead={s:gap,v:vl};}else if(gap<2.5&&(oid==null||c.id>oid)){if(!lead||gap<lead.s)lead={s:gap,v:0};}}};
   const myR=c.ch.rseg[c.k+13];let yielding=false;
   for(const o of traffic){if(o===c||Math.abs(o.x-c.x)>34||Math.abs(o.z-c.z)>34)continue;const len=AITYPES[o.type].len/2-.5+AITYPES[c.type].len/2-2;look(o.x,o.z,len,o.vh,o.id,o.v);
    const ofx=Math.sin(o.vh),ofz=Math.cos(o.vh),cosA=fx*ofx+fz*ofz;if(Math.abs(cosA)>.72)continue;
    const rx=o.x-c.x,rz=o.z-c.z,vx=ofx*o.v-fx*c.v,vz=ofz*o.v-fz*c.v,vv=vx*vx+vz*vz,tc=vv>.01?Math.max(0,Math.min(3,-(rx*vx+rz*vz)/vv)):0,mx=rx+vx*tc,mz=rz+vz*tc;
    if(mx*mx+mz*mz>4.2*4.2||rx*fx+rz*fz<-2)continue;const oR=o.ch.rseg[o.k+13],onRight=(rx*-fz+rz*fx>0)!==LHT;
-   const prio=oR<myR-.4||(Math.abs(oR-myR)<=.4&&onRight)||o.v>3&&c.v<1&&tc<1.2;if(prio&&!(c.wait>3.5&&!(o.wait>3.5&&o.id<c.id))){const den=fx*ofz-fz*ofx;let st=null;if(Math.abs(den)>.3)st=(rx*ofz-rz*ofx)/den;
-    if(st!=null&&st<myL+.6)continue;yielding=true;tgt=Math.min(tgt,st!=null?Math.max(0,(st-myL-3.2)/1.4):Math.max(0,(Math.hypot(rx,rz)-7)/1.6));}}
-  c.wait=yielding&&c.v<.6?(c.wait||0)+dt:0;if(c.wait>6)c.wait=0;
+   const prio=oR<myR-.4||(Math.abs(oR-myR)<=.4&&onRight)||o.v>3&&c.v<1&&tc<1.2;if(prio&&(!(c.go>0)||(o.v>1.5&&tc<1.5))&&!(c.wait>3.5&&!(o.wait>3.5&&o.id<c.id))){const den=fx*ofz-fz*ofx;let st=null;if(Math.abs(den)>.3)st=(rx*ofz-rz*ofx)/den;
+    if(st!=null&&st<myL+.6)continue;yielding=true;tgt=Math.min(tgt,Math.sqrt(6*Math.max(0,st!=null?st-myL-3.2:Math.hypot(rx,rz)-7)));}}
+  // aki hosszú várakozás után elindult, 4 s-ig végigmegy a kereszteződésen (nem áll meg újra elsőbbség miatt)
+  if(!yielding&&(c.wait||0)>3.5)c.go=4;c.go=Math.max(0,(c.go||0)-dt);
+  c.wait=yielding&&c.v<.6?(c.wait||0)+dt:yielding?(c.wait||0):0;if(c.wait>8)c.wait=0;
   c._why=(c.sigL!=null&&c.sigL<.5?'lámpa ':'')+(yielding?'elsőbbség ':'')+(tgt<.5&&!yielding&&!(c.sigL!=null&&c.sigL<.5)?'előtte autó ':'');
-  look(car.x,car.z,1.5,Math.abs(car.vF)>.5?(car.vF>0?car.h:car.h+Math.PI):null);for(const t of trams)for(const s of t.sec)if(Math.abs(s.x-c.x)<30&&Math.abs(s.z-c.z)<30)look(s.x,s.z,4,s.h);
+  if(!window.__ghost&&Math.abs(car.y-c.y)<3)look(car.x,car.z,1.5,Math.abs(car.vF)>.5?(car.vF>0?car.h:car.h+Math.PI):null,null,Math.abs(car.vF));for(const t of trams)for(const s of t.sec)if(Math.abs(s.x-c.x)<30&&Math.abs(s.z-c.z)<30)look(s.x,s.z,4,s.h,null,t.v);
   c.sigT=(c.sigT||0)-dt;if(c.sigT<=0){c.sigT=.2+Math.random()*.1;c.sigL=sigLimit(c,fx,fz);}if(c.sigL!=null)tgt=Math.min(tgt,c.sigL);
-  if(c.stop>0){c.stop-=dt;tgt=0;}c.turn=Math.max(0,c.turn-dt);
-  c.v+=Math.max(-8.5*dt,Math.min((c.v<4?2.6:1.9)*dt,tgt-c.v));
-  if(!advance(c,c.v*dt,RS)){if(!c.ch.rseg[c.k+10]){c.dir=-c.dir;c.t=0;place(c,RS);TST.flip++;}else{traffic.splice(i,1);TST.gone++;continue;}}
-  const k=1-Math.exp(-dt*10);c.x+=(c.tx_-c.x)*k;c.z+=(c.tz_-c.z)*k;c.y+=(c.ty_-c.y)*k;c.vh+=wrap(Math.atan2(c.ux,c.uz)-c.vh)*Math.min(1,dt*6);}
+  if(c.stop>0){c.stop-=dt;tgt=0;}
+  // gyorsulás: IDM (Treiber) – szabad úton a célsebességhez simul, mögötte követési idővel és sebességkülönbséggel számolt biztonsági távolság
+  {const heavy=c.type===3,A=heavy?1:1.5,B=2.5,T=1.3,s0=2,v=c.v;let acc=tgt>=v?A*(1-(v/Math.max(.5,tgt))**4):-Math.min(7,(v-tgt)*2.2);
+   if(lead){const ss=s0+Math.max(0,v*T+v*(v-lead.v)/(2*Math.sqrt(A*B)));acc-=A*(ss/Math.max(.4,lead.s))**2;}
+   c.acc=Math.max(-8.5,Math.min(A+.8,acc));c._lead=lead;c._tgt=tgt;c.v=Math.max(0,c.v+c.acc*dt);}
+  if(!advance(c,c.v*dt,RS)){if(!c.ch.rseg[c.k+10]){c.dir=-c.dir;c.t=0;c.plan=[];c.planEnd=false;place(c,RS);TST.flip++;}else{traffic.splice(i,1);TST.gone++;continue;}}
+  const k=1-Math.exp(-dt*Math.max(3,Math.min(10,c.v*1.2)));c.x+=(c.tx_-c.x)*k;c.z+=(c.tz_-c.z)*k;c.y+=(c.ty_-c.y)*k;c.vh+=wrap(Math.atan2(c.ux,c.uz)-c.vh)*Math.min(1,dt*Math.max(1.5,c.v/Math.max(3,.6*c.v)));}
  const cnt=AITYPES.map(()=>0);
  for(const c of traffic){const m=aiMeshes[c.type],i=cnt[c.type]++;if(i>=90)continue;dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,c.vh,0);dummy.scale.set(1,1,1);dummy.updateMatrix();
   m.b.setMatrixAt(i,dummy.matrix);m.d.setMatrixAt(i,dummy.matrix);m.l.setMatrixAt(i,dummy.matrix);m.b.setColorAt(i,c.col);}

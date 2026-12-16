@@ -1,0 +1,5 @@
+SanFrancisco 37.8010 -122.4190
+Zermatt 46.0207 7.7491
+Hongkong_Central 22.2810 114.1580
+Manhattan 40.7549 -73.9840
+Budapest_Taban 47.4925 19.0425
