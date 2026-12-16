@@ -2309,7 +2309,7 @@ const GEARS=[0,12,23,34,46,70];let tN=-1;
 function updAudio(){if(!au)return;const sp=Math.abs(car.vF),t=au.c.currentTime;let gi=0;while(gi<4&&sp>GEARS[gi+1]*CAR.vmax/58)gi++;
  const rpm=sp<.5?.14:Math.max(.14,car.rpm||.2),fr=CAR.snd[1]+rpm*CAR.snd[2];au.o3.frequency.setTargetAtTime(fr*2,t,.05);
  au.o1.frequency.setTargetAtTime(fr,t,.05);au.o2.frequency.setTargetAtTime(fr*.5,t,.05);au.lp.frequency.setTargetAtTime(380+rpm*1500,t,.05);
- {const m=muted?0:CFG.vMaster;au.master.gain.setTargetAtTime(m,t,.05);au.busE.gain.setTargetAtTime(mapOpen||setOpen?0:CFG.vEngine,t,.1);au.busA.gain.setTargetAtTime(CFG.vAmb,t,.1);au.busM.gain.setTargetAtTime(CFG.radio?CFG.vMusic*.9:0,t,.2);au.busS.gain.setTargetAtTime(CFG.siren?1:0,t,.1);}
+ {const m=muted?0:CFG.vMaster;au.master.gain.setTargetAtTime(m,t,.05);au.busE.gain.setTargetAtTime(mapOpen||setOpen||garageOpen?0:CFG.vEngine,t,.1);au.busA.gain.setTargetAtTime(CFG.vAmb,t,.1);au.busM.gain.setTargetAtTime(CFG.radio?CFG.vMusic*.9:0,t,.2);au.busS.gain.setTargetAtTime(CFG.siren?1:0,t,.1);}
  musicTick();
  const on=started&&!mapOpen;au.g.gain.setTargetAtTime(on?.026+inp.thr*.036:0,t,.08);if(tN!==carSel){tN=carSel;au.o1.type=CAR.snd[0];}
  au.ng.gain.setTargetAtTime(on&&car.ground?Math.max(0,Math.min(1,(car.slip-3)/9))*.08:0,t,.06);
@@ -2420,8 +2420,8 @@ async function toggleMap(){mapOpen=!mapOpen;$('mapapp').classList.toggle('on',ma
  meMk.setLngLat([lo,la]).setRotation(bearing());}
 function pickPoint(lat,lon,label){if(!mapObj)return;if(destMk)destMk.remove();
  const box=document.createElement('div');box.className='pop';const b=document.createElement('b');b.textContent=label;box.appendChild(b);
- const r=document.createElement('button');r.className='btn';r.textContent='Útvonal ide';r.onclick=()=>{setRoute(lat,lon);};
- const t=document.createElement('button');t.className='btn alt';t.textContent='Teleport ide';t.onclick=()=>{toggleMap();jump(lat,lon,label);};box.append(r,t);
+ const r=document.createElement('button');r.className='btn alt';r.textContent='Útvonal ide';r.onclick=()=>{setRoute(lat,lon);};
+ const t=document.createElement('button');t.className='btn';t.textContent='Teleport ide';t.onclick=()=>{toggleMap();jump(lat,lon,label);};box.append(t,r);
  destMk=new maplibregl.Marker({color:'#ff5d8f'}).setLngLat([lon,lat]).setPopup(new maplibregl.Popup({offset:28,closeButton:false}).setDOMContent(box)).addTo(mapObj);destMk.togglePopup();}
 async function search(){const q=$('q').value.trim();if(!q)return;
  try{const [la,lo]=toLL(car.x,car.z);const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q)+'&viewbox='+(lo-.3)+','+(la+.2)+','+(lo+.3)+','+(la-.2));const js=await r.json();
@@ -2652,12 +2652,17 @@ function drawMini(){const W=mc.width,R=W/2;mg.setTransform(1,0,0,1,0,0);mg.clear
 $('gopen').onclick=()=>toggleGarage();$('gclose').onclick=()=>toggleGarage();
 $('go').onclick=()=>{started=true;$('start').classList.add('hide');initAudio();$('c').focus();if(TOUCH){const de=document.documentElement,rf=de.requestFullscreen||de.webkitRequestFullscreen;try{const pr=rf&&rf.call(de);if(pr&&pr.then)pr.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}};
 
+// a kistérképre kattintva/koppintva megnyílik a nagy térkép (onnan lehet teleportálni)
+mc.style.cursor='pointer';mc.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(started&&!setOpen&&!garageOpen&&!mapOpen)toggleMap();});
+
 /* ---------- fő ciklus ---------- */
 let last=performance.now(),acc=0,frame=0,streamT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;frame++;readInput(dt);
  streamT-=dt;if(streamT<=0){streamT=.25;streaming();}trySpawn();
- if(car.spawned){if(started){acc+=dt;while(acc>=1/120){physics(1/120);acc-=1/120;}}
-  if(car.impact>2.5)thud(car.impact);const ri=updateCar(dt);updateCam(dt);updSignals(dt);updTrees(dt);updPolice(dt);updMission(dt);checkViolations(dt);updMly(dt);updPhotos(dt);updShopSigns(dt);if(window.__fc){camera.position.set(...window.__fc[0]);if(window.__fc[2])camera.up.set(...window.__fc[2]);camera.lookAt(...window.__fc[1]);camera.up.set(0,1,0);if(window.__fc[3]){camera.fov=window.__fc[3];camera.aspect=window.__fc[4];camera.updateProjectionMatrix();}}updTraffic(dt);updTrams(dt);updRoute(dt);updPlace(dt);setWhere(ri&&ri.d<15?ri.name:'');}
+ // szünet: amíg a térkép, a beállítások vagy a garázs nyitva van, a világ áll (fizika, forgalom, rendőrség, küldetésóra)
+ const paused=mapOpen||setOpen||garageOpen;
+ if(car.spawned){if(started&&!paused){acc+=dt;while(acc>=1/120){physics(1/120);acc-=1/120;}}else acc=0;
+  if(!paused&&car.impact>2.5)thud(car.impact);const ri=updateCar(paused?0:dt);updateCam(dt);if(!paused){updSignals(dt);updTrees(dt);updPolice(dt);updMission(dt);checkViolations(dt);}updMly(dt);updPhotos(dt);updShopSigns(dt);if(window.__fc){camera.position.set(...window.__fc[0]);if(window.__fc[2])camera.up.set(...window.__fc[2]);camera.lookAt(...window.__fc[1]);camera.up.set(0,1,0);if(window.__fc[3]){camera.fov=window.__fc[3];camera.aspect=window.__fc[4];camera.updateProjectionMatrix();}}if(!paused){updTraffic(dt);updTrams(dt);}updRoute(dt);updPlace(dt);setWhere(ri&&ri.d<15?ri.name:'');}
  else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}
  applyTime(dt);sky.position.copy(camera.position);
  for(const ch of chunks.values()){if(ch.state!=='ready'||!ch.rise)continue;const f=Math.min(1,(now-ch.t0)/900);if(f<1||ch.rise.scale.y!==1){const e=1-(1-f)**3;ch.rise.scale.y=Math.max(.001,e);ch.rise.position.y=ch.baseY*(1-e);}}
@@ -2672,7 +2677,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  perfTick(dt);}
 applyCfg();let autoT=0;setInterval(()=>{if(CFG.autoTime){const k=autoTimeIdx();if(k!==tIdx){tIdx=(k+TIMES.length-1)%TIMES.length;nextTime();}}},5000);
 requestAnimationFrame(loop);
-window.__vj={toLL,toXZ,memdbg:()=>wk.postMessage({t:'memdbg'}),rebuildAt:(x,z)=>{const t=tileOf(x,z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready'){ch.rebuilding=true;ch.tRe=performance.now();wk.postMessage({t:'chunk',tx:t[0],ty:t[1],gen,rebuild:1});return t;}return null;},surfDbg,colTop,meshSurf,TST,surfaceAt,SP,mly,THREE_TL:THREE.TextureLoader,THREE_Basic:THREE.MeshBasicMaterial,scene,camera,renderer,terrainH,PH,phProject,PHS,phRebuild,car,chunks,inp,keys,traffic,trams,status:()=>statusEl.textContent,sim:t=>{for(let k=0;k<t*120;k++){physics(1/120);if(k%2===0){updateCar(1/60);updSignals(1/60);updPolice(1/60);updTraffic(1/60);updTrams(1/60);}}updateCam(1);},
+window.__vj={get paused(){return mapOpen||setOpen||garageOpen;},toLL,toXZ,memdbg:()=>wk.postMessage({t:'memdbg'}),rebuildAt:(x,z)=>{const t=tileOf(x,z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready'){ch.rebuilding=true;ch.tRe=performance.now();wk.postMessage({t:'chunk',tx:t[0],ty:t[1],gen,rebuild:1});return t;}return null;},surfDbg,colTop,meshSurf,TST,surfaceAt,SP,mly,THREE_TL:THREE.TextureLoader,THREE_Basic:THREE.MeshBasicMaterial,scene,camera,renderer,terrainH,PH,phProject,PHS,phRebuild,car,chunks,inp,keys,traffic,trams,status:()=>statusEl.textContent,sim:t=>{for(let k=0;k<t*120;k++){physics(1/120);if(k%2===0){updateCar(1/60);updSignals(1/60);updPolice(1/60);updTraffic(1/60);updTrams(1/60);}}updateCam(1);},
  time:k=>{tIdx=k;tK=1;Object.assign(tCur,pack(TIMES[k]));applyTime(0);},setRoute,toggleMap,get route(){return route;},crime:(n,m)=>crime(n,m),police,physics,GB,setCar:i=>setCar(i,carCol),jump:(a,b)=>jump(a,b,"teszt"),startMission,get wanted(){return wanted;},lightState,toLL,toXZ};
 try{$('ver').textContent='Világjáró '+VERSION;}catch(e){}
 </script>

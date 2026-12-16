@@ -17,8 +17,8 @@ async function toggleMap(){mapOpen=!mapOpen;$('mapapp').classList.toggle('on',ma
  meMk.setLngLat([lo,la]).setRotation(bearing());}
 function pickPoint(lat,lon,label){if(!mapObj)return;if(destMk)destMk.remove();
  const box=document.createElement('div');box.className='pop';const b=document.createElement('b');b.textContent=label;box.appendChild(b);
- const r=document.createElement('button');r.className='btn';r.textContent='Útvonal ide';r.onclick=()=>{setRoute(lat,lon);};
- const t=document.createElement('button');t.className='btn alt';t.textContent='Teleport ide';t.onclick=()=>{toggleMap();jump(lat,lon,label);};box.append(r,t);
+ const r=document.createElement('button');r.className='btn alt';r.textContent='Útvonal ide';r.onclick=()=>{setRoute(lat,lon);};
+ const t=document.createElement('button');t.className='btn';t.textContent='Teleport ide';t.onclick=()=>{toggleMap();jump(lat,lon,label);};box.append(t,r);
  destMk=new maplibregl.Marker({color:'#ff5d8f'}).setLngLat([lon,lat]).setPopup(new maplibregl.Popup({offset:28,closeButton:false}).setDOMContent(box)).addTo(mapObj);destMk.togglePopup();}
 async function search(){const q=$('q').value.trim();if(!q)return;
  try{const [la,lo]=toLL(car.x,car.z);const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q)+'&viewbox='+(lo-.3)+','+(la+.2)+','+(lo+.3)+','+(la-.2));const js=await r.json();

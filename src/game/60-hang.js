@@ -22,7 +22,7 @@ const GEARS=[0,12,23,34,46,70];let tN=-1;
 function updAudio(){if(!au)return;const sp=Math.abs(car.vF),t=au.c.currentTime;let gi=0;while(gi<4&&sp>GEARS[gi+1]*CAR.vmax/58)gi++;
  const rpm=sp<.5?.14:Math.max(.14,car.rpm||.2),fr=CAR.snd[1]+rpm*CAR.snd[2];au.o3.frequency.setTargetAtTime(fr*2,t,.05);
  au.o1.frequency.setTargetAtTime(fr,t,.05);au.o2.frequency.setTargetAtTime(fr*.5,t,.05);au.lp.frequency.setTargetAtTime(380+rpm*1500,t,.05);
- {const m=muted?0:CFG.vMaster;au.master.gain.setTargetAtTime(m,t,.05);au.busE.gain.setTargetAtTime(mapOpen||setOpen?0:CFG.vEngine,t,.1);au.busA.gain.setTargetAtTime(CFG.vAmb,t,.1);au.busM.gain.setTargetAtTime(CFG.radio?CFG.vMusic*.9:0,t,.2);au.busS.gain.setTargetAtTime(CFG.siren?1:0,t,.1);}
+ {const m=muted?0:CFG.vMaster;au.master.gain.setTargetAtTime(m,t,.05);au.busE.gain.setTargetAtTime(mapOpen||setOpen||garageOpen?0:CFG.vEngine,t,.1);au.busA.gain.setTargetAtTime(CFG.vAmb,t,.1);au.busM.gain.setTargetAtTime(CFG.radio?CFG.vMusic*.9:0,t,.2);au.busS.gain.setTargetAtTime(CFG.siren?1:0,t,.1);}
  musicTick();
  const on=started&&!mapOpen;au.g.gain.setTargetAtTime(on?.026+inp.thr*.036:0,t,.08);if(tN!==carSel){tN=carSel;au.o1.type=CAR.snd[0];}
  au.ng.gain.setTargetAtTime(on&&car.ground?Math.max(0,Math.min(1,(car.slip-3)/9))*.08:0,t,.06);

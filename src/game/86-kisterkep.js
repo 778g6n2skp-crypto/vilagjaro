@@ -14,3 +14,6 @@ function drawMini(){const W=mc.width,R=W/2;mg.setTransform(1,0,0,1,0,0);mg.clear
 
 $('gopen').onclick=()=>toggleGarage();$('gclose').onclick=()=>toggleGarage();
 $('go').onclick=()=>{started=true;$('start').classList.add('hide');initAudio();$('c').focus();if(TOUCH){const de=document.documentElement,rf=de.requestFullscreen||de.webkitRequestFullscreen;try{const pr=rf&&rf.call(de);if(pr&&pr.then)pr.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}};
+
+// a kistérképre kattintva/koppintva megnyílik a nagy térkép (onnan lehet teleportálni)
+mc.style.cursor='pointer';mc.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(started&&!setOpen&&!garageOpen&&!mapOpen)toggleMap();});
