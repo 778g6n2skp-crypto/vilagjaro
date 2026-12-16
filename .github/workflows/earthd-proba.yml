@@ -1,0 +1,54 @@
+# 1. lépés: a BeamNG.Earth világszerverének (earthd, MIT) kipróbálása BeamNG nélkül.
+# Elindítja a világszervert és a böngészős nézegetőt, Chromiummal megnyit néhány helyet,
+# képeket és statisztikát tesz a statusz ágra, a legyártott fájlokat pedig letölthető csomagba.
+name: earthd-proba
+on:
+  push: { paths: [.github/workflows/earthd-proba.yml, vilag/proba/**] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: earthd-proba, cancel-in-progress: true }
+env:
+  BNGE_REPO: https://github.com/TecnaGamer/BeamNG.Earth
+  BNGE_SHA: 56840f1e450025c9fa4d47f47aeba1168cdde2ca
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: BeamNG.Earth rögzített változat
+        run: |
+          git init -q bnge && cd bnge && git remote add origin "$BNGE_REPO"
+          git fetch -q --depth 1 origin "$BNGE_SHA" && git checkout -q FETCH_HEAD && git log --oneline -1
+      - name: világszerver és nézegető telepítése
+        run: |
+          python -m venv /tmp/ev && /tmp/ev/bin/pip install -q -r bnge/server/requirements.txt
+          cd bnge/native/viewer && cargo build --release -q 2>&1 | tail -3 && ls -la target/release/bnge-viewer
+          pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - name: indítás
+        run: |
+          mkdir -p /tmp/bng /tmp/bcache /tmp/out
+          cd bnge && (BNGE_BUDGET=desktop /tmp/ev/bin/python server/earthd.py --port 47613 --user-dir /tmp/bng --cache-dir /tmp/bcache --workers 3 -v > /tmp/out/earthd.log 2>&1 &)
+          for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/47613) 2>/dev/null && break; sleep 2; done
+          (./native/viewer/target/release/bnge-viewer --earthd 127.0.0.1:47613 --port 47700 --user-dir /tmp/bng --cache-dir /tmp/bcache > /tmp/out/viewer.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:47700/ > /dev/null && break; sleep 2; done; echo kész
+      - name: helyszínek megnyitása, képek
+        run: python vilag/proba/nezegeto_kepek.py /tmp/out
+      - name: eredmény a statusz ágra
+        if: always()
+        run: |
+          du -sh /tmp/bng /tmp/bcache > /tmp/out/meret.txt 2>&1 || true
+          find /tmp/bng -type f | sed 's/.*\.//' | sort | uniq -c > /tmp/out/fajltipusok.txt || true
+          tail -300 /tmp/out/earthd.log > /tmp/out/earthd_vege.log 2>/dev/null || true
+          grep -E "WARNING|ERROR|Traceback" /tmp/out/earthd.log | head -200 > /tmp/out/earthd_hibak.log 2>/dev/null || true
+          rm -f /tmp/out/earthd.log
+          git config user.name vj-bot; git config user.email vj-bot@users.noreply.github.com
+          git fetch -q origin statusz && git checkout -q -B statusz origin/statusz
+          rm -rf earthd_proba && mkdir earthd_proba && cp -r /tmp/out/* earthd_proba/ && git add -A earthd_proba
+          git commit -qm "earthd-próba eredménye" && git push -q origin statusz || true
+      - name: legyártott fájlok (elemzéshez)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: earthd-kimenet, path: /tmp/bng, retention-days: 7, if-no-files-found: ignore }
