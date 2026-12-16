@@ -1,0 +1,80 @@
+# Asztali (Windows) Világjáró: térkép legyártása + képernyőképek + letölthető csomag.
+# A böngészős változatot (index.html a gyökérben) nem érinti.
+name: asztali
+on:
+  push: { paths: [asztali/**, .github/workflows/asztali.yml] }
+  workflow_dispatch:
+    inputs:
+      lat: { default: '47.4990' }
+      lon: { default: '19.0436' }
+      size: { default: '2.0' }
+      name: { default: 'Budapest Lanchid' }
+permissions: { contents: write }
+concurrency: { group: asztali, cancel-in-progress: true }
+jobs:
+  epit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { working-directory: asztali } }
+    env:
+      LAT: ${{ inputs.lat || '47.4990' }}
+      LON: ${{ inputs.lon || '19.0436' }}
+      SIZE: ${{ inputs.size || '2.0' }}
+      NAME: ${{ inputs.name || 'Budapest Lanchid' }}
+      XDG_DATA_HOME: ${{ github.workspace }}/asztali/.cache/data
+      XDG_CONFIG_HOME: ${{ github.workspace }}/asztali/.cache/config
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: rendszerkönyvtárak (képernyőképhez)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers > /dev/null
+      - name: Python-csomagok, Godot, grafikai elemek
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -q -c requirements.lock -e ".[generator,traffic]"
+          mkdir -p .tools logs; source tools/godot.sh
+          curl -fsSL "$godot_url" -o .tools/godot.zip && unzip -q -o .tools/godot.zip -d .tools
+          .venv/bin/python tools/fetch_assets.py
+          .venv/bin/python tools/fetch_textures.py || echo "textúrák nélkül"
+          .venv/bin/python tools/fetch_visual_assets.py || echo "CC0 csomag nélkül"
+          $godot --headless --path game --import > logs/import.log 2>&1 || true
+      - name: tesztek
+        run: .venv/bin/python -m unittest discover -s tests 2>&1 | tail -5
+      - name: térkép legyártása
+        run: |
+          .venv/bin/python tools/generate_map.py --lat "$LAT" --lon "$LON" --size-km "$SIZE" --name "$NAME" \
+            --road-geometry v2 --region-profile experimental --events logs/gen.jsonl --log logs/gen.log
+          tail -5 logs/gen.log; cat game/data/active_map
+      - name: képernyőkép (szoftveres OpenGL és Vulkan)
+        run: |
+          source tools/godot.sh; M=$(cat game/data/active_map)
+          for drv in vulkan opengl3; do
+            rm -f logs/screenshot.png
+            AKADEM_MAP=$M AKADEM_MAP_MENU= timeout 400 xvfb-run -a -s "-screen 0 1600x900x24" $godot --path game --rendering-driver $drv --resolution 1600x900 -- --capture > logs/godot-$drv.log 2>&1 || true
+            [ -f logs/screenshot.png ] && cp logs/screenshot.png logs/kep-$drv.png
+          done
+          ls -la logs
+      - name: eredmény a statusz ágra
+        if: always()
+        working-directory: .
+        run: |
+          mkdir -p /tmp/st; cp asztali/logs/kep-*.png /tmp/st/ 2>/dev/null || true
+          tail -60 asztali/logs/gen.log > /tmp/st/gen.log 2>/dev/null || true
+          tail -40 asztali/logs/godot-vulkan.log > /tmp/st/godot-vulkan.log 2>/dev/null || true
+          tail -40 asztali/logs/godot-opengl3.log > /tmp/st/godot-opengl3.log 2>/dev/null || true
+          git config user.name vj-bot; git config user.email vj-bot@users.noreply.github.com
+          git fetch origin statusz && git checkout -B statusz origin/statusz
+          rm -rf asztali_statusz; mkdir -p asztali_statusz; cp /tmp/st/* asztali_statusz/ 2>/dev/null || true
+          git add -A asztali_statusz && git commit -qm "asztali: térkép és kép" && git push -q origin statusz || true
+      - name: letölthető csomag (Windows)
+        working-directory: .
+        run: |
+          git checkout -q ${{ github.sha }}
+          V=$(date +%Y%m%d-%H%M)
+          mkdir -p /tmp/pkg && cp -r asztali /tmp/pkg/Vilagjaro-asztali
+          cd /tmp/pkg/Vilagjaro-asztali && rm -rf .venv .tools .cache logs out game/.godot game/assets/cars/* game/assets/textures/* game/assets/visuals
+          cd /tmp/pkg && zip -qr Vilagjaro-asztali-$V.zip Vilagjaro-asztali && ls -la
+          gh release create asztali-$V Vilagjaro-asztali-$V.zip --title "Világjáró asztali $V" \
+            --notes "Windows: csomagold ki, majd indítsd az Earth2Road.cmd-t. Benne: előre legyártott térkép ($NAME). Leírás: OLVASSEL.md" --target ${{ github.sha }}
+        env: { GH_TOKEN: '${{ github.token }}' }
