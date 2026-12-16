@@ -35,7 +35,7 @@ jobs:
           .venv/bin/python -m pip install -q -c requirements.lock -e ".[generator,traffic]"
           mkdir -p .tools logs; source tools/godot.sh
           curl -fsSL "$godot_url" -o .tools/godot.zip && unzip -q -o .tools/godot.zip -d .tools
-          .venv/bin/python tools/fetch_assets.py
+          .venv/bin/python tools/fetch_assets.py || echo "autómodellek nélkül (a játékos gépén a telepítő letölti)"
           .venv/bin/python tools/fetch_textures.py || echo "textúrák nélkül"
           .venv/bin/python tools/fetch_visual_assets.py || echo "CC0 csomag nélkül"
           $godot --headless --path game --import > logs/import.log 2>&1 || true
