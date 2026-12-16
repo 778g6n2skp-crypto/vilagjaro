@@ -4,7 +4,16 @@
 let PACKS=[];
 const PMH=new Map();
 async function gunzip(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer());}
-async function pmRange(url,off,len){const r=await fetch(url,{headers:{Range:'bytes='+off+'-'+(off+len-1)}});if(!(r.status===206||r.status===200))throw new Error('PMTiles HTTP '+r.status);
+// a Hugging Face minden kérést egy aláírt, kb. 1 óráig érvényes CDN-címre irányít át; ezt megjegyezzük,
+// így a további darabok közvetlenül a CDN-ről jönnek, és nem fogyasztják a HF 5 percenkénti 3000-es keretét
+const PMRD=new Map();
+function rdExp(u){const m=/[?&]Expires=(\d+)/.exec(u);return m?(+m[1]*1000-5*60e3):(Date.now()+30*60e3);}
+async function pmFetch(url,rng){const c=PMRD.get(url);
+ if(c&&c.exp>Date.now()){try{const r=await fetch(c.u,{headers:{Range:rng}});if(r.status===206||r.status===200)return r;}catch(e){}PMRD.delete(url);}
+ const r=await fetch(url,{headers:{Range:rng}});
+ if(r.redirected&&r.url&&r.url!==url)PMRD.set(url,{u:r.url,exp:Math.min(rdExp(r.url),Date.now()+55*60e3)});
+ return r;}
+async function pmRange(url,off,len){const r=await pmFetch(url,'bytes='+off+'-'+(off+len-1));if(!(r.status===206||r.status===200))throw new Error('PMTiles HTTP '+r.status);
  const b=new Uint8Array(await r.arrayBuffer());if(r.status===200&&b.length>len)return b.subarray(off,off+len);return b;}
 const u64=(dv,o)=>dv.getUint32(o,true)+dv.getUint32(o+4,true)*4294967296;
 function pmHeader(url){let p=PMH.get(url);if(p)return p;
@@ -35,8 +44,11 @@ async function pmGet(url,z,x,y){const h=await pmHeader(url);if(z<h.minz||z>h.max
 // a PACKS elemei: 'url' (alaptérkép, OpenMapTiles-séma) vagy {url,kind:'detail'} (nyers OSM-részletek, a vj_reszletek.yml séma szerint)
 // csomagjegyzék (index.json): {packs:[{area,kind,path,bbox:[minLon,minLat,maxLon,maxLat]}]} – a csomagok útvonala a jegyzékhez képest értendő
 let PIDX=null;
-function packIndex(){if(!PACK_INDEX)return Promise.resolve([]);if(!PIDX)PIDX=(async()=>{for(let a=0;a<3;a++){try{const r=await fetch(PACK_INDEX,{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();
-  return(j.packs||[]).map(p=>({url:new URL(p.path,PACK_INDEX).href,kind:p.kind||'base',bbox:p.bbox}));}catch(e){await sleep(1000*2**a);}}return[];})();return PIDX;}
+// ha a jegyzék nem jön meg 5 s alatt, a csempék a régi forrásból épülnek, és egy perc múlva újra próbáljuk (nem tartjuk fel a betöltést)
+function packIndex(){if(!PACK_INDEX)return Promise.resolve([]);if(!PIDX)PIDX=(async()=>{try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),5000);
+  const r=await fetch(PACK_INDEX,{cache:'no-cache',signal:ac.signal});clearTimeout(t);if(!r.ok)throw 0;const j=await r.json();
+  return(j.packs||[]).map(p=>({url:new URL(p.path,PACK_INDEX).href,kind:p.kind||'base',bbox:p.bbox}));}
+ catch(e){setTimeout(()=>{PIDX=null;},60e3);return[];}})();return PIDX;}
 let PACK_INDEX='';
 async function packFor(x,y,kind){const ix=await packIndex();if(ix.length){const lon=fx2lon(x+.5),lat=fy2lat(y+.5),k0=kind||'base';for(const p of ix)if(p.kind===k0&&lon>=p.bbox[0]&&lon<=p.bbox[2]&&lat>=p.bbox[1]&&lat<=p.bbox[3])return p.url;}
  if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';

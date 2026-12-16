@@ -40,5 +40,5 @@ with sync_playwright() as p:
         r['feher_pct']=round(100*w/n,1)
     except Exception as e: r['feher_pct']=str(e)[:40]
     r["name"]=name;r["maxE"]=pg.evaluate("()=>window.__MX");r['betoltes_s']=round(tl,1);r['hibak']=[l for l in logs if 'rror' in l][:3]
-    print('RES '+json.dumps(r,ensure_ascii=False))
+    r['pack']=dict(__import__('vreal')._PSTAT);print('RES '+json.dumps(r,ensure_ascii=False))
     br.close()

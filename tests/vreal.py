@@ -1,3 +1,4 @@
+import time
 import os,sys,json,math
 from v2 import cdn,osrm,nomi,sync_playwright
 
@@ -25,7 +26,11 @@ def _frozen(route):
 PACKDIR=os.environ.get('VJ_PACKDIR','/home/claude/bdata')
 _PSTAT={'n':0,'bytes':0}
 def _pack(route):
-    rq=route.request;fn=os.path.join(PACKDIR,rq.url.split('vjpack.test/')[1].split('?')[0]);
+    rq=route.request;rel=rq.url.split('vjpack.test/')[1].split('?')[0]
+    if rel.startswith('rd/'):
+        _PSTAT['rd']=_PSTAT.get('rd',0)+1;exp=int(time.time())+3600
+        route.fulfill(status=302,headers={'location':'https://vjpack.test/'+rel[3:]+'?Expires=%d'%exp,'access-control-allow-origin':'*'},body=b'');return
+    fn=os.path.join(PACKDIR,rel);
     if not os.path.exists(fn): route.fulfill(status=404,body=b'');return
     size=os.path.getsize(fn);rg=rq.headers.get('range')
     if rg:
@@ -41,7 +46,7 @@ def setup_real(p,lat=None,lon=None):
     ctx.route('https://router.project-osrm.org/**',osrm);ctx.route('https://nominatim.openstreetmap.org/**',nomi)
     if os.environ.get('VJ_LIVE')!='1':ctx.route(_frozen_match,_frozen)
     ctx.route(lambda u:'vjpack.test/' in u,_pack)
-    if os.environ.get('VJ_PIDX'):ctx.add_init_script("localStorage.setItem('vj_pidx',%s)"%json.dumps(os.environ['VJ_PIDX']))
+    ctx.add_init_script("localStorage.setItem('vj_pidx',%s)"%json.dumps(os.environ.get('VJ_PIDX','')))
     if os.environ.get('VJ_PACKS'):ctx.add_init_script("localStorage.setItem('vj_packs',JSON.stringify(%s))"%json.dumps(os.environ['VJ_PACKS'].split(',')))
     pg=ctx.new_page();logs=[]
     pg.on('console',lambda m: logs.append(f'{m.type}: {m.text}'));pg.on('pageerror',lambda e: logs.append(f'PAGEERROR: {e}'))

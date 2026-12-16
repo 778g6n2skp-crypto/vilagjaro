@@ -264,7 +264,10 @@ async function build(tx,ty,g,rebuild){
   const shape=String(t['roof:shape']||'flat').toLowerCase(),rad=Math.sqrt(ar/Math.PI);
   if(rh==null)rh=rl?rl*2.8:shape==='flat'?0:/dome|round/.test(shape)?rad:shape==='onion'?rad*1.7:/pyramidal|cone|conical|spire/.test(shape)?rad*(shape==='pyramidal'?1.1:2.6):/skillion|lean_to/.test(shape)?Math.min(4,rad*.4):Math.min(8,rad*.7);
   if(h==null)h=lv!=null?lv*3.2+rh:(church?16:ar<120?7:ar<400?11:15)+rh;
-  if(h-rh<mh+1)rh=Math.max(0,(h-mh)*.5);
+  // tető, kocsibeálló, előtető: lap a fejmagasság fölött (alatta autó fér el), nem tömör ház a talajig
+  const canopy=!b.part&&/^(roof|carport)$/.test(t.building||'');
+  if(canopy){if(num(t.height)==null&&lv==null)h=4.2;if(num(t.min_height)==null&&ml==null)mh=Math.max(3.4,h-.6);rh=0;}
+  if(h-rh<mh+1&&!canopy)rh=Math.max(0,(h-mh)*.5);
   let wc=colOf(t['building:colour'],t['building:material'])||WALL[r%WALL.length];const rc=colOf(t['roof:colour'],t['roof:material'])||(shape==='flat'?ROOF[(r>>>5)%ROOF.length]:TERRA[r%3]);
   const nm=t.name||'';if(nm&&(church||t.tourism||t.historic||t.wikidata))marks.push([b.c[0],b.c[1],nm,church?'templom':'nevezetesség']);
   const K=lmKind(t,church,ar,h,nm);
@@ -278,7 +281,8 @@ async function build(tx,ty,g,rebuild){
    if(K==='tower'){towerT(O,fr,mn,wcT,hT||h,t);continue;}
    if(K==='sky'){skyT(O,fr,mn,h,r,ar);continue;}
    palaceT(O,fr,mn,wcT||wc,rcT||ST.R[r%ST.R.length],hT,r,ar,K);continue;}
-  const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);}
+  const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);
+  if(mh>0){const fl=[];for(const q of O)fl.push(q[0],q[1]);const tt=earcut(fl);for(let k=0;k<tt.length;k+=3)tri(RF,[O[tt[k]][0],base,O[tt[k]][1]],[O[tt[k+2]][0],base,O[tt[k+2]][1]],[O[tt[k+1]][0],base,O[tt[k+1]][1]],[0,-1,0],wc);}}
  function churchT(b,O,mn,wc,rc,hTag,r,K,orth){let li=0,ll=0;for(let k=0;k<O.length;k++){const l=Math.hypot(O[(k+1)%O.length][0]-O[k][0],O[(k+1)%O.length][1]-O[k][1]);if(l>ll){ll=l;li=k;}}
   const a=O[li],bq=O[(li+1)%O.length],u=[(bq[0]-a[0])/ll,(bq[1]-a[1])/ll],v=[-u[1],u[0]];let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
   for(const q of O){const pu=q[0]*u[0]+q[1]*u[1],pv=q[0]*v[0]+q[1]*v[1];u0=Math.min(u0,pu);u1=Math.max(u1,pu);v0=Math.min(v0,pv);v1=Math.max(v1,pv);}

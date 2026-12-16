@@ -1,0 +1,2 @@
+Budapest_Buda 47.5250 19.0200
+Budapest_Taban 47.4925 19.0425
