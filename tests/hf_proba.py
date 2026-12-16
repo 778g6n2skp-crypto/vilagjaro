@@ -14,6 +14,6 @@ res={}
 with sync_playwright() as p:
     for nev,bt in (('chromium',p.chromium),('webkit',p.webkit)):
         br=bt.launch();pg=br.new_page();pg.goto('https://778g6n2skp-crypto.github.io/vilagjaro/',wait_until='domcontentloaded')
-        res[nev]=pg.evaluate(JS,IDX);br.close()
+        pg.wait_for_timeout(1500);res[nev]=pg.evaluate(JS,IDX);res[nev]['eles_csomagjegyzek']=pg.evaluate('()=>window.VJ_PACK_INDEX||null');br.close()
 print(json.dumps(res,ensure_ascii=False,indent=1))
 json.dump(res,open('hf_proba.json','w'),ensure_ascii=False,indent=1)
