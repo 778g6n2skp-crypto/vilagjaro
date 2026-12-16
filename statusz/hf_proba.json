@@ -1,0 +1,34 @@
+{
+ "chromium": {
+  "index": 200,
+  "packs": 1,
+  "elso": {
+   "status": 206,
+   "atiranyitva": true,
+   "bajt": 16384,
+   "fej": "PMTiles",
+   "ms": 765
+  },
+  "cdn_kozvetlen": {
+   "status": 206,
+   "bajt": 1000,
+   "ms": 271
+  }
+ },
+ "webkit": {
+  "index": 200,
+  "packs": 1,
+  "elso": {
+   "status": 206,
+   "atiranyitva": true,
+   "bajt": 16384,
+   "fej": "PMTiles",
+   "ms": 188
+  },
+  "cdn_kozvetlen": {
+   "status": 206,
+   "bajt": 1000,
+   "ms": 38
+  }
+ }
+}
