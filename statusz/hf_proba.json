@@ -7,13 +7,14 @@
    "atiranyitva": true,
    "bajt": 16384,
    "fej": "PMTiles",
-   "ms": 765
+   "ms": 609
   },
   "cdn_kozvetlen": {
    "status": 206,
    "bajt": 1000,
-   "ms": 271
-  }
+   "ms": 199
+  },
+  "eles_csomagjegyzek": "https://huggingface.co/datasets/Olcsikaaaa/vilagjaro-terkep/resolve/main/index.json"
  },
  "webkit": {
   "index": 200,
@@ -23,12 +24,13 @@
    "atiranyitva": true,
    "bajt": 16384,
    "fej": "PMTiles",
-   "ms": 188
+   "ms": 937
   },
   "cdn_kozvetlen": {
    "status": 206,
    "bajt": 1000,
-   "ms": 38
-  }
+   "ms": 128
+  },
+  "eles_csomagjegyzek": "https://huggingface.co/datasets/Olcsikaaaa/vilagjaro-terkep/resolve/main/index.json"
  }
 }
