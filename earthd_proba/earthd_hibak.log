@@ -1,0 +1,31 @@
+2026-12-16 13:39:07,929 WARNING earthd: client ('127.0.0.1', 51098): connection closed inside a frame header
+2026-12-16 13:40:29,189 WARNING earthd.stackdump: cell 14/9058/5728's plans still being made after 60 s (process 4680); its threads' stacks:
+2026-12-16 13:40:30,958 WARNING earthd.stackdump: cell 14/9058/5729's plans still being made after 60 s (process 4648); its threads' stacks:
+2026-12-16 13:40:39,988 WARNING earthd.stackdump: cell 14/9058/5729's plans still being made after 60 s (process 5061); its threads' stacks:
+2026-12-16 13:40:43,102 WARNING earthd.plancache: cell 14/9058/5728's plans: waited 54 s for process 4680 making them (they came)
+2026-12-16 13:40:43,135 WARNING earthd.plancache: cell 14/9058/5728's plans: waited 54 s for process 4680 making them (they came)
+2026-12-16 13:40:43,146 WARNING earthd.plancache: cell 14/9058/5728's plans: waited 63 s for process 4680 making them (they came)
+2026-12-16 13:40:48,727 WARNING earthd.stackdump: cell 14/9058/5729's plans still being made after 60 s (process 5111); its threads' stacks:
+2026-12-16 13:40:48,813 WARNING earthd.stackdump: road geotile 72469_45833 still building after 75 s (process 5111); its threads' stacks:
+2026-12-16 13:40:50,699 WARNING earthd.stackdump: road geotile 72470_45833 still building after 75 s (process 5117); its threads' stacks:
+2026-12-16 13:40:59,147 WARNING earthd.roads: road geotile (72469, 45834) of anchor 1: not ready after 90 s (4 in flight, 1 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:40:59,158 WARNING earthd.stackdump: road geotile (72469, 45834) of anchor 1 not ready after 90 s (process 4451); its threads' stacks:
+2026-12-16 13:40:59,174 WARNING earthd.roads: road geotile (72470, 45834) of anchor 1: not ready after 90 s (4 in flight, 1 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:40:59,183 WARNING earthd.roads: road geotile (72470, 45833) of anchor 1: not ready after 90 s (4 in flight, 1 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:41:24,788 WARNING earthd.plancache: cell 14/9059/5728's plans: waited 24 s for process 4680 making them (they came)
+2026-12-16 13:50:29,540 WARNING earthd.stackdump: cell 14/13387/7151's plans still being made after 60 s (process 12113); its threads' stacks:
+2026-12-16 13:50:30,016 WARNING earthd.stackdump: cell 14/13387/7150's plans still being made after 60 s (process 4680); its threads' stacks:
+2026-12-16 13:50:45,241 WARNING earthd.stackdump: road geotile 107099_57211 still building after 75 s (process 14259); its threads' stacks:
+2026-12-16 13:50:45,255 WARNING earthd.stackdump: road geotile 107100_57211 still building after 75 s (process 13131); its threads' stacks:
+2026-12-16 13:51:00,137 WARNING earthd.roads: road geotile (107100, 57210) of anchor 3: not ready after 90 s (4 in flight, 0 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:51:00,152 WARNING earthd.stackdump: road geotile (107100, 57210) of anchor 3 not ready after 90 s (process 4451); its threads' stacks:
+2026-12-16 13:51:00,154 WARNING earthd.roads: road geotile (107099, 57210) of anchor 3: not ready after 90 s (4 in flight, 0 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:51:00,154 WARNING earthd.roads: road geotile (107099, 57211) of anchor 3: not ready after 90 s (4 in flight, 0 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:51:00,154 WARNING earthd.roads: road geotile (107100, 57211) of anchor 3: not ready after 90 s (4 in flight, 0 sent): a first visit on a slow or busy machine can take this long; a road process that hangs is restarted by itself after a few minutes (clearing the cache does not help)
+2026-12-16 13:51:31,685 WARNING earthd.xproc: cell 14/13387/7151's plans: waited 120 s for process 12113, still at it (alive, its lock kept fresh)
+2026-12-16 13:51:43,464 WARNING earthd.xproc: cell 14/13387/7151's plans: waited 120 s for process 12113, still at it (alive, its lock kept fresh)
+2026-12-16 13:52:13,551 WARNING earthd.xproc: cell 14/13387/7151's plans: waited 120 s for process 12113, still at it (alive, its lock kept fresh)
+2026-12-16 13:52:18,557 WARNING earthd.xproc: cell 14/13387/7151's plans: waited 120 s for process 12113, still at it (alive, its lock kept fresh)
+2026-12-16 13:52:55,518 WARNING earthd.memwatch: memory: the server over its limit of 5181 MB for 182 s in spite of its sheds and replacements (6805 MB in 8 processes): the limit is too low for this place, the world loads slowly (settings page: Max RAM for BeamNG.Earth)
+2026-12-16 13:53:31,672 WARNING earthd.plancache: cell 14/13387/7151's plans: waited 240 s for process 12113 making them (made here after all)
+2026-12-16 13:53:43,501 WARNING earthd.plancache: cell 14/13387/7151's plans: waited 240 s for process 12113 making them (made here after all)

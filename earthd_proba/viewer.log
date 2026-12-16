@@ -1,0 +1,8 @@
+bnge-viewer 0.1.0
+  earthd      127.0.0.1:47613
+  user dir    /tmp/bng
+  cache dir   /tmp/bcache
+  web app     /home/runner/work/vilagjaro/vilagjaro/bnge/native/viewer/web
+  game        not found: props drawn as markers (--game-dir)
+open http://127.0.0.1:47700/
+materials: 391 names from 39 files, read in 0.0 s

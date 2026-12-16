@@ -1,0 +1,300 @@
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda2d576c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda3d586c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda4d596c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda5d5a6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda6d5b6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda7d5c6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda8d5d6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcda9d5e6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdaad5f6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdae9f76c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdb0dfc6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 359 in wait
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 655 in wait
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/xproc.py", line 78 in _heartbeat
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdb2ffe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 355 in wait
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/revisit.py", line 321 in res
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/gradesep.py", line 166 in _neighbours
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/gradesep.py", line 241 in _spans
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/gradesep.py", line 105 in _spans_kept
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/gradesep.py", line 84 in run
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 1343 in _level_ranges_many
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 707 in _raw_memo
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 714 in _raw_all
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 954 in _cell_ranges
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 602 in _level_memo
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 588 in _level_lists
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 4455 in _bridge_specs
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 4425 in <lambda>
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 4408 in _cell_memo
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 4425 in bridge_specs
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 5378 in _cell_enu_calc
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 5355 in _cell_enu
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 5618 in _deck_rows_of
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 5599 in _decks_in
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 5836 in _cell_deck_patches
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2819 in _road_stage
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2926 in _cell_road_plans
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7656 in _plan_set
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7902 in apply
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/runtimeprofiler.py", line 74 in measured
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 1710 in roads_ground_points
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7261 in _roads_ground
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7280 in ends
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 10409 in _ends_ground
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 10478 in _solve
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 9325 in _chain_solve
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 9177 in _chain_of
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/roads.py", line 9098 in parts_todo
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7322 in _tunnel_sections
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2741 in _make_cell
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2663 in _plan_cell
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2617 in _cell_plans
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 8424 in warm
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 697 in _warm_loop
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdb3fff6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/connection.py", line 395 in _recv
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/connection.py", line 430 in _recv_bytes
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/connection.py", line 216 in recv_bytes
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/queues.py", line 103 in get
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 615 in _read_warm
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdbeffe6c0 (most recent call first):
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/budget.py", line 1059 in loop
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdbffff6c0 (most recent call first):
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 565 in _watch_parent
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdc59fd6c0 (most recent call first):
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/serverlog.py", line 199 in terminate
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdc69fe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 355 in wait
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/queue.py", line 171 in get
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/logging/handlers.py", line 1542 in dequeue
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/serverlog.py", line 112 in dequeue
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/logging/handlers.py", line 1593 in _monitor
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fcdd12d2bc0 (most recent call first):
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 2616 in _cell_plans
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7656 in _plan_set
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 7902 in apply
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/runtimeprofiler.py", line 74 in measured
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/grading.py", line 8501 in apply
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/runtimeprofiler.py", line 74 in measured
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 1021 in elev
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 1067 in gen
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/heightmap.py", line 253 in grid_u_chunked
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/heightmap.py", line 348 in generate
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/runtimeprofiler.py", line 74 in measured
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 1083 in heights
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 1136 in _build
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 953 in build
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/blockworker.py", line 5315 in run
+  File "/home/runner/work/vilagjaro/vilagjaro/bnge/server/pools.py", line 302 in _call
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/process.py", line 264 in _process_worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/process.py", line 108 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/spawn.py", line 135 in _main
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+2026-12-16 13:53:43,412 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:43,501 WARNING earthd.plancache: cell 14/13387/7151's plans: waited 240 s for process 12113 making them (made here after all)
+2026-12-16 13:53:43,944 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:44,534 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:45,039 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:45,084 INFO earthd.genground: genground: far render 512 px in 3331 ms (process cpu 594 ms): inputs 2571 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 649 ms, rest 111 ms
+2026-12-16 13:53:45,278 DEBUG earthd.grading: grading: no junction raise at [  9234.80133711 -16829.23819579]: the road under asks 0 m from its own ground
+2026-12-16 13:53:45,578 DEBUG earthd.grading: grading: approach 2d128a2a-79ad-4c7e-9aae-80053e292cd5 at [ 10815.5 -16676.1] (22.280711, 114.186977): lift 8.8 m, raised None, 262 caps
+2026-12-16 13:53:45,598 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:45,604 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:45,611 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:45,619 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:45,684 DEBUG earthd.grading: grading: approach 2dc2c6b6-c839-46be-92de-0ebc333540ef at [ 10777.3 -16592. ] (22.281471, 114.186608): lift 10.0 m, raised None, 285 caps
+2026-12-16 13:53:45,821 DEBUG earthd.grading: grading: approach 335d98d5-5438-4ff6-bac0-031beac797e7 at [  9609.3 -17265.5] (22.275396, 114.175270): lift 3.2 m, raised 0.38, 254 caps
+2026-12-16 13:53:45,822 DEBUG earthd.grading: grading: approach 338657a1-382a-4eb9-8ec4-1ed6e32916af at [  9191.4 -17331.7] (22.274801, 114.171215): lift 10.0 m, raised 9.3, 176 caps
+2026-12-16 13:53:46,054 DEBUG earthd.grading: grading: no junction raise at [  9547.76588864 -16913.69859672]: the road under asks 0 m from its own ground
+2026-12-16 13:53:46,117 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:46,148 DEBUG earthd.grading: grading: approach 4a4ced73-cdfc-4acb-afe0-33ca65c41752 at [ 11147.6 -16846.9] (22.279166, 114.190199): lift 8.0 m, raised 0.72, 136 caps
+2026-12-16 13:53:46,666 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:46,801 DEBUG earthd.grading: grading: approach 4bdfd6a6-5ec8-4da8-9482-1fe3496c926f at [ 10210.6 -16932.9] (22.278396, 114.181106): lift 10.0 m, raised None, 363 caps
+2026-12-16 13:53:47,149 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:47,260 DEBUG earthd.grading: grading: approach 5787e08e-4a29-49c9-b166-d50043c364a4 at [  9965.9 -16613.4] (22.281283, 114.178734): lift 10.0 m, raised 9.9, 410 caps
+2026-12-16 13:53:47,400 DEBUG earthd.grading: grading: no junction raise at [  9530.68203211 -16696.18719057]: the road under asks 0.9 m from its own ground
+2026-12-16 13:53:47,420 DEBUG earthd.grading: grading: approach 58de615d-2ede-480f-9446-62286d371bf7 at [  9530.7 -16696.2] (22.280538, 114.174510): lift 1.5 m, raised None, 326 caps
+2026-12-16 13:53:47,445 DEBUG earthd.grading: grading: approach 594d5136-22ae-453d-a9cb-5ba7c010f45d at [  9191.4 -17331.7] (22.274801, 114.171215): lift 10.0 m, raised 1.37, 176 caps
+2026-12-16 13:53:47,682 DEBUG earthd.grading: grading: approach 6296b102-3571-4e01-a559-59a053a46ef2 at [ 10224.4 -16626. ] (22.281167, 114.181242): lift 10.0 m, raised None, 336 caps
+2026-12-16 13:53:47,749 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:48,258 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:48,374 INFO earthd.genground: genground: far render 512 px in 3290 ms (process cpu 627 ms): inputs 2235 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 965 ms, rest 90 ms
+2026-12-16 13:53:48,425 DEBUG earthd.grading: grading: approach 70b01e88-5f98-4b79-ba40-32223339597c at [ 10234.7 -16933.7] (22.278389, 114.181340): lift 10.0 m, raised 0.39, 391 caps
+2026-12-16 13:53:48,720 DEBUG earthd.grading: grading: approach 72f02662-a325-4a8d-9976-bb485cba49b5 at [ 10089.6 -16684.7] (22.280638, 114.179933): lift 10.0 m, raised 0.59, 354 caps
+2026-12-16 13:53:48,811 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:49,064 DEBUG earthd.grading: grading: no junction raise at [ 10752.73728269 -16520.17654467]: the road under asks 1.5 m from its own ground
+2026-12-16 13:53:49,081 DEBUG earthd.grading: grading: approach 7c6590b1-ff93-4f6c-b9c9-6daee06de6e0 at [ 10752.7 -16520.2] (22.282120, 114.186369): lift 2.9 m, raised None, 192 caps
+2026-12-16 13:53:49,304 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:49,437 INFO earthd.genground: genground: far render 512 px in 5986 ms (process cpu 898 ms): inputs 5323 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 574 ms, rest 89 ms
+2026-12-16 13:53:49,554 DEBUG earthd.grading: grading: approach 7c6590b1-ff93-4f6c-b9c9-6daee06de6e0 at [ 10626.2 -16401.9] (22.283188, 114.185143): lift 8.2 m, raised None, 255 caps
+2026-12-16 13:53:49,610 DEBUG earthd.grading: grading: approach 8052540f-d680-4ea8-ba1c-5381fa8107e7 at [  9181.1 -17347.4] (22.274659, 114.171114): lift 10.0 m, raised 0.73, 157 caps
+2026-12-16 13:53:49,611 DEBUG earthd.grading: grading: approach 8052540f-d680-4ea8-ba1c-5381fa8107e7 at [  9170.7 -17362.1] (22.274526, 114.171014): lift 3.0 m, raised None, 157 caps
+2026-12-16 13:53:49,858 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:49,908 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:49,918 DEBUG earthd.grading: grading: ramp envelope of 14/13387/7151: 35 raised, 0 held
+2026-12-16 13:53:50,073 DEBUG earthd.grading: grading: approach 82ecb63c-896e-48cc-9d43-28daa3b434ca at [ 10155.1 -16556. ] (22.281800, 114.180570): lift 10.0 m, raised 3.74, 300 caps
+2026-12-16 13:53:50,311 DEBUG earthd.grading: grading: no junction raise at [  9908.07336789 -16737.30344709]: the road under asks 2.0 m from its own ground
+2026-12-16 13:53:50,331 INFO earthd.genground: genground: far render 512 px in 1950 ms (process cpu 437 ms): inputs 1059 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 834 ms, rest 57 ms
+2026-12-16 13:53:50,325 DEBUG earthd.grading: grading: approach 92ab33a0-0b1e-4371-b964-5dff02b8bfea at [  9908.1 -16737.3] (22.280164, 114.178172): lift 2.0 m, raised None, 401 caps
+2026-12-16 13:53:50,388 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:50,437 DEBUG earthd.grading: grading: no junction raise at [  9514.19005174 -16697.73170889]: the road under asks 0 m from its own ground
+2026-12-16 13:53:50,453 DEBUG earthd.grading: grading: approach 980976f9-877b-4a81-8f7e-d29894fa6514 at [ 10116.9 -17283.3] (22.275232, 114.180195): lift 5.7 m, raised None, 326 caps
+2026-12-16 13:53:50,586 DEBUG earthd.grading: grading: approach 9ed7e319-b070-4106-915f-a27d1ae06ca5 at [ 10062.9 -17561.7] (22.272718, 114.179669): lift 5.1 m, raised 0.73, 169 caps
+2026-12-16 13:53:50,587 DEBUG earthd.grading: grading: approach abe2f9bb-d02a-4349-80cd-c9510077960c at [  9400.9 -17488.6] (22.273383, 114.173246): lift 10.0 m, raised 0.31, 181 caps
+2026-12-16 13:53:50,588 DEBUG earthd.grading: grading: approach abe2f9bb-d02a-4349-80cd-c9510077960c at [  9386.8 -17509.9] (22.273190, 114.173109): lift 2.9 m, raised 0.55, 181 caps
+2026-12-16 13:53:50,632 DEBUG earthd.grading: grading: ramp envelope: 1496 plans, 35 seeds, 542 in scope (rids [6797480, 10356150, 19293480, 23407324, 27404783, 29439874, 33934112, 38712583, 40348214, 63596529, 63728809, 65085827, 72517532, 75200356, 78281044, 85327572, 86971184, 87969595, 88657037, 89110072, 91077648, 92947773, 94887325, 97067077, 100076971, 104979361, 105711027, 106207409, 106905227, 107862277, 108695146, 110770752, 118367129, 120623734, 122433132, 133221976, 138027455, 138453031, 140640009, 146548895]), 0 held, 1053 nodes (41 fixed)
+2026-12-16 13:53:50,834 DEBUG earthd.grading: grading: approach ad56a8c6-75b6-4b3c-9273-f5bc6ab0102a at [ 10075.9 -17288.9] (22.275182, 114.179797): lift 8.6 m, raised None, 296 caps
+2026-12-16 13:53:50,899 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:51,035 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:51,472 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:51,975 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:52,507 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:53,013 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:53,578 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:54,164 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:54,238 DEBUG earthd.grading: grading: no junction raise at [ 10076.22205281 -17515.80974943]: the road under asks 2.6 m from its own ground
+2026-12-16 13:53:54,488 DEBUG earthd.grading: grading: approach b3162f17-2803-4037-a391-9e77d2387370 at [ 10076.2 -17515.8] (22.273133, 114.179799): lift 2.6 m, raised 2.56, 157 caps
+2026-12-16 13:53:54,494 DEBUG earthd.grading: grading: approach be8460fa-12da-41bf-a1b4-c21b337ec9b8 at [  9814.6 -16676.6] (22.280713, 114.177266): lift 10.0 m, raised 10.0, 457 caps
+2026-12-16 13:53:54,590 DEBUG earthd.grading: grading: approach d19f77e1-9936-45cf-b0e8-2b6dc694a4bd at [ 10127.7 -17735.7] (22.271147, 114.180297): lift 6.0 m, raised None, 101 caps
+2026-12-16 13:53:54,655 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:55,003 DEBUG earthd.grading: grading: approach d57dc375-c60f-4124-965d-265edf8ee09d at [ 11111.1 -16074.2] (22.286145, 114.189850): lift 10.0 m, raised 6.71, 106 caps
+2026-12-16 13:53:55,090 INFO earthd.memwatch: memory: the server at 7502 MB of 5181 (8 processes): caches dropped where over 810 MB (other 4 x 1345 max = 4166, far tile 3 x 677 max = 1909, main 1427)
+2026-12-16 13:53:55,209 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:55,216 DEBUG earthd.grading: grading: no junction raise at [ 10028.65808271 -16774.87593049]: the road under asks 0 m from its own ground
+2026-12-16 13:53:55,236 DEBUG earthd.grading: grading: approach d9863df6-00fc-4027-913c-f2aef275ccce at [ 10028.7 -16774.9] (22.279824, 114.179342): lift 1.1 m, raised None, 360 caps
+2026-12-16 13:53:55,236 DEBUG earthd.grading: grading: approach dcd767f0-300e-45e4-b003-d703ab4b7b5b at [  9183.8 -17458.3] (22.273657, 114.171140): lift 1.0 m, raised 1.0, 152 caps
+2026-12-16 13:53:55,506 INFO earthd.genground: genground: far render 512 px in 6062 ms (process cpu 994 ms): inputs 5320 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 638 ms, rest 103 ms
+2026-12-16 13:53:55,599 DEBUG earthd.grading: grading: approach e276bd8c-2f4f-44f8-8238-17b88ac09d83 at [ 11025.9 -16004.4] (22.286776, 114.189024): lift 10.0 m, raised 2.38, 88 caps
+2026-12-16 13:53:55,767 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:56,311 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:56,803 DEBUG earthd.grading: grading: approach e565d70b-4345-4066-9b1b-8d3822b7d5d9 at [ 11070.1 -16851. ] (22.279130, 114.189447): lift 7.8 m, raised None, 183 caps
+2026-12-16 13:53:56,853 DEBUG earthd.grading: grading: approach e99d6187-4650-47ff-a5a8-18e3268edaa7 at [ 11234.6 -16271.5] (22.284362, 114.191047): lift 10.0 m, raised None, 90 caps
+2026-12-16 13:53:56,853 DEBUG earthd.grading: grading: approach eb1eaa4a-12f4-4b38-ae81-04c2dfbeb25d at [  9097.5 -17355.3] (22.274588, 114.170304): lift 3.0 m, raised None, 193 caps
+2026-12-16 13:53:56,854 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:56,901 DEBUG earthd.grading: grading: approach f9415791-2277-4810-9a74-2b63e75a8977 at [  9609.3 -17265.5] (22.275396, 114.175270): lift 3.2 m, raised 1.97, 254 caps
+2026-12-16 13:53:57,344 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:57,905 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:57,970 DEBUG earthd.grading: grading: junction at [  9794.2 -16661.2]: 7.6 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:53:58,039 INFO earthd.genground: genground: far render 512 px in 1855 ms (process cpu 462 ms): inputs 990 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 749 ms, rest 116 ms
+2026-12-16 13:53:58,495 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:58,730 INFO earthd.genground: genground: far render 512 px in 7375 ms (process cpu 1117 ms): inputs 6721 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 523 ms, rest 131 ms
+2026-12-16 13:53:58,974 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:59,063 DEBUG earthd.grading: grading: junction at [  9794.2 -16661.2]: 7.6 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:53:59,091 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:53:59,120 DEBUG earthd.grading: grading: junction at [  9785.9 -16659.1]: 7.0 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:53:59,487 DEBUG earthd: road plans ahead: 
+2026-12-16 13:53:59,872 INFO earthd.worker: memory: pid 4451 at 1512 MB (the server over its memory limit, this process over 810 MB): caches dropped, now 1263 MB
+2026-12-16 13:54:00,020 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:00,159 DEBUG earthd.grading: grading: junction at [ 10709.5 -16440.2]: 5.3 m from the abutment at [ 10726.9 -16382.2] (lift 5.9, stub 39 m)
+2026-12-16 13:54:00,238 DEBUG earthd.grading: grading: junction at [ 10709.5 -16440.2]: 5.3 m from the abutment at [ 10726.9 -16382.2] (lift 5.9, stub 39 m)
+2026-12-16 13:54:00,363 DEBUG earthd.grading: grading: junction at [  9785.9 -16659.1]: 7.0 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:54:00,335 DEBUG earthd.net: net: no proxy for tiles.tgforever.net (no env var / system proxy)
+2026-12-16 13:54:00,458 DEBUG earthd.grading: grading: junction at [  9809.  -16639.4]: 7.1 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:54:00,530 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:00,599 INFO earthd.genground: genground: far render 512 px in 1985 ms (process cpu 437 ms): inputs 1142 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 743 ms, rest 99 ms
+2026-12-16 13:54:00,724 DEBUG earthd.grading: grading: junction at [  9805.8 -16638.7]: 7.2 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:54:00,871 DEBUG earthd.grading: grading: junction at [  9785.9 -16659.1]: 7.0 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:54:01,043 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:01,282 INFO earthd.genground: genground: far render 512 px in 1938 ms (process cpu 436 ms): inputs 1059 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 809 ms, rest 71 ms
+2026-12-16 13:54:01,653 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:01,851 DEBUG earthd.grading: grading: junction at [  9024.2 -16666.8]: 2.4 m from the abutment at [  8968.6 -16675.1] (lift 4.2, stub 55 m)
+2026-12-16 13:54:01,928 DEBUG earthd.grading: grading: junction at [  9813.  -16654.6]: 6.4 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 22 m)
+2026-12-16 13:54:02,091 DEBUG earthd.grading: grading: junction at [  9044.5 -16677.6]: 1.6 m from the abutment at [  8968.6 -16675.1] (lift 4.2, stub 55 m)
+2026-12-16 13:54:02,224 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:02,274 DEBUG earthd.grading: grading: junction at [  9044.5 -16677.6]: 1.6 m from the abutment at [  8968.6 -16675.1] (lift 4.2, stub 55 m)
+2026-12-16 13:54:02,379 DEBUG earthd.grading: grading: junction at [  9813.  -16654.6]: 6.4 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 22 m)
+2026-12-16 13:54:02,465 DEBUG earthd.grading: grading: junction at [  9805.8 -16638.7]: 7.2 m from the abutment at [  9814.6 -16676.6] (lift 10.0, stub 29 m)
+2026-12-16 13:54:02,562 DEBUG earthd.grading: grading: junction at [ 10731.6 -16420.4]: 5.3 m from the abutment at [ 10726.9 -16382.2] (lift 5.9, stub 39 m)
+2026-12-16 13:54:02,723 DEBUG earthd: road plans ahead: 
+2026-12-16 13:54:02,960 DEBUG earthd.grading: grading: junction at [ 10731.6 -16420.4]: 5.3 m from the abutment at [ 10726.9 -16382.2] (lift 5.9, stub 39 m)
+2026-12-16 13:54:02,983 DEBUG earthd.grading: grading: junction at [ 10709.5 -16440.2]: 5.3 m from the abutment at [ 10726.9 -16382.2] (lift 5.9, stub 39 m)
+2026-12-16 13:54:03,013 INFO earthd.genground: genground: far render 512 px in 1731 ms (process cpu 460 ms): inputs 851 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 829 ms, rest 51 ms
+2026-12-16 13:54:03,064 INFO earthd: client disconnected ('127.0.0.1', 42292)
+2026-12-16 13:54:04,156 INFO earthd.genground: genground: far render 512 px in 1672 ms (process cpu 360 ms): inputs 949 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 622 ms, rest 101 ms
+2026-12-16 13:54:04,196 DEBUG earthd.grading: grading: ramp envelope: 1410 plans, 26 seeds, 560 in scope (rids [13057810, 13454227, 16337325, 20911909, 23175535, 23942803, 27853603, 31470022, 35183269, 39289522, 47590959, 50399651, 51561396, 63875345, 72517532, 73630418, 73881771, 75098133, 75203137, 76937913, 82118067, 85327572, 93023230, 95702413, 103790986, 104440350, 109442403, 122546116, 123156569, 123303382, 130596611, 131845419, 137794969, 139302851, 141909579, 143357438, 147890045, 147893192, 149387232, 151308596]), 0 held, 1123 nodes (100 fixed)
+2026-12-16 13:54:05,095 INFO earthd.genground: genground: far render 512 px in 939 ms (process cpu 325 ms): inputs 624 ms, sun fits 0 made in 0 ms, 0 from disk in 0 ms, 0 in memory, relight 0 ms, gen_ground_pair 238 ms, rest 77 ms
