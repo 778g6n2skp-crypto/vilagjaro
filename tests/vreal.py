@@ -40,7 +40,7 @@ def _pack(route):
         route.fulfill(status=206,headers={'content-range':f'bytes {a}-{b}/{size}','access-control-allow-origin':'*','accept-ranges':'bytes'},body=body)
     else: route.fulfill(status=200,headers={'access-control-allow-origin':'*'},body=open(fn,'rb').read())
 def setup_real(p,lat=None,lon=None):
-    br=p.chromium.launch(executable_path='/usr/bin/google-chrome',proxy={'server':os.environ['HTTPS_PROXY']},args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    br=p.chromium.launch(executable_path='/usr/bin/google-chrome',proxy={'server':os.environ['HTTPS_PROXY']},args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files'])
     ctx=br.new_context(viewport={'width':844,'height':390},is_mobile=True,has_touch=True,device_scale_factor=3) if os.environ.get('MOBILE') else br.new_context(viewport={'width':1280,'height':720},ignore_https_errors=False)
     ctx.route('https://cdn.jsdelivr.net/**',cdn);ctx.route('https://unpkg.com/**',cdn)
     ctx.route('https://router.project-osrm.org/**',osrm);ctx.route('https://nominatim.openstreetmap.org/**',nomi)

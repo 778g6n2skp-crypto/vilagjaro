@@ -1,0 +1,184 @@
+{
+ "licenc": "CC0 1.0, ambientCG",
+ "meret": 512,
+ "csoportok": {
+  "terep": [
+   {
+    "nev": "fu1",
+    "ambientcg": "Grass005",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "fu3",
+    "ambientcg": "Grass001",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "erdotalaj1",
+    "ambientcg": "Ground106",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "fold1",
+    "ambientcg": "Ground111",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "szikla2",
+    "ambientcg": "Rock064",
+    "ismetles_m": 6.0
+   },
+   {
+    "nev": "szikla3",
+    "ambientcg": "Rock063",
+    "ismetles_m": 6.0
+   },
+   {
+    "nev": "ho1",
+    "ambientcg": "Snow015",
+    "ismetles_m": 4.0
+   },
+   {
+    "nev": "homok1",
+    "ambientcg": "Ground054",
+    "ismetles_m": 3.0
+   }
+  ],
+  "ut": [
+   {
+    "nev": "aszfalt2",
+    "ambientcg": "Asphalt033",
+    "ismetles_m": 4.0
+   },
+   {
+    "nev": "aszfalt3",
+    "ambientcg": "Road012A",
+    "ismetles_m": 4.0
+   },
+   {
+    "nev": "kockako1",
+    "ambientcg": "PavingStones153",
+    "ismetles_m": 2.0
+   },
+   {
+    "nev": "jarda1",
+    "ambientcg": "Tiles141",
+    "ismetles_m": 2.0
+   },
+   {
+    "nev": "beton2",
+    "ambientcg": "Concrete048",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "kockako3",
+    "ambientcg": "PavingStones151",
+    "ismetles_m": 2.0
+   }
+  ],
+  "fal": [
+   {
+    "nev": "vakolat2",
+    "ambientcg": "Plaster001",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "vakolat3",
+    "ambientcg": "Plaster007",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "vakolat4",
+    "ambientcg": "PaintedPlaster017",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "vakolat1",
+    "ambientcg": "Concrete034",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "tegla1",
+    "ambientcg": "Bricks113A",
+    "ismetles_m": 2.5
+   },
+   {
+    "nev": "tegla2",
+    "ambientcg": "Bricks105",
+    "ismetles_m": 2.5
+   },
+   {
+    "nev": "tegla3",
+    "ambientcg": "Bricks108A",
+    "ismetles_m": 2.5
+   },
+   {
+    "nev": "tegla4",
+    "ambientcg": "Bricks106A",
+    "ismetles_m": 2.5
+   },
+   {
+    "nev": "beton1",
+    "ambientcg": "Concrete049",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "beton3",
+    "ambientcg": "Concrete034",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "fa_burkolat1",
+    "ambientcg": "Planks040",
+    "ismetles_m": 2.0
+   },
+   {
+    "nev": "badog2",
+    "ambientcg": "CorrugatedSteel007A",
+    "ismetles_m": 2.0
+   }
+  ],
+  "teto": [
+   {
+    "nev": "cserep1",
+    "ambientcg": "RoofingTiles013A",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "cserep2",
+    "ambientcg": "RoofingTiles014A",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "cserep3",
+    "ambientcg": "RoofingTiles012A",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "cserep4",
+    "ambientcg": "RoofingTiles014B",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "badog1",
+    "ambientcg": "CorrugatedSteel009",
+    "ismetles_m": 2.0
+   },
+   {
+    "nev": "beton2",
+    "ambientcg": "Concrete048",
+    "ismetles_m": 3.0
+   },
+   {
+    "nev": "fa_burkolat2",
+    "ambientcg": "WoodFloor064",
+    "ismetles_m": 2.0
+   },
+   {
+    "nev": "fem1",
+    "ambientcg": "Metal064",
+    "ismetles_m": 1.0
+   }
+  ]
+ }
+}

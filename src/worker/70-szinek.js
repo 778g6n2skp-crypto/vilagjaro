@@ -49,3 +49,21 @@ const pip=(x,z,poly)=>{if(!pipR(x,z,poly.o))return false;for(const h of poly.h)i
 function segD(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz;let t=l?((x-ax)*dx+(z-az)*dz)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-ax-dx*t,z-az-dz*t);}
 const LMK=[{k:'parlament',lat:47.50705,lon:19.04565,r:160,n:'Országház (Parlament)'},{k:'bazilika',lat:47.50088,lon:19.05390,r:48,n:'Szent István-bazilika'},{k:'hosok',lat:47.51499,lon:19.07786,r:60,n:'Hősök tere – Millenniumi emlékmű'}];
 const RW={motorway:15,trunk:13,primary:12,secondary:10.5,tertiary:9,minor:7,service:4.5,track:3.2,raceway:9,busway:7,path:2.2};
+
+/* homlokzat-stíluskönyvtár: csoportok (első index, darab). A paramétereket a játék oldali könyvtár (src/game/14-homlokzat.js) tartalmazza, ugyanebben a sorrendben.
+   A falak textúrakoordinátája: u = méter a fal mentén, v = magasság a talaj fölött (m) + stílus × 1024. */
+const HSG={klassz:[0,12],egysz:[12,10],med:[22,6],tegla:[28,8],iroda:[36,8],panel:[44,6],beton:[50,6],fa:[56,6],ipar:[62,1],templom:[63,1]};
+let CURS=0;
+function hsIdx(g,r){const G=HSG[g];return G[0]+((r>>>9)%G[1]);}
+function pickSty(vt,ht,ar,r,ST,t){const k=ST.key,lv=ht/3.2;t=t||{};const b=String(t.building||''),mat=String(t['building:material']||'');
+ if(/^(church|cathedral|chapel|mosque|synagogue|temple)$/.test(b))return hsIdx('templom',r);
+ if(/^(industrial|warehouse|factory|hangar|barn|shed|garage|garages|storage_tank|service)$/.test(b))return hsIdx('ipar',r);
+ if(/brick/.test(mat))return hsIdx('tegla',r);if(/wood|timber/.test(mat))return hsIdx('fa',r);if(/glass/.test(mat))return hsIdx('iroda',r);
+ if(/^(office|commercial)$/.test(b)&&ht>=18)return hsIdx('iroda',r);
+ if(vt===1)return ht>=22?hsIdx('iroda',r):(ar>2500&&ht<16?((r>>>4)%3===0?hsIdx('beton',r):hsIdx('ipar',r)):hsIdx('beton',r));
+ if(vt===2)return /hu|bud|de|asia|nordic|gen/.test(k)?hsIdx('panel',r):hsIdx('beton',r);
+ if(vt===3)return hsIdx('tegla',r);
+ if(/med|it/.test(k))return hsIdx('med',r);
+ if(lv<=2.4){if(/us|nordic/.test(k)&&(r>>>6)%10<6)return hsIdx('fa',r);return hsIdx('egysz',r);}
+ if(ST.orn>=.5)return hsIdx('klassz',r);
+ return (r>>>6)%3===0?hsIdx('beton',r):hsIdx('egysz',r);}

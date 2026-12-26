@@ -6,7 +6,7 @@ with sync_playwright() as p:
     br,pg,logs=setup_real(p);pg.wait_for_timeout(1500)
     pg.evaluate("()=>localStorage.setItem('vj_cfg',JSON.stringify({traffic:0,trams:false,quality:0,qSet:true,photo:false,autoTime:false,v6:1,mlyOn:false}))")
     pg.reload();wait_ready(pg,120);pg.click('#go');pg.wait_for_timeout(500)
-    pg.evaluate(f"()=>window.__vj.jump({la},{lo})");wait_ready(pg,400);pg.wait_for_timeout(4000)
+    pg.evaluate(f"()=>window.__vj.jump({la},{lo})");wait_ready(pg,400);pg.wait_for_timeout(9000)
     for i,d in enumerate(dirs):
         pg.evaluate(f"()=>{{const v=window.__vj,c=v.car;c.h={math.radians(d)};c.vF=0;v.sim(.3);}}");pg.wait_for_timeout(2500)
         pg.screenshot(path=f'/tmp/kep_{name}_{i}.png')

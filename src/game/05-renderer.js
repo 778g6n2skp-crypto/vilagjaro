@@ -52,5 +52,5 @@ function applyTime(dt){if(tK<1){tK=Math.min(1,tK+dt/2.2);const e=tK*tK*(3-2*tK);
  const u=skyMat.uniforms;u.top.value.copy(T.top);u.hor.value.copy(T.hor);u.sunDir.value.copy(sunDir);u.sunCol.value.copy(T.sunC).multiplyScalar(1-T.night*.85);u.stars.value=Math.max(0,T.night-.5)*1.6;
  scene.fog.color.copy(T.fog);scene.fog.near=T.fn*[1,.8,.6][quality];scene.fog.far=T.ff*[1,.8,.55][quality];hemi.color.copy(T.hs);hemi.groundColor.copy(T.hg);hemi.intensity=T.hemiI*.55;sun.color.copy(T.sunC);sun.intensity=T.sunI;
  envT-=dt;if(!envRT||(tK<1&&envT<=0)||(tK>=1&&envT>-9&&envT<=0)){envT=tK<1?.35:-10;updEnv();}
- const n=T.night;MAT.wmo.emissiveIntensity=n*.8;MAT.wpa.emissiveIntensity=n*.8;MAT.wbr.emissiveIntensity=n*.85;MAT.wu.emissiveIntensity=n*.9;MAT.wg.emissiveIntensity=n*1.3;MAT.lampHead.emissiveIntensity=n*3;MAT.pool.opacity=n*.8;
+ const n=T.night;try{HS.night.value=n;}catch(e){}MAT.wmo.emissiveIntensity=n*.8;MAT.wpa.emissiveIntensity=n*.8;MAT.wbr.emissiveIntensity=n*.85;MAT.wu.emissiveIntensity=n*.9;MAT.wg.emissiveIntensity=n*1.3;MAT.lampHead.emissiveIntensity=n*3;MAT.pool.opacity=n*.8;
  carParts.head.emissiveIntensity=.3+n*2.5;SHOPNIGHT=n;for(const m of SHOPMATS)m.emissiveIntensity=.12+n*.95;for(const l of carParts.lights)l.intensity=n*45;MAT.aiLight.emissiveIntensity=.2+n*2;MAT.tramWin.emissiveIntensity=n*1.2;}

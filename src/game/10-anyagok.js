@@ -67,9 +67,9 @@ const texWater=(()=>{const S=128,c=document.createElement('canvas');c.width=c.he
 const poolTex=cv(128,128,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);});
 const po=(f,u)=>({polygonOffset:true,polygonOffsetFactor:f,polygonOffsetUnits:u});
 function pbrW(T,o){const rm=T(2);return toon({map:T(0),emissiveMap:T(1),emissive:0xffffff,emissiveIntensity:0,roughnessMap:rm,metalnessMap:rm,roughness:1,metalness:1,...o});}
-function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
- .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
+function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvDWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
+ .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vDWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vDWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
 const MAT={
  ground:detail(toon({vertexColors:true,roughness:.95}),.45,.16),
  road:texRoad.map((t,k)=>detail(toon({map:t,roughness:.82,...po(-2-k,-3-k)}),.08,.07)),
