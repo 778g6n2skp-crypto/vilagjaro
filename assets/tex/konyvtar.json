@@ -1,0 +1,323 @@
+{
+ "forras": "ambientCG (https://ambientcg.com), CC0 1.0",
+ "anyagok": {
+  "aszfalt1": {
+   "tipus": "aszfalt",
+   "ambientcg": "Concrete049",
+   "meret_px": 1024,
+   "ismetles_m": 4.0
+  },
+  "aszfalt2": {
+   "tipus": "aszfalt",
+   "ambientcg": "Asphalt033",
+   "meret_px": 1024,
+   "ismetles_m": 4.0
+  },
+  "aszfalt3": {
+   "tipus": "aszfalt",
+   "ambientcg": "Road012A",
+   "meret_px": 1024,
+   "ismetles_m": 4.0
+  },
+  "kockako1": {
+   "tipus": "kockako",
+   "ambientcg": "PavingStones153",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "kockako2": {
+   "tipus": "kockako",
+   "ambientcg": "PavingStones152",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "kockako3": {
+   "tipus": "kockako",
+   "ambientcg": "PavingStones151",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "jarda1": {
+   "tipus": "jarda",
+   "ambientcg": "Tiles141",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "jarda2": {
+   "tipus": "jarda",
+   "ambientcg": "Tiles143",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "fu1": {
+   "tipus": "fu",
+   "ambientcg": "Grass005",
+   "meret_px": 1024,
+   "ismetles_m": 3.0
+  },
+  "fu2": {
+   "tipus": "fu",
+   "ambientcg": "Grass004",
+   "meret_px": 1024,
+   "ismetles_m": 3.0
+  },
+  "fu3": {
+   "tipus": "fu",
+   "ambientcg": "Grass001",
+   "meret_px": 1024,
+   "ismetles_m": 3.0
+  },
+  "erdotalaj1": {
+   "tipus": "erdotalaj",
+   "ambientcg": "Ground106",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "erdotalaj2": {
+   "tipus": "erdotalaj",
+   "ambientcg": "ScatteredLeaves009",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "fold1": {
+   "tipus": "fold",
+   "ambientcg": "Ground111",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "fold2": {
+   "tipus": "fold",
+   "ambientcg": "Ground110",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "kavics1": {
+   "tipus": "kavics",
+   "ambientcg": "Ground111",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "kavics2": {
+   "tipus": "kavics",
+   "ambientcg": "Ground110",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "szikla1": {
+   "tipus": "szikla",
+   "ambientcg": "Ground111",
+   "meret_px": 1024,
+   "ismetles_m": 6.0
+  },
+  "szikla2": {
+   "tipus": "szikla",
+   "ambientcg": "Rock064",
+   "meret_px": 1024,
+   "ismetles_m": 6.0
+  },
+  "szikla3": {
+   "tipus": "szikla",
+   "ambientcg": "Rock063",
+   "meret_px": 1024,
+   "ismetles_m": 6.0
+  },
+  "ho1": {
+   "tipus": "ho",
+   "ambientcg": "Snow015",
+   "meret_px": 512,
+   "ismetles_m": 4.0
+  },
+  "ho2": {
+   "tipus": "ho",
+   "ambientcg": "Snow014",
+   "meret_px": 512,
+   "ismetles_m": 4.0
+  },
+  "homok1": {
+   "tipus": "homok",
+   "ambientcg": "Ground054",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "homok2": {
+   "tipus": "homok",
+   "ambientcg": "Ground080",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "vakolat1": {
+   "tipus": "vakolat",
+   "ambientcg": "Concrete034",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "vakolat2": {
+   "tipus": "vakolat",
+   "ambientcg": "Plaster001",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "vakolat3": {
+   "tipus": "vakolat",
+   "ambientcg": "Plaster007",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "vakolat4": {
+   "tipus": "vakolat",
+   "ambientcg": "PaintedPlaster017",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "tegla1": {
+   "tipus": "tegla",
+   "ambientcg": "Bricks113A",
+   "meret_px": 512,
+   "ismetles_m": 2.5
+  },
+  "tegla2": {
+   "tipus": "tegla",
+   "ambientcg": "Bricks105",
+   "meret_px": 512,
+   "ismetles_m": 2.5
+  },
+  "tegla3": {
+   "tipus": "tegla",
+   "ambientcg": "Bricks108A",
+   "meret_px": 512,
+   "ismetles_m": 2.5
+  },
+  "tegla4": {
+   "tipus": "tegla",
+   "ambientcg": "Bricks106A",
+   "meret_px": 512,
+   "ismetles_m": 2.5
+  },
+  "beton1": {
+   "tipus": "beton",
+   "ambientcg": "Concrete049",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "beton2": {
+   "tipus": "beton",
+   "ambientcg": "Concrete048",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "beton3": {
+   "tipus": "beton",
+   "ambientcg": "Concrete034",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "cserep1": {
+   "tipus": "cserep",
+   "ambientcg": "RoofingTiles013A",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "cserep2": {
+   "tipus": "cserep",
+   "ambientcg": "RoofingTiles014A",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "cserep3": {
+   "tipus": "cserep",
+   "ambientcg": "RoofingTiles012A",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "cserep4": {
+   "tipus": "cserep",
+   "ambientcg": "RoofingTiles014B",
+   "meret_px": 512,
+   "ismetles_m": 3.0
+  },
+  "badog1": {
+   "tipus": "badog",
+   "ambientcg": "CorrugatedSteel009",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "badog2": {
+   "tipus": "badog",
+   "ambientcg": "CorrugatedSteel007A",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "fa_burkolat1": {
+   "tipus": "fa_burkolat",
+   "ambientcg": "Planks040",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "fa_burkolat2": {
+   "tipus": "fa_burkolat",
+   "ambientcg": "WoodFloor064",
+   "meret_px": 512,
+   "ismetles_m": 2.0
+  },
+  "kereg1": {
+   "tipus": "kereg",
+   "ambientcg": "Bark016",
+   "meret_px": 512,
+   "ismetles_m": 1.5
+  },
+  "kereg2": {
+   "tipus": "kereg",
+   "ambientcg": "Bark014",
+   "meret_px": 512,
+   "ismetles_m": 1.5
+  },
+  "fem1": {
+   "tipus": "fem",
+   "ambientcg": "Metal064",
+   "meret_px": 512,
+   "ismetles_m": 1.0
+  },
+  "fem2": {
+   "tipus": "fem",
+   "ambientcg": "ChristmasTreeOrnament022",
+   "meret_px": 512,
+   "ismetles_m": 1.0
+  },
+  "homlokzat1": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade021A",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  },
+  "homlokzat2": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade024A",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  },
+  "homlokzat3": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade023A",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  },
+  "homlokzat4": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade022A",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  },
+  "homlokzat5": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade025A",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  },
+  "homlokzat6": {
+   "tipus": "homlokzat",
+   "ambientcg": "Facade025B",
+   "meret_px": 1024,
+   "ismetles_m": 8.0
+  }
+ }
+}
