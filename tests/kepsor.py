@@ -11,8 +11,11 @@ for nm,la,lo,hd in H:
         pg.evaluate("()=>localStorage.setItem('vj_cfg',JSON.stringify({traffic:0,trams:false,quality:0,qSet:true,photo:false,autoTime:false,v6:1,mlyOn:false}))");pg.reload()
         wait_ready(pg,120);pg.click('#go');pg.wait_for_timeout(500)
         pg.evaluate(f"()=>window.__vj.jump({la},{lo})");wait_ready(pg,400);pg.wait_for_timeout(6000)
-        for i,(m,z,pt) in enumerate([(1,2.6,1.1),(0,1.4,.45)]):
-            pg.evaluate(f"()=>{{const v=window.__vj,c=v.car;c.h={math.radians(float(hd))};c.vF=0;v.sim(.3);v.camSet({m},{z},{pt});}}");pg.wait_for_timeout(2500)
+        # rögzített kamera a hely koordinátájához képest (nem az autóhoz), befagyasztott világ: két futás ugyanazt a képet adja
+        h=math.radians(float(hd))
+        for i,(back,up) in enumerate([(70,75),(22,9)]):
+            pg.evaluate(f"""()=>{{window.__frz=true;const v=window.__vj,[x,z]=v.toXZ({la},{lo});const g=v.surfaceAt(x,z,2000);const y=(g==null?v.terrainH(x,z):g);
+              const s=Math.sin({h}),c=Math.cos({h});window.__fc=[[x-s*{back},y+{up},z-c*{back}],[x,y+1,z],null,55,1280/720];}}""");pg.wait_for_timeout(1500)
             pg.screenshot(path=os.path.join(out,f'{nm}_{i}.png'))
         err=[l for l in logs if 'PAGEERROR' in l]
         if err: print('HIBA',nm,err[:2])

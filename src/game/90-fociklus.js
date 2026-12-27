@@ -3,7 +3,7 @@ let last=performance.now(),acc=0,frame=0,streamT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;frame++;readInput(dt);
  streamT-=dt;if(streamT<=0){streamT=.25;streaming();}trySpawn();
  // szünet: amíg a térkép, a beállítások vagy a garázs nyitva van, a világ áll (fizika, forgalom, rendőrség, küldetésóra)
- const paused=mapOpen||setOpen||garageOpen;
+ const paused=mapOpen||setOpen||garageOpen||!!window.__frz;// __frz: mérési képsorhoz befagyasztott világ
  if(car.spawned){if(started&&!paused){acc+=dt;while(acc>=1/120){physics(1/120);acc-=1/120;}}else acc=0;
   if(!paused&&car.impact>2.5)thud(car.impact);const ri=updateCar(paused?0:dt);updateCam(dt);if(!paused){updSignals(dt);updTrees(dt);updPolice(dt);updMission(dt);checkViolations(dt);}updMly(dt);updPhotos(dt);updShopSigns(dt);if(window.__fc){camera.position.set(...window.__fc[0]);if(window.__fc[2])camera.up.set(...window.__fc[2]);camera.lookAt(...window.__fc[1]);camera.up.set(0,1,0);if(window.__fc[3]){camera.fov=window.__fc[3];camera.aspect=window.__fc[4];camera.updateProjectionMatrix();}}if(!paused){updTraffic(dt);updTrams(dt);}updRoute(dt);updPlace(dt);setWhere(ri&&ri.d<15?ri.name:'');}
  else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}

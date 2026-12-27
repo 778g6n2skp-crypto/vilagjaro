@@ -44,8 +44,8 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  if(m.roofs.p.length)rise.add(mesh(geo({position:[m.roofs.p,3],normal:[m.roofs.n,3],color:[m.roofs.c,3]}),MAT.roof,{cast:1}));
  const T=m.trees,nt=T.length/5;let trees=null;
  if(nt){trees={n:nt,M:new Float32Array(nt*16),C:new Float32Array(nt*3),K:new Uint8Array(nt),P:new Float32Array(nt*4)};
-  for(let q=0;q<nt;q++){const s=T[q*5+3];T[q*5+1]=snap(T[q*5],T[q*5+1],T[q*5+2]);dummy.position.set(T[q*5],T[q*5+1]-.15,T[q*5+2]);dummy.rotation.set(0,Math.random()*6.28,0);dummy.scale.set(s,s*(.85+Math.random()*.3),s);dummy.updateMatrix();dummy.matrix.toArray(trees.M,q*16);
-   trees.K[q]=T[q*5+4]?1:0;if(T[q*5+4])tcol.setHSL(.38+Math.random()*.05,.35,.26+Math.random()*.06);else tcol.setHSL(.22+Math.random()*.08,.42+Math.random()*.15,.36+Math.random()*.1);tcol.toArray(trees.C,q*3);
+  for(let q=0;q<nt;q++){const s=T[q*5+3];/* fa-változatok a pozícióból: újratöltéskor és mérésnél ugyanaz a fa */let hs=(Math.round(T[q*5]*10)*73856093^Math.round(T[q*5+2]*10)*19349663)>>>0;const R=()=>{hs=(hs+0x6D2B79F5)>>>0;let t=Math.imul(hs^hs>>>15,hs|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};T[q*5+1]=snap(T[q*5],T[q*5+1],T[q*5+2]);dummy.position.set(T[q*5],T[q*5+1]-.15,T[q*5+2]);dummy.rotation.set(0,R()*6.28,0);dummy.scale.set(s,s*(.85+R()*.3),s);dummy.updateMatrix();dummy.matrix.toArray(trees.M,q*16);
+   trees.K[q]=T[q*5+4]?1:0;if(T[q*5+4])tcol.setHSL(.38+R()*.05,.35,.26+R()*.06);else tcol.setHSL(.22+R()*.08,.42+R()*.15,.36+R()*.1);tcol.toArray(trees.C,q*3);
    trees.P[q*4]=T[q*5];trees.P[q*4+1]=T[q*5+1];trees.P[q*4+2]=T[q*5+2];trees.P[q*4+3]=s;}
   {const cells=new Map();for(let q=0;q<nt;q++){const k=Math.floor(trees.P[q*4]/64)*100003+Math.floor(trees.P[q*4+2]/64);let l=cells.get(k);if(!l)cells.set(k,l=[]);l.push(q);}
    trees.cells=[...cells.values()].map(l=>{let x=0,y=0,z=0;for(const q of l){x+=trees.P[q*4];y+=trees.P[q*4+1];z+=trees.P[q*4+2];}return{x:x/l.length,y:y/l.length,z:z/l.length,idx:Int32Array.from(l)};});}}TREE.dirty=true;

@@ -50,6 +50,7 @@ def setup_real(p,lat=None,lon=None):
     if os.environ.get('VJ_LIVE')!='1':ctx.route(_frozen_match,_frozen)
     ctx.route(lambda u:'vjpack.test/' in u,_pack)
     ctx.add_init_script("localStorage.setItem('vj_pidx',%s)"%json.dumps(os.environ.get('VJ_PIDX','')))
+    if os.environ.get('VJ_GRAF'):ctx.add_init_script("localStorage.setItem('vj_packs',JSON.stringify(%s))"%json.dumps([{'url':'https://vjpack.test/'+u,'kind':'graph'} for u in os.environ['VJ_GRAF'].split(',')]))
     if os.environ.get('VJ_PACKS'):ctx.add_init_script("localStorage.setItem('vj_packs',JSON.stringify(%s))"%json.dumps(os.environ['VJ_PACKS'].split(',')))
     if os.environ.get('VJ_SEED'):ctx.add_init_script("(()=>{let s=%d>>>0;Math.random=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};})()"%int(os.environ['VJ_SEED']))
     pg=ctx.new_page();logs=[]

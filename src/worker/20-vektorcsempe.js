@@ -34,12 +34,12 @@ function readMVT(buf){const b=new Uint8Array(buf);let p=0;const layers={};
     else if(f2===3)L.keys.push(str());else if(f2===4){const e=vi()+p;L.vals.push(val(e));p=e;}else if(f2===5)L.extent=vi();else skip(t2);}
    p=end;layers[L.name]=L;}else skip(t);}
  return layers;}
-function rings(g){const R=[];let x=0,y=0,i=0,cur=null;const zz=n=>(n>>>1)^-(n&1);
+function rings(g){if(g&&g.R)return g.R;const R=[];let x=0,y=0,i=0,cur=null;const zz=n=>(n>>>1)^-(n&1);
  while(i<g.length){const c=g[i++],id=c&7,n=c>>3;
   if(id===1){for(let k=0;k<n;k++){x+=zz(g[i++]);y+=zz(g[i++]);cur=[[x,y]];R.push(cur);}}
   else if(id===2){for(let k=0;k<n;k++){x+=zz(g[i++]);y+=zz(g[i++]);cur.push([x,y]);}}}
  return R;}
-function props(L,F){const o={};for(let k=0;k<F.tags.length;k+=2)o[L.keys[F.tags[k]]]=L.vals[F.tags[k+1]];return o;}
+function props(L,F){if(F.P)return F.P;const o={};for(let k=0;k<F.tags.length;k+=2)o[L.keys[F.tags[k]]]=L.vals[F.tags[k+1]];return o;}
 function clipRing(R,E){let out=R;for(const [ax,s] of [[0,1],[0,-1],[1,1],[1,-1]]){const lim=s>0?0:E,inp=out;out=[];if(!inp.length)break;
  const ins=q=>s>0?q[ax]>=lim:q[ax]<=lim;
  for(let k=0;k<inp.length;k++){const A=inp[k],B=inp[(k+1)%inp.length],ia=ins(A),ib=ins(B);
