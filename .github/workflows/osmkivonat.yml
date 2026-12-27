@@ -46,4 +46,4 @@ jobs:
         run: |
           git config user.name vj-bot; git config user.email vj-bot@users.noreply.github.com
           git fetch origin osmadat || true
-          git checkout --orphan osmadat-uj && git rm -rfq . && mkdir -p osm && cp /tmp/osm/*.osm.gz /tmp/osm/*.osm.pbf osm/ 2>/dev/null; git add osm && git commit -qm "OSM-kivonat a tesztterületekre ($(date -u +%F))" && git push -q -f origin osmadat-uj:osmadat
+          git checkout --orphan osmadat-uj && git rm -rfq . && mkdir -p osm && { cp /tmp/osm/*.osm.gz /tmp/osm/*.osm.pbf osm/ 2>/dev/null || true; } && git add osm && git commit -qm "OSM-kivonat a tesztterületekre ($(date -u +%F))" && git push -q -f origin osmadat-uj:osmadat
