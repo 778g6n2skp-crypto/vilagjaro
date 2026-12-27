@@ -554,7 +554,7 @@ async function tunnelProfile(tx,ty,E,R,pr){
 
 /* ---------- színek ---------- */
 const hx=s=>[(parseInt(s.slice(1,3),16)/255)**2.2,(parseInt(s.slice(3,5),16)/255)**2.2,(parseInt(s.slice(5,7),16)/255)**2.2];
-const C={grass:hx('#6f8f48'),res:hx('#7d8a5c'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
+const C={grass:hx('#6f8f48'),res:hx('#8f8b84'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
  sand:hx('#d2c39a'),wet:hx('#5f7f62'),rock:hx('#8f8a80'),ice:hx('#e6eef2'),water:hx('#2c6e86'),plaza:hx('#a29c92'),pitch:hx('#4f8c3a'),cem:hx('#5f7f48'),play:hx('#b59a74'),edu:hx('#9a938a')};
 /* regionális építészeti profilok: falszín, tetőanyag, jellemző szintszám, tetőforma, díszítettség */
 const STY={
@@ -603,24 +603,6 @@ const pip=(x,z,poly)=>{if(!pipR(x,z,poly.o))return false;for(const h of poly.h)i
 function segD(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz;let t=l?((x-ax)*dx+(z-az)*dz)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-ax-dx*t,z-az-dz*t);}
 const LMK=[{k:'parlament',lat:47.50705,lon:19.04565,r:160,n:'Országház (Parlament)'},{k:'bazilika',lat:47.50088,lon:19.05390,r:48,n:'Szent István-bazilika'},{k:'hosok',lat:47.51499,lon:19.07786,r:60,n:'Hősök tere – Millenniumi emlékmű'}];
 const RW={motorway:15,trunk:13,primary:12,secondary:10.5,tertiary:9,minor:7,service:4.5,track:3.2,raceway:9,busway:7,path:2.2};
-
-/* homlokzat-stíluskönyvtár: csoportok (első index, darab). A paramétereket a játék oldali könyvtár (src/game/14-homlokzat.js) tartalmazza, ugyanebben a sorrendben.
-   A falak textúrakoordinátája: u = méter a fal mentén, v = magasság a talaj fölött (m) + stílus × 1024. */
-const HSG={klassz:[0,12],egysz:[12,10],med:[22,6],tegla:[28,8],iroda:[36,8],panel:[44,6],beton:[50,6],fa:[56,6],ipar:[62,1],templom:[63,1]};
-let CURS=0;
-function hsIdx(g,r){const G=HSG[g];return G[0]+((r>>>9)%G[1]);}
-function pickSty(vt,ht,ar,r,ST,t){const k=ST.key,lv=ht/3.2;t=t||{};const b=String(t.building||''),mat=String(t['building:material']||'');
- if(/^(church|cathedral|chapel|mosque|synagogue|temple)$/.test(b))return hsIdx('templom',r);
- if(/^(industrial|warehouse|factory|hangar|barn|shed|garage|garages|storage_tank|service)$/.test(b))return hsIdx('ipar',r);
- if(/brick/.test(mat))return hsIdx('tegla',r);if(/wood|timber/.test(mat))return hsIdx('fa',r);if(/glass/.test(mat))return hsIdx('iroda',r);
- if(/^(office|commercial)$/.test(b)&&ht>=18)return hsIdx('iroda',r);
- if(vt===1)return ht>=22?hsIdx('iroda',r):(ar>2500&&ht<16?((r>>>4)%3===0?hsIdx('beton',r):hsIdx('ipar',r)):hsIdx('beton',r));
- if(vt===2)return /hu|bud|de|asia|nordic|gen/.test(k)?hsIdx('panel',r):hsIdx('beton',r);
- if(vt===3)return hsIdx('tegla',r);
- if(/med|it/.test(k))return hsIdx('med',r);
- if(lv<=2.4){if(/us|nordic/.test(k)&&(r>>>6)%10<6)return hsIdx('fa',r);return hsIdx('egysz',r);}
- if(ST.orn>=.5)return hsIdx('klassz',r);
- return (r>>>6)%3===0?hsIdx('beton',r):hsIdx('egysz',r);}
 
 /* ---------- csempe felépítése ---------- */
 const HOV=new Map(),PROF={};// utcafotóból becsült épületmagasságok (centroid -> m), csak ahol az OSM-ben nincs magasság
@@ -780,7 +762,7 @@ async function build(tx,ty,g,rebuild){
    if(ht<=5.1){const L0=ST.lvl[0],L1=ST.lvl[1];let lv=ar<45?1:ar<110?Math.min(2,L1):L0+(r%(L1-L0+1));if(ar<600&&FUELP.some(f=>Math.abs(f.x-O[0][0])<45&&Math.abs(f.z-O[0][1])<45))lv=1;ht=lv*3.25+(lv>2?.6:0);if(hov)ht=Math.max(3,Math.min(80,hov));}
    let mn=1e9;for(const q of O)mn=Math.min(mn,H(q[0],q[1]));bOpen(O,mn);
    if(SHOWH.has(F))ht=Math.min(ht,30);
-   let vt=ht>=22?(ST.tall||r%3===0?1:2):(ar>2500&&ht<16?1:0);if(SHOWH.has(F))vt=ST.brick?3:0;if(vt===0&&ST.brick&&((r>>>3)%100)/100<ST.brick)vt=3;const WB=vt===0?WU:vt===1?WM:vt===2?WP:WK;CURS=pickSty(vt,ht,ar,r,ST,pr);
+   let vt=ht>=22?(ST.tall||r%3===0?1:2):(ar>2500&&ht<16?1:0);if(SHOWH.has(F))vt=ST.brick?3:0;if(vt===0&&ST.brick&&((r>>>3)%100)/100<ST.brick)vt=3;const WB=vt===0?WU:vt===1?WM:vt===2?WP:WK;
    for(const f of FUELP)if(f.x>=P.b[0]&&f.x<=P.b[2]&&f.z>=P.b[1]&&f.z<=P.b[3]&&pipR(f.x,f.z,O))f.dbgB=[Math.round(ar),ht,mh];
    if(FUELP.length&&ar<1500&&(+pr.render_height||0)<=9){const fp=FUELP.find(f=>!f.used&&f.x>=P.b[0]-3&&f.x<=P.b[2]+3&&f.z>=P.b[1]-3&&f.z<=P.b[3]+3&&(pipR(f.x,f.z,O)||O.some((p,k)=>segD(f.x,f.z,p[0],p[1],O[(k+1)%O.length][0],O[(k+1)%O.length][1])<3)));
     if(fp&&ar>60){fp.used=true;fp.mode=1;const fr=frameOf(O);canopy(fr.cx,fr.cz,fr.u,fr.L,fr.W,mn,Math.max(4.6,Math.min(6,(+pr.render_height||5)-.6)),fp.n);continue;}}
@@ -798,12 +780,12 @@ async function build(tx,ty,g,rebuild){
      const dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<.05)continue;
      let on=A>0?[dz/len,0,-dx/len]:[-dz/len,0,dx/len];if(hole)on=[-on[0],0,-on[2]];
      const P0=y=>[p[0],y,p[1]],Q0=y=>[q[0],y,q[1]],pas=!hole&&crossRoad(p,q);
-     if(pas){const b2=Math.max(base,top-Math.max(3,(top-base)*.35)),v0=(b2-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(b2),Q0(b2),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);quad(RF,P0(b2),Q0(b2),[q[0]-on[0]*1.5,b2,q[1]-on[2]*1.5],[p[0]-on[0]*1.5,b2,p[1]-on[2]*1.5],[0,-1,0],[wc[0]*.7,wc[1]*.7,wc[2]*.7]);per+=len;continue;}
+     if(pas){const b2=Math.max(base,top-Math.max(3,(top-base)*.35)),v0=(b2-mn)/13.2,v1=(top-mn)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(b2),Q0(b2),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);quad(RF,P0(b2),Q0(b2),[q[0]-on[0]*1.5,b2,q[1]-on[2]*1.5],[p[0]-on[0]*1.5,b2,p[1]-on[2]*1.5],[0,-1,0],[wc[0]*.7,wc[1]*.7,wc[2]*.7]);per+=len;continue;}
      if(!hole&&len>=3&&inC((p[0]+q[0])/2,(p[1]+q[1])/2))FAC.push(p[0],p[1],q[0],q[1],base,top,on[0],on[2]);
      let sf=false;if(shop&&!hole&&len>=2.5)for(const o of bp){const d=segD(o.x,o.z,p[0],p[1],q[0],q[1]);if(d<(o.din>0?4:12)){sf=true;if(!o.best||d<o.best.d)o.best={d,p,q,on,mn,top,len};}}
      if(sf){const u0=per/24,u1=(per+len)/24;quad(WG,P0(base),Q0(base),Q0(split),P0(split),on,wc,[[u0,0],[u1,0],[u1,1],[u0,1]]);
-      const v0=(split-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(split),Q0(split),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
-     else{const v0=(base-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(base),Q0(base),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
+      const v1=(top-split)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(split),Q0(split),Q0(top),P0(top),on,wc,[[w0,0],[w1,0],[w1,v1],[w0,v1]]);}
+     else{const v0=(base-mn)/13.2,v1=(top-mn)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(base),Q0(base),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
      if(ST.balc&&vt===0&&ht>12&&!hole&&len>3&&!sf)for(const fl of [2,5]){const yb=mn+fl*3.25+.15;if(yb>top-2)continue;const o2=.55,ox=on[0]*o2,oz=on[2]*o2,dk=[.05,.05,.06];
       quad(RF,[p[0],yb,p[1]],[q[0],yb,q[1]],[q[0]+ox,yb,q[1]+oz],[p[0]+ox,yb,p[1]+oz],[0,1,0],[wc[0]*.85,wc[1]*.85,wc[2]*.85]);quad(BX,[p[0]+ox,yb,p[1]+oz],[q[0]+ox,yb,q[1]+oz],[q[0]+ox,yb+.95,q[1]+oz],[p[0]+ox,yb+.95,p[1]+oz],on,dk);}
      if(vt===0&&ht>8&&!gable&&!hole&&ST.orn>=.5){const cc=[wc[0]*.8,wc[1]*.8,wc[2]*.8],o2=.45,ox=on[0]*o2,oz=on[2]*o2,ty2=top-.55;
@@ -817,7 +799,7 @@ async function build(tx,ty,g,rebuild){
     const o=e0>=e1?0:1,p0=O[o],p1=O[(o+1)%4],p2=O[(o+2)%4],p3=O[(o+3)%4],cx=(p0[0]+p2[0])/2,cz=(p0[1]+p2[1])/2;
     const rh=top+Math.min(e0,e1)*.45,ra=[(p0[0]+p3[0])/2,rh,(p0[1]+p3[1])/2],rb=[(p1[0]+p2[0])/2,rh,(p1[1]+p2[1])/2],v=a=>[a[0],top,a[1]];
     const gc=ST.pitch?prc:rc;quad(RF,v(p0),v(p1),rb,ra,[0,1,0],gc);quad(RF,v(p2),v(p3),ra,rb,[0,1,0],gc);
-    {const S0=500+CURS*1024,l12=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),l30=Math.hypot(p0[0]-p3[0],p0[1]-p3[1]),dR=rb[1]-v(p1)[1];tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,S0],[l12,S0],[l12/2,S0+dR]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,S0],[l30,S0],[l30/2,S0+dR]]);}}
+    tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);}
    else{const fl=[],holes=[];for(const q of O)fl.push(q[0],q[1]);for(const h of P.h){holes.push(fl.length/2);for(const q of h)fl.push(q[0],q[1]);}
     const all=[...O,...P.h.flat()],t=earcut(fl,holes.length?holes:null);
     const rc2=[rc[0]*.85+.03,rc[1]*.85+.03,rc[2]*.85+.03];
@@ -848,7 +830,7 @@ async function build(tx,ty,g,rebuild){
  function walls(O,base,top,wc,mn,vs,BUF){vs=vs||1;BUF=BUF||WU;let A=0;for(let k=0;k<O.length;k++){const p=O[k],q=O[(k+1)%O.length];A+=p[0]*q[1]-q[0]*p[1];}let per=0;
   for(let k=0;k<O.length;k++){const p=O[k],q=O[(k+1)%O.length],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<.05)continue;const on=A>0?[dz/len,0,-dx/len]:[-dz/len,0,dx/len];
    if(len>=3&&top-base>4&&inC((p[0]+q[0])/2,(p[1]+q[1])/2))FAC.push(p[0],p[1],q[0],q[1],Math.max(base,mn),top,on[0],on[2]);
-   const v0=(base-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(BUF,[p[0],base,p[1]],[q[0],base,q[1]],[q[0],top,q[1]],[p[0],top,p[1]],on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
+   const v0=(base-mn)/13.2/vs,v1=(top-mn)/13.2/vs,w0=per/16/Math.sqrt(vs),w1=(per+len)/16/Math.sqrt(vs);quad(BUF,[p[0],base,p[1]],[q[0],base,q[1]],[q[0],top,q[1]],[p[0],top,p[1]],on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
    csAdd(2,p[0],p[1],q[0],q[1],base,top);per+=len;}}
  function roofGen(O,y0,y1,shape,rc,wc){const rh=y1-y0,L=O.length;let cx=0,cz=0;for(const q of O){cx+=q[0];cz+=q[1];}cx/=L;cz/=L;
   const flat=()=>{const fl=[];for(const q of O)fl.push(q[0],q[1]);const t=earcut(fl);for(let k=0;k<t.length;k+=3)tri(RF,[O[t[k]][0],y0,O[t[k]][1]],[O[t[k+1]][0],y0,O[t[k+1]][1]],[O[t[k+2]][0],y0,O[t[k+2]][1]],[0,1,0],rc);};
@@ -865,13 +847,13 @@ async function build(tx,ty,g,rebuild){
    const a=O[li],b=O[(li+1)%L],nx=-(b[1]-a[1])/ll,nz=(b[0]-a[0])/ll;let s0=1e9,s1=-1e9;const pr=O.map(q=>{const v=(q[0]-cx)*nx+(q[1]-cz)*nz;s0=Math.min(s0,v);s1=Math.max(s1,v);return v;});
    const yv=pr.map(v=>y0+rh*(s1-v)/((s1-s0)||1)),fl=[];for(const q of O)fl.push(q[0],q[1]);const t=earcut(fl);
    for(let k=0;k<t.length;k+=3)tri(RF,[O[t[k]][0],yv[t[k]],O[t[k]][1]],[O[t[k+1]][0],yv[t[k+1]],O[t[k+1]][1]],[O[t[k+2]][0],yv[t[k+2]],O[t[k+2]][1]],[0,1,0],rc);
-   for(let k=0;k<L;k++){const p=O[k],q=O[(k+1)%L],k2=(k+1)%L;if(yv[k]-y0<.05&&yv[k2]-y0<.05)continue;{const S0=500+CURS*1024,lq=Math.hypot(q[0]-p[0],q[1]-p[1]);quad(WU,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],yv[k2],q[1]],[p[0],yv[k],p[1]],[(p[0]+q[0])/2-cx,0,(p[1]+q[1])/2-cz],wc,[[0,S0],[lq,S0],[lq,S0+yv[k2]-y0],[0,S0+yv[k]-y0]]);}}return;}
+   for(let k=0;k<L;k++){const p=O[k],q=O[(k+1)%L],k2=(k+1)%L;if(yv[k]-y0<.05&&yv[k2]-y0<.05)continue;quad(WU,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],yv[k2],q[1]],[p[0],yv[k],p[1]],[(p[0]+q[0])/2-cx,0,(p[1]+q[1])/2-cz],wc,[[0,0],[.1,0],[.1,.1],[0,.1]]);}return;}
   const e0=Math.hypot(O[1][0]-O[0][0],O[1][1]-O[0][1]),e1=Math.hypot(O[2][0]-O[1][0],O[2][1]-O[1][1]),o=e0>=e1?0:1,p0=O[o],p1=O[(o+1)%4],p2=O[(o+2)%4],p3=O[(o+3)%4],v=a=>[a[0],y0,a[1]];
   let ra=[(p0[0]+p3[0])/2,y1,(p0[1]+p3[1])/2],rb=[(p1[0]+p2[0])/2,y1,(p1[1]+p2[1])/2];
   if(S==='hip'){const lx=rb[0]-ra[0],lz=rb[2]-ra[2],ln=Math.hypot(lx,lz)||1,ins=Math.min(Math.min(e0,e1)/2,ln*.45);ra=[ra[0]+lx/ln*ins,y1,ra[2]+lz/ln*ins];rb=[rb[0]-lx/ln*ins,y1,rb[2]-lz/ln*ins];}
   quad(RF,v(p0),v(p1),rb,ra,[0,1,0],rc);quad(RF,v(p2),v(p3),ra,rb,[0,1,0],rc);
   if(S==='hip'){tri(RF,v(p1),v(p2),rb,[rb[0]-cx,.5,rb[2]-cz],rc);tri(RF,v(p3),v(p0),ra,[ra[0]-cx,.5,ra[2]-cz],rc);}
-  else{{const S0=500+CURS*1024,l12=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),l30=Math.hypot(p0[0]-p3[0],p0[1]-p3[1]),dR=rb[1]-v(p1)[1];tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,S0],[l12,S0],[l12/2,S0+dR]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,S0],[l30,S0],[l30/2,S0+dR]]);}}}
+  else{tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);}}
  const cyl=(B,cx,cz,r,y0,y1,n,col,r1)=>{r1=r1==null?r:r1;for(let k=0;k<n;k++){const a=k/n*6.2832,b=(k+1)/n*6.2832;
   quad(B,[cx+Math.cos(a)*r,y0,cz+Math.sin(a)*r],[cx+Math.cos(b)*r,y0,cz+Math.sin(b)*r],[cx+Math.cos(b)*r1,y1,cz+Math.sin(b)*r1],[cx+Math.cos(a)*r1,y1,cz+Math.sin(a)*r1],[Math.cos((a+b)/2),0,Math.sin((a+b)/2)],col);
   if(r1>.01)tri(B,[cx,y1,cz],[cx+Math.cos(a)*r1,y1,cz+Math.sin(a)*r1],[cx+Math.cos(b)*r1,y1,cz+Math.sin(b)*r1],[0,1,0],col);}};
@@ -895,7 +877,7 @@ async function build(tx,ty,g,rebuild){
   let wc=colOf(t['building:colour'],t['building:material'])||WALL[r%WALL.length];const rc=colOf(t['roof:colour'],t['roof:material'])||(shape==='flat'?ROOF[(r>>>5)%ROOF.length]:TERRA[r%3]);
   const nm=t.name||'';if(nm&&(church||t.tourism||t.historic||t.wikidata))marks.push([b.c[0],b.c[1],nm,church?'templom':'nevezetesség']);
   const K=lmKind(t,church,ar,h,nm);
-  if(K){CURS=K==='church'||K==='cath'||K==='basil'||K==='mosque'||K==='syn'?HSG.templom[0]:K==='sky'?hsIdx('iroda',r):hsIdx('klassz',r);const hT=num(t.height),wcT=colOf(t['building:colour'],t['building:material']),rcT=colOf(t['roof:colour'],t['roof:material']);
+  if(K){const hT=num(t.height),wcT=colOf(t['building:colour'],t['building:material']),rcT=colOf(t['roof:colour'],t['roof:material']);
    if(K==='church'||K==='cath'||K==='basil'){churchT(b,O,mn,wc,rc,hT,r,K,/orthodox/i.test(t.denomination||''));continue;}
    const fr=frameOf(O);if(fr.L<6||fr.W<4){walls(O,mn-.8,mn+h,wc,mn);roofGen(O,mn+h,mn+h,'flat',rc,wc);continue;}
    if(K==='mosque'){mosqueT(O,fr,mn,wcT||hx('#ece6d8'),rcT||hx('#8a9aa6'),hT,r,num(t.minarets));continue;}
@@ -905,7 +887,7 @@ async function build(tx,ty,g,rebuild){
    if(K==='tower'){towerT(O,fr,mn,wcT,hT||h,t);continue;}
    if(K==='sky'){skyT(O,fr,mn,h,r,ar);continue;}
    palaceT(O,fr,mn,wcT||wc,rcT||ST.R[r%ST.R.length],hT,r,ar,K);continue;}
-  CURS=pickSty(/glass|office/.test(String(t.building||''))&&h>=20?1:0,h-rh,ar,r,ST,t);const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);
+  const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);
   if(mh>0){const fl=[];for(const q of O)fl.push(q[0],q[1]);const tt=earcut(fl);for(let k=0;k<tt.length;k+=3)tri(RF,[O[tt[k]][0],base,O[tt[k]][1]],[O[tt[k+2]][0],base,O[tt[k+2]][1]],[O[tt[k+1]][0],base,O[tt[k+1]][1]],[0,-1,0],wc);}}
  function churchT(b,O,mn,wc,rc,hTag,r,K,orth){let li=0,ll=0;for(let k=0;k<O.length;k++){const l=Math.hypot(O[(k+1)%O.length][0]-O[k][0],O[(k+1)%O.length][1]-O[k][1]);if(l>ll){ll=l;li=k;}}
   const a=O[li],bq=O[(li+1)%O.length],u=[(bq[0]-a[0])/ll,(bq[1]-a[1])/ll],v=[-u[1],u[0]];let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
@@ -1540,7 +1522,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
-const VERSION='v28';// a build.mjs tölti ki a VERSION fájlból
+const VERSION='v29';// a build.mjs tölti ki a VERSION fájlból
 
 const MLAT=110574,TZ=14,NT=1<<TZ,G=256,CELL=20,RS=14;
 // telefonon jóval kisebb betöltési/megtartási sugár: egy z14 csempe ~1,6 km, a régi 2,3 km-es megtartással 8-9 csempe maradt a memóriában (iOS ettől újratölti a lapot)
@@ -1578,14 +1560,6 @@ const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPrefer
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xf3e3cf,180,920);
-/* magassági köd: távolsággal és a talaj fölötti magassággal együtt számolva (völgyekben sűrűbb, a hegytetők kilátszanak).
-   A Fog.near itt a talajszint (az autó magassága), a Fog.far a sűrűség mértéke. */
-THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogWP;\n#endif';
-THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFogWP=transpose(mat3(viewMatrix))*(mvPosition.xyz-viewMatrix[3].xyz);\n#endif';
-THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogWP;\n#ifdef FOG_EXP2\nuniform float fogDensity;\n#else\nuniform float fogNear;uniform float fogFar;\n#endif\n#endif';
-/* jelző, hogy az anyag shaderében deklarálva vannak a fényforrások (a köd napfény-színezéséhez) */
-THREE.ShaderChunk.lights_pars_begin='#define VJ_LIT\n'+THREE.ShaderChunk.lights_pars_begin;
-THREE.ShaderChunk.fog_fragment='#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat fogFactor=1.0-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);\n#else\nfloat fD=length(vFogWP-cameraPosition),hc=(cameraPosition.y-fogNear)/60.,hp=(vFogWP.y-fogNear)/60.,dh=hp-hc;float fH=abs(dh)>1e-3?(exp(-hc)-exp(-hp))/dh:exp(-hc);fH=clamp(fH,.05,2.5);float fogFactor=1.0-exp(-2.7/fogFar*fD*fH);\n#endif\nvec3 fC=fogColor;\n#if defined(VJ_LIT)&&NUM_DIR_LIGHTS>0\n{vec3 vd=normalize((viewMatrix*vec4(vFogWP-cameraPosition,0.)).xyz);float sd=max(dot(vd,directionalLights[0].direction),0.);vec3 sc=directionalLights[0].color/max(max(directionalLights[0].color.r,directionalLights[0].color.g),1e-3);fC=mix(fC,fC*sc*vec3(1.12,1.,.82)*1.15,pow(sd,6.)*.75);}\n#endif\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fC,fogFactor);\n#endif';
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.3,5000);
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(mapObj)mapObj.resize();});
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
@@ -1619,7 +1593,7 @@ Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:
 applyQuality();scene.add(sun,sun.target);const hemi=new THREE.HemisphereLight(0xbfe3ff,0xa68a6d,1.5);scene.add(hemi);
 
 const TIMES=[
- {n:'Nappal',el:33,az:205,top:'#3a86d4',hor:'#d9e8f3',fog:'#cfdde8',sunC:'#fff3e2',sunI:2.6,hs:'#bcd7f0',hg:'#76766c',hemiI:1.1,night:0,fn:220,ff:1300},
+ {n:'Nappal',el:48,az:215,top:'#3a86d4',hor:'#d9e8f3',fog:'#cfdde8',sunC:'#fff3e2',sunI:2.6,hs:'#bcd7f0',hg:'#8c7b66',hemiI:1.1,night:0,fn:220,ff:1300},
  {n:'Naplemente',el:6,az:258,top:'#3e4d9c',hor:'#ffa77a',fog:'#f3a888',sunC:'#ffb37a',sunI:1.6,hs:'#ffc6a8',hg:'#6a4e6a',hemiI:1.05,night:.5,fn:150,ff:820},
  {n:'Éjszaka',el:38,az:300,top:'#070b22',hor:'#2a3366',fog:'#1e2650',sunC:'#8ea4ff',sunI:.28,hs:'#3a4890',hg:'#121228',hemiI:.55,night:1,fn:60,ff:650},
  {n:'Hajnal',el:8,az:95,top:'#6d8fd0',hor:'#ffd2c0',fog:'#f4d3c4',sunC:'#ffd3b0',sunI:1.5,hs:'#ffdcd2',hg:'#73606e',hemiI:1.05,night:.3,fn:150,ff:860}];
@@ -1633,9 +1607,9 @@ function applyTime(dt){if(tK<1){tK=Math.min(1,tK+dt/2.2);const e=tK*tK*(3-2*tK);
   for(const k in tTo){if(typeof tTo[k]==='string')continue;if(tTo[k].isColor)tCur[k].copy(tFrom[k]).lerp(tTo[k],e);else tCur[k]=tFrom[k]+(tTo[k]-tFrom[k])*e;}}
  const T=tCur;sunDir.setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-T.el),THREE.MathUtils.degToRad(T.az));
  const u=skyMat.uniforms;u.top.value.copy(T.top);u.hor.value.copy(T.hor);u.sunDir.value.copy(sunDir);u.sunCol.value.copy(T.sunC).multiplyScalar(1-T.night*.85);u.stars.value=Math.max(0,T.night-.5)*1.6;
- scene.fog.color.copy(T.fog);scene.fog.near=(typeof car!=='undefined'&&car.spawned?car.y:0)-12;scene.fog.far=T.ff*[1,.8,.55][quality];hemi.color.copy(T.hs);hemi.groundColor.copy(T.hg);hemi.intensity=T.hemiI*.55;sun.color.copy(T.sunC);sun.intensity=T.sunI;
+ scene.fog.color.copy(T.fog);scene.fog.near=T.fn*[1,.8,.6][quality];scene.fog.far=T.ff*[1,.8,.55][quality];hemi.color.copy(T.hs);hemi.groundColor.copy(T.hg);hemi.intensity=T.hemiI*.55;sun.color.copy(T.sunC);sun.intensity=T.sunI;
  envT-=dt;if(!envRT||(tK<1&&envT<=0)||(tK>=1&&envT>-9&&envT<=0)){envT=tK<1?.35:-10;updEnv();}
- const n=T.night;try{HS.night.value=n;}catch(e){}MAT.wmo.emissiveIntensity=n*.8;MAT.wpa.emissiveIntensity=n*.8;MAT.wbr.emissiveIntensity=n*.85;MAT.wu.emissiveIntensity=n*.9;MAT.wg.emissiveIntensity=n*1.3;MAT.lampHead.emissiveIntensity=n*3;MAT.pool.opacity=n*.8;
+ const n=T.night;MAT.wmo.emissiveIntensity=n*.8;MAT.wpa.emissiveIntensity=n*.8;MAT.wbr.emissiveIntensity=n*.85;MAT.wu.emissiveIntensity=n*.9;MAT.wg.emissiveIntensity=n*1.3;MAT.lampHead.emissiveIntensity=n*3;MAT.pool.opacity=n*.8;
  carParts.head.emissiveIntensity=.3+n*2.5;SHOPNIGHT=n;for(const m of SHOPMATS)m.emissiveIntensity=.12+n*.95;for(const l of carParts.lights)l.intensity=n*45;MAT.aiLight.emissiveIntensity=.2+n*2;MAT.tramWin.emissiveIntensity=n*1.2;}
 
 /* ---------- anyagok ---------- */
@@ -1707,9 +1681,9 @@ const texWater=(()=>{const S=128,c=document.createElement('canvas');c.width=c.he
 const poolTex=cv(128,128,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);});
 const po=(f,u)=>({polygonOffset:true,polygonOffsetFactor:f,polygonOffsetUnits:u});
 function pbrW(T,o){const rm=T(2);return toon({map:T(0),emissiveMap:T(1),emissive:0xffffff,emissiveIntensity:0,roughnessMap:rm,metalnessMap:rm,roughness:1,metalness:1,...o});}
-function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvDWP=(modelMatrix*vec4(transformed,1.)).xyz;');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
- .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vDWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vDWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
+function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
+ .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
 const MAT={
  ground:detail(toon({vertexColors:true,roughness:.95}),.45,.16),
  road:texRoad.map((t,k)=>detail(toon({map:t,roughness:.82,...po(-2-k,-3-k)}),.08,.07)),
@@ -1738,43 +1712,6 @@ const GEO={trunk:new THREE.CylinderGeometry(.2,.3,2.6,6).translate(0,1.3,0),crow
  sigBox:colored(new THREE.BoxGeometry(.42,1.15,.32).translate(0,3.55,1.05),'#2b2540'),
  sigLamp:[3.9,3.55,3.2].map(y=>new THREE.SphereGeometry(.13,8,6).translate(0,y,1.23)),
  head:new THREE.SphereGeometry(.36,10,6).scale(1,.7,1).translate(0,6.15,1.35),pool:new THREE.CircleGeometry(6.5,20).rotateX(-Math.PI/2)};
-
-/* ---------- fák: levélkártyás lombkorona (rajzolt levéltextúra, átlátszó szélek), ágas törzs ---------- */
-const leafTex=k=>cv(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);const R=(a,b)=>a+(b-a)*rnd();
- if(k===0){g.strokeStyle='rgba(70,52,34,.9)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.quadraticCurveTo(w*.45,h*.55,w*.52,h*.12);g.stroke();
-  for(let i=0;i<150;i++){const a=R(0,6.28),r=Math.sqrt(rnd())*w*.44,x=w/2+Math.cos(a)*r,y=h*.48+Math.sin(a)*r*.92,l=R(9,17),v=R(.75,1.15);
-   g.save();g.translate(x,y);g.rotate(R(0,6.28));g.fillStyle=`rgb(${Math.round(70*v)},${Math.round(118*v)},${Math.round(45*v)})`;g.beginPath();g.ellipse(0,0,l*.42,l,0,0,6.28);g.fill();
-   g.fillStyle=`rgba(255,255,230,${R(.05,.18)})`;g.beginPath();g.ellipse(-l*.1,-l*.2,l*.15,l*.55,0,0,6.28);g.fill();g.restore();}}
- else{g.strokeStyle='rgba(60,45,30,.95)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.lineTo(w*.5,h*.05);g.stroke();
-  for(let i=0;i<420;i++){const t=rnd(),y=h*(.05+t*.92),side=rnd()<.5?-1:1,len=(1-Math.abs(t-.55)*1.2)*w*.42*R(.6,1),v=R(.7,1.1);
-   g.strokeStyle=`rgb(${Math.round(36*v)},${Math.round(78*v)},${Math.round(48*v)})`;g.lineWidth=R(1.2,2.2);g.beginPath();g.moveTo(w*.5,y);g.lineTo(w*.5+side*len*R(.6,1),y-len*.35);g.stroke();}}},true);
-/* az átlátszó képpontok színét levélzöldre töltjük (különben távolról, a kicsinyített szinteken fekete szegély folyik a levelekre) */
-function leafFix(t){const c=t.image,x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data;let r=0,g=0,b=0,n=0;
- for(let i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++;}r/=n;g/=n;b/=n;for(let i=0;i<a.length;i+=4)if(a[i+3]<128){a[i]=r;a[i+1]=g;a[i+2]=b;}
- const dt=new THREE.DataTexture(new Uint8Array(a.buffer),c.width,c.height,THREE.RGBAFormat);dt.flipY=true;dt.wrapS=dt.wrapT=THREE.ClampToEdgeWrapping;dt.minFilter=THREE.LinearMipmapLinearFilter;dt.magFilter=THREE.LinearFilter;
- dt.generateMipmaps=true;dt.colorSpace=THREE.SRGBColorSpace;dt.anisotropy=4;dt.needsUpdate=true;return dt;}
-const LEAFT=[leafFix(leafTex(0)),leafFix(leafTex(1))];
-MAT.leafC=LEAFT.map(t=>{const m=toon({map:t,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true,roughness:.82});
- m.onBeforeCompile=sh=>{sh.uniforms.uT=TREEWIND;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>',
-  '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip=instanceMatrix[3].xyz;float ph=ip.x*.13+ip.z*.17;\n#else\nfloat ph=0.;\n#endif\nfloat sw=max(0.,position.y-2.)*.025;transformed.x+=sin(uT*1.7+ph)*sw;transformed.z+=cos(uT*1.3+ph*1.3)*sw*.7;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.06;');};return m;});
-const TREEWIND={value:0};
-MAT.leafDepth=LEAFT.map(t=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5,side:THREE.DoubleSide}));
-function cardCrown(con,n,seedK){const pos=[],nor=[],uv=[],col=[];let sd=seedK*977+13;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
- const card=(cx,cy,cz,sz,ang,tilt,nx,ny,nz,shade)=>{const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
-  const ux=ca,uz=-sa,vx=sa*st,vy=ct,vz=ca*st;const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+(ux*a+vx*b)*sz*.5,cy+vy*b*sz*.5,cz+(uz*a+vz*b)*sz*.5]);
-  for(const k of [0,1,2,0,2,3]){pos.push(...P[k]);nor.push(nx,ny,nz);uv.push(k===0||k===3?0:1,k<2?0:1);col.push(shade,shade,shade*.96);}};
- if(!con){const cy=4.4;for(let i=0;i<n;i++){const u=R()*6.283,v=Math.acos(2*R()-1),rr=Math.pow(R(),.45),x=Math.sin(v)*Math.cos(u)*2.3*rr,y=Math.cos(v)*2.0*rr,z=Math.sin(v)*Math.sin(u)*2.3*rr;
-   const L=Math.hypot(x,y*1.1,z)||1,sh=.55+.45*Math.min(1,rr)+(y/2)*.12;card(x,cy+y,z,1.5+R()*.8,R()*6.283,(R()-.5)*1.2,x/L,y*1.1/L+.15,z/L,Math.min(1.15,sh));}}
- else{const tiers=9;for(let t=0;t<tiers;t++){const k=t/(tiers-1),y=1.9+k*5.6,r=(1-k)*2.0+.35;const m=Math.round(5+r*2.2);
-   for(let i=0;i<m;i++){const a=i/m*6.283+R()*.5+t*.7,x=Math.cos(a)*r*.55,z=Math.sin(a)*r*.55;card(x,y-.15,z,r*1.15+.5,-a+Math.PI/2,-.9-R()*.3,Math.cos(a)*.8,.45,Math.sin(a)*.8,.6+k*.5);}}
-  card(0,7.7,0,1.2,0,0,0,1,0,1.05);card(0,7.7,0,1.2,1.57,0,0,1,0,1.05);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
- g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g;}
-const branchTrunk=(()=>{const parts=[new THREE.CylinderGeometry(.16,.3,3.4,7).translate(0,1.7,0)];
- for(const [a,t,l,y] of [[0,.9,1.9,2.9],[2.1,1.0,1.7,3.2],[4.0,.85,1.8,2.7],[1.0,1.2,1.4,3.6],[3.2,1.1,1.5,3.9]]){const b=new THREE.CylinderGeometry(.05,.1,l,5).translate(0,l/2,0);
-  b.applyMatrix4(new THREE.Matrix4().makeRotationZ(t)).applyMatrix4(new THREE.Matrix4().makeRotationY(a)).translate(0,y,0);parts.push(b);}
- return mergeGeometries(parts);})();
 /* valódi közlekedési táblák (Mapillary) */
 const signTex=new Map();
 function signMat(code){let m=signTex.get(code);if(m)return m;const t=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);const c=w/2;
@@ -1793,13 +1730,10 @@ const TGEO={midC:shadeGeo(new THREE.IcosahedronGeometry(2.25,1).scale(1,1.12,1).
  midK:shadeGeo(new THREE.ConeGeometry(2.05,6.2,8).translate(0,4.4,0),1.4,7.6),farK:shadeGeo(new THREE.ConeGeometry(2,6,5).translate(0,4.4,0),1.4,7.6)};
 const TREE={dirty:true,t:0,cx:1e9,cz:1e9,cy:9,lists:null};
 {const mk=(geo,mat,cap,sh,col=true)=>{const m=new THREE.InstancedMesh(geo,mat,cap);m.count=0;m.castShadow=sh;m.frustumCulled=false;if(col){m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);}scene.add(m);return m;};
- const C0=mk(cardCrown(false,44,1),MAT.leafC[0],6000,true),K0=mk(cardCrown(true,0,2),MAT.leafC[1],6000,true);C0.customDepthMaterial=MAT.leafDepth[0];K0.customDepthMaterial=MAT.leafDepth[1];
- TREE.lists=[[C0,K0],[mk(cardCrown(false,16,3),MAT.leafC[0],24000,false),mk(cardCrown(true,0,4),MAT.leafC[1],24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
- TREE.trunk=mk(branchTrunk,MAT.trunk,30000,true,false);
- /* a sarokárnyékoló (GTAO) a saját menetében felülírt anyaggal rajzol: ott a levélkártyák tömör négyzetek lennének, ezért a lombot abból kihagyjuk */
- const crowns=TREE.lists.flat(),ro=gtao.renderOverride.bind(gtao);gtao.renderOverride=(...a)=>{const v=crowns.map(m=>m.visible);crowns.forEach(m=>m.visible=false);try{ro(...a);}finally{crowns.forEach((m,i)=>m.visible=v[i]);}};}
+ TREE.lists=[[mk(GEO.crown,MAT.leaf,6000,true),mk(GEO.cone,MAT.leaf,6000,true)],[mk(TGEO.midC,MAT.leaf,24000,false),mk(TGEO.midK,MAT.leaf,24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
+ TREE.trunk=mk(GEO.trunk,MAT.trunk,30000,true,false);}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere();
-function updTrees(dt){TREEWIND.value+=dt;TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
+function updTrees(dt){TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
  if(!TREE.dirty&&TREE.t>0&&Math.hypot(cp.x-TREE.cx,cp.z-TREE.cz)<10&&Math.abs(wrap(fw-TREE.cy))<.12)return;TREE.dirty=false;TREE.t=.4;TREE.cx=cp.x;TREE.cz=cp.z;TREE.cy=fw;
  const D=[[140,380,900],[95,260,600],[60,160,320]][quality],d0=D[0]*D[0],d1=D[1]*D[1],d2=D[2]*D[2];
  camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);
@@ -1814,204 +1748,6 @@ function updTrees(dt){TREEWIND.value+=dt;TREE.t-=dt;const cp=camera.position,fw=
  TREE.trunk.count=tc;TREE.trunk.instanceMatrix.needsUpdate=true;}
 for(const k in GEO){if(Array.isArray(GEO[k]))GEO[k].forEach(g=>g.userData.shared=true);else GEO[k].userData.shared=true;}
 
-/* ---------- PBR-anyagok (CC0, ambientCG): tömbtextúrák a terephez, utakhoz, falakhoz, tetőkhöz ----------
-   Egy csoport egy függőleges képcsík (assets/pbr/<csoport>_{c,n,arm}.jpg, lásd tools/pbr_csomag.py), ebből lesz egy tömbtextúra.
-   A betöltés a háttérben megy; addig a régi anyagok látszanak (pbrOn = 0), utána egy lépésben váltunk. */
-const PBR={on:{value:0},grp:{},avg:{}};
-const PBR_GRP={terep:8,ut:6,fal:12,teto:8};
-{const ph=()=>{const t=new THREE.DataArrayTexture(new Uint8Array([128,128,255,255]),1,1,1);t.needsUpdate=true;return t;};
- for(const g in PBR_GRP){PBR.grp[g]={c:ph(),n:ph(),arm:ph()};PBR.avg[g]=[...Array(PBR_GRP[g])].map(()=>new THREE.Vector3(.5,.5,.5));}}
-function pbrLoadImg(url){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=rej;im.src=url;});}
-async function pbrLoad(){if(PBR.loading)return;PBR.loading=true;const base='assets/pbr/';
- try{for(const g in PBR_GRP){const N=PBR_GRP[g];
-   for(const m of ['c','n','arm']){const im=await pbrLoadImg(base+g+'_'+m+'.jpg'),S=im.width,cv=document.createElement('canvas');cv.width=S;cv.height=S*N;
-    const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,S,S*N).data;
-    const t=PBR.grp[g][m];t.image={data:new Uint8Array(d.buffer),width:S,height:S,depth:N};t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;
-    t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;
-    t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.colorSpace=m==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;t.needsUpdate=true;
-    if(m==='c')for(let L=0;L<N;L++){let r=0,gg=0,b=0,n=0;const o=L*S*S*4;for(let i=0;i<S*S;i+=97){r+=d[o+i*4];gg+=d[o+i*4+1];b+=d[o+i*4+2];n++;}
-     const lin=v=>Math.pow(v/n/255,2.2);PBR.avg[g][L].set(lin(r),lin(gg),lin(b));}
-    await new Promise(r=>setTimeout(r,0));}}
-  PBR.on.value=1;status('Valósághű anyagok betöltve',2);}
- catch(e){console.warn('PBR betöltés sikertelen',e);PBR.loading=false;}}
-
-/* közös GLSL: háromirányú (triplanár) mintavétel tömbtextúrából, ismétlődést tompító második, elforgatott mintavétellel */
-const PBR_GLSL=`
-uniform float pbrOn;
-float pbH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float pbN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pbH(i),pbH(i+vec2(1,0)),f.x),mix(pbH(i+vec2(0,1)),pbH(i+vec2(1,1)),f.x),f.y);}
-vec4 pbS(sampler2DArray t,vec2 uv,float L){vec2 r=vec2(uv.x*.866-uv.y*.5,uv.x*.5+uv.y*.866)*.37+.31;float k=smoothstep(.35,.65,pbN(uv*.09));
- return mix(texture(t,vec3(uv,L)),texture(t,vec3(r,L)),k*.5);}
-vec4 pbTri(sampler2DArray t,vec3 p,vec3 w,float L,float s){return pbS(t,p.zy*s,L)*w.x+pbS(t,p.xz*s,L)*w.y+pbS(t,p.xy*s,L)*w.z;}
-vec3 pbTriN(sampler2DArray t,vec3 p,vec3 w,float L,float s,vec3 N){
- vec3 a=pbS(t,p.zy*s,L).xyz*2.-1.,b=pbS(t,p.xz*s,L).xyz*2.-1.,c=pbS(t,p.xy*s,L).xyz*2.-1.;
- vec3 nx=vec3(a.z*sign(N.x),a.y,a.x),ny=vec3(b.x,b.z*sign(N.y),-b.y),nz=vec3(c.x,c.y,c.z*sign(N.z));
- return normalize(nx*w.x+ny*w.y+nz*w.z);}
-`;
-/* egy anyag kiegészítése: világkoordináta és világnormál átadása a pixelárnyalónak */
-function pbrVert(sh){sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;')
- .replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);');}
-/* rétegválasztás és színezés közös része: alb, nrm (világ), arm a végén; a felületi szín (vColor) a régi anyagokkal azonos tájszínt ad */
-function pbrPatch(mat,grp,key,body,opt={}){const prev=mat.onBeforeCompile;
- mat.onBeforeCompile=(sh,r)=>{const G=PBR.grp[grp];sh.uniforms.pbrOn=PBR.on;sh.uniforms.pC={value:G.c};sh.uniforms.pN={value:G.n};sh.uniforms.pA={value:G.arm};sh.uniforms.pAvg={value:PBR.avg[grp]};
-  pbrVert(sh);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform sampler2DArray pC,pN,pA;uniform vec3 pAvg['+PBR_GRP[grp]+'];'+PBR_GLSL+'\nvec3 pbNrm;vec4 pbArm;float pbK;')
-   .replace('#include <color_fragment>','#include <color_fragment>\npbNrm=normalize(vWN);pbArm=vec4(1.,.85,0.,0.);pbK=0.;\nif(pbrOn>.5){float camD=length(vWP-cameraPosition);pbK=1.-smoothstep('+(opt.far||420).toFixed(1)+','+((opt.far||420)*1.8).toFixed(1)+',camD);\n'+body+'\n}')
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(pbrOn>.5)roughnessFactor=mix(roughnessFactor,pbArm.g,max(pbK,.5));')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(pbrOn>.5&&pbK>0.){vec3 vn=normalize((viewMatrix*vec4(pbNrm,0.)).xyz);normal=normalize(mix(normal,vn,pbK*'+(opt.nk||.85).toFixed(2)+'));}')
-   .replace('#include <aomap_fragment>','#include <aomap_fragment>\nif(pbrOn>.5)reflectedLight.indirectDiffuse*=mix(1.,pbArm.r,.8);');
-  if(prev)prev(sh,r);};
- const ck=mat.customProgramCacheKey?mat.customProgramCacheKey():'';mat.customProgramCacheKey=()=>ck+'|pbr'+key;mat.needsUpdate=true;return mat;}
-
-/* TEREP: a tájszínből (rét, erdő, szántó, homok, hó, beépített) és a lejtésből keverjük a réteget.
-   Rétegek: 0 fű, 1 fű2, 2 erdőtalaj, 3 föld, 4 szikla, 5 szikla2, 6 hó, 7 homok */
-pbrPatch(MAT.ground,'terep','t',`
- vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;
- vec3 vc=diffuseColor.rgb;float mx=max(vc.r,max(vc.g,vc.b)),mn=min(vc.r,min(vc.g,vc.b)),sat=(mx-mn)/max(mx,1e-3),lum=dot(vc,vec3(.3,.59,.11));
- float slope=1.-N.y;float nz=pbN(vWP.xz*.02);
- float wSnow=smoothstep(.55,.75,lum)*(1.-smoothstep(.12,.25,sat));
- float wGreen=step(vc.r,vc.g)*step(vc.b,vc.g)*smoothstep(.05,.2,sat);
- float wForest=wGreen*(1.-smoothstep(.12,.3,lum));
- float wSand=step(vc.b,vc.r)*smoothstep(.45,.65,lum)*smoothstep(.12,.3,sat)*(1.-wGreen);
- float wDirt=(1.-wGreen)*(1.-wSnow)*(1.-wSand);
- float wRock=smoothstep(.35,.6,slope+nz*.12);
- vec4 W1=vec4(wGreen-wForest,wForest,wDirt,wSand);W1*=1.-wRock;float ws=wSnow*(1.-smoothstep(.55,.8,slope));W1*=1.-ws;
- float sR=1./6.,sG=1./3.;
- vec4 aG=mix(pbTri(pC,vWP,w,0.,sG),pbTri(pC,vWP,w,1.,sG*.7),nz);
- vec4 aF=pbTri(pC,vWP,w,2.,sG),aD=pbTri(pC,vWP,w,3.,sG),aS=pbTri(pC,vWP,w,7.,sG),aR=mix(pbTri(pC,vWP,w,4.,sR),pbTri(pC,vWP,w,5.,sR*.8),nz),aW=pbTri(pC,vWP,w,6.,.25);
- float wR=wRock*(1.-ws),tot=W1.x+W1.y+W1.z+W1.w+wR+ws+1e-4;
- vec3 tG=aG.rgb/max(pAvg[0],vec3(.02)),tF=aF.rgb/max(pAvg[2],vec3(.02)),tD=aD.rgb/max(pAvg[3],vec3(.02)),tS=aS.rgb/max(pAvg[7],vec3(.02));
- vec3 alb=(tG*vc*W1.x+tF*vc*W1.y+mix(aD.rgb,tD*vc,.55)*W1.z+mix(aS.rgb,tS*vc,.4)*W1.w+aR.rgb*wR+aW.rgb*ws)/tot;
- diffuseColor.rgb=mix(diffuseColor.rgb,alb,pbK*.92+.08);
- float L0=W1.x>max(W1.z,max(wR,ws))?0.:W1.y>W1.z?2.:W1.z>wR?3.:wR>ws?4.:6.;float sc=L0>3.5&&L0<5.5?sR:L0>5.5?.25:sG;
- pbNrm=pbTriN(pN,vWP,w,L0,sc,N);pbArm=pbTri(pA,vWP,w,L0,sc);`,{far:380,nk:.7});
-
-/* UTAK: aszfalt (két fajta) és földút; JÁRDA: kockakő */
-MAT.road.forEach((m,k)=>pbrPatch(m,k===2?'terep':'ut','r'+k,`
- vec2 uv=vWP.xz*${k===2?'.33':'.25'};float L=${k===0?'0.':k===1?'1.':'3.'};vec4 a=pbS(pC,uv,L);
- vec3 t=a.rgb/max(pAvg[int(L)],vec3(.02));diffuseColor.rgb=mix(diffuseColor.rgb,mix(a.rgb*.85,t*diffuseColor.rgb,.35),.9*(.35+.65*pbK));
- vec3 n=pbS(pN,uv,L).xyz*2.-1.;pbNrm=normalize(vec3(n.x,n.z,-n.y));pbArm=pbS(pA,uv,L);`,{far:260,nk:.6}));
-pbrPatch(MAT.walk,'ut','w',`
- vec2 uv=vWP.xz*.5;vec4 a=pbS(pC,uv,2.);diffuseColor.rgb=mix(diffuseColor.rgb,a.rgb,.9*(.3+.7*pbK));
- vec3 n=pbS(pN,uv,2.).xyz*2.-1.;pbNrm=normalize(vec3(n.x,n.z,-n.y));pbArm=pbS(pA,uv,2.);`,{far:200,nk:.8});
-
-/* TETŐK: a tetőszínből választunk anyagot (vöröses: cserép, szürke: bádog/beton, sötét: pala jellegű), a színt megtartjuk */
-pbrPatch(MAT.roof,'teto','f',`
- vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;vec3 vc=diffuseColor.rgb;float sat=(max(vc.r,max(vc.g,vc.b))-min(vc.r,min(vc.g,vc.b)))/max(max(vc.r,max(vc.g,vc.b)),1e-3);
- float fl=smoothstep(.93,.99,N.y);float hv=pbH(floor(vWP.xz/7.));
- float L=fl>.5?5.:sat>.25&&vc.r>vc.b?floor(hv*4.):(hv<.5?4.:7.);
- vec2 dir=normalize(N.xz+vec2(1e-4));vec2 uv=vec2(dot(vWP.xz,vec2(-dir.y,dir.x)),dot(vWP.xz,dir)/max(N.y,.35)+vWP.y*0.)*.34;
- vec4 a=fl>.5?pbS(pC,vWP.xz*.3,L):pbS(pC,uv,L);vec3 t=a.rgb/max(pAvg[int(L)],vec3(.02));
- diffuseColor.rgb=mix(diffuseColor.rgb,mix(a.rgb,t*vc,.65),.85*(.3+.7*pbK));
- vec3 n=(fl>.5?pbS(pN,vWP.xz*.3,L):pbS(pN,uv,L)).xyz*2.-1.;pbNrm=normalize(N+vec3(n.x,0.,n.y)*.6);pbArm=fl>.5?pbS(pA,vWP.xz*.3,L):pbS(pA,uv,L);`,{far:300,nk:.6});
-
-/* HÍD: beton, háromirányú vetítéssel (pálya alja, pillérek, korlát) */
-pbrPatch(MAT.bridge,'ut','b',`
- vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;vec4 a=pbTri(pC,vWP,w,4.,.3);
- diffuseColor.rgb=mix(diffuseColor.rgb,a.rgb*1.05,.85*(.35+.65*pbK));pbNrm=pbTriN(pN,vWP,w,4.,.3,N);pbArm=pbTri(pA,vWP,w,4.,.3);`,{far:300,nk:.6});
-
-/* VÍZ: időben mozgó, több irányú hullámok normálja; dielektromos tükröződés (lapos szögben az ég, közelről a mélyvíz színe) */
-MAT.water.map=null;MAT.water.color.set(0x1d4a55);MAT.water.roughness=.04;MAT.water.metalness=0;MAT.water.envMapIntensity=1.25;
-{const prev=MAT.water.onBeforeCompile;MAT.water.onBeforeCompile=(sh,r)=>{sh.uniforms.uT=TREEWIND;pbrVert(sh);
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uT;'+PBR_GLSL)
-  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-  {vec2 p=vWP.xz;vec2 g=vec2(0.);float camD=length(vWP-cameraPosition);float k=1.-smoothstep(80.,600.,camD)*.75;
-   const vec2 D0=vec2(.8,.6),D1=vec2(-.5,.86),D2=vec2(.95,-.3),D3=vec2(-.2,-.98);
-   g+=D0*cos(dot(p,D0)*.55+uT*1.6)*.11;g+=D1*cos(dot(p,D1)*.9+uT*2.1)*.08;g+=D2*cos(dot(p,D2)*1.7+uT*2.9)*.05;g+=D3*cos(dot(p,D3)*3.1+uT*3.7)*.035;
-   g+=vec2(pbN(p*1.3+uT*.4)-.5,pbN(p*1.3-uT*.33+7.)-.5)*.09;
-   vec3 wn=normalize(vec3(-g.x*k,1.,-g.y*k));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`)
-  .replace('#include <color_fragment>','#include <color_fragment>\n{float d=length(vWP-cameraPosition);diffuseColor.rgb=mix(vec3(.05,.16,.18),vec3(.11,.24,.26),smoothstep(10.,200.,d))*(.9+.2*pbN(vWP.xz*.03));}');
- if(prev)prev(sh,r);};MAT.water.customProgramCacheKey=()=>'viz2';MAT.water.needsUpdate=true;}
-
-/* ---------- homlokzatok: stíluskönyvtár + képpontonként számolt ablakok, keretek, párkányok, üzletek ----------
-   A falak textúrakoordinátája (dolgozószál, 70-szinek.js): u = méter a fal mentén, v = magasság a talaj fölött + stílus × 1024.
-   A stílus sorszáma a ház típusából, magasságából, a régióból és egy azonosítóból jön; ugyanaz a ház mindig ugyanazt kapja.
-   64 alapstílus × színváltozat × ablakonként véletlen részletek (zsalu, függöny, világító ablak) = több ezer különböző ház. */
-// falrétegek (assets/pbr/fal): 0-2 vakolat, 3 sima beton, 4-7 tégla, 8-9 beton, 10 deszka, 11 trapézlemez
-const HS_REP=[3,3,2.5,3,2.2,2.2,2.2,2.2,3,3,2,2.4];
-// sorrend: [szintmagasság, ablaktengely, földszint magassága, falréteg], [ablak szélesség, magasság, parapet, alak], [keret, keretszín, zsalu, párkány], [földszint típusa, üvegszín, falszínezés, díszítés]
-// alak: 0 téglalap, 1 íves, 2 szegmensíves, 3 szalagablak, 4 függönyfal; keretszín: 0 fehér, 1 sötétszürke, 2 barna, 3 antracit fém, 4 zöld; földszint: 0 mint a szintek, 1 üzletportál, 2 kváderes lábazat, 3 ipari kapu
-const HS_LIB=(()=>{const L=[];const rr=(i,a,b)=>a+(b-a)*((Math.sin(i*12.9898+a*7.13)*43758.5453)%1+1)%1;
- for(let i=0;i<12;i++)L.push([[rr(i,3.6,4.3),rr(i+1,3,3.7),rr(i+2,4.3,4.9),i%3],[rr(i+3,1.15,1.45),rr(i+4,2.0,2.45),.85,i%4===3?1:0],[.1,i%5===4?2:0,0,rr(i+5,.7,1)],[i%3===0?2:1,.2,.85,rr(i+6,.55,1)]]);
- for(let i=0;i<10;i++)L.push([[rr(i+20,2.85,3.15),rr(i+21,2.6,3.8),rr(i+20,2.85,3.15),i%4],[rr(i+22,1.0,1.5),rr(i+23,1.25,1.5),.9,0],[.07,[0,2,1][i%3],i%3===1?.45:0,i%4===0?.3:0],[0,.12,.9,i%5===0?.2:0]]);
- for(let i=0;i<6;i++)L.push([[rr(i+40,3.2,3.5),rr(i+41,2.8,3.4),3.9,i%2?2:0],[rr(i+42,1.0,1.2),rr(i+43,1.8,2.2),.8,i%3===2?2:0],[.08,i%2?4:2,rr(i+44,.75,1),.35],[i%2,.15,.9,.3]]);
- for(let i=0;i<8;i++)L.push([[rr(i+50,3.0,3.4),rr(i+51,2.6,3.2),rr(i+52,3.2,3.8),4+i%4],[rr(i+53,1.0,1.3),rr(i+54,1.6,2.1),.85,i%2?2:0],[.1,0,0,.3],[i%3===0?1:0,.15,.25,.45]]);
- for(let i=0;i<8;i++){const b=rr(i+60,1.5,3);L.push([[rr(i+61,3.6,4.1),b,rr(i+62,4.2,5.2),i%3===0?11:i%2?8:3],[i%2?b-.12:b-.25,i%2?rr(i+63,3.1,3.6):rr(i+64,1.5,2.2),i%2?.15:.8,i%2?4:3],[.06,3,0,0],[1,rr(i+65,.45,.95),.5,0]]);}
- for(let i=0;i<6;i++)L.push([[2.8,rr(i+70,3,3.6),2.8,[8,3,0][i%3]],[rr(i+71,1.4,1.8),1.45,.9,0],[.08,0,0,.15],[0,.1,.8,i%2?.35:.15]]);
- for(let i=0;i<6;i++)L.push([[rr(i+80,3,3.3),rr(i+81,3,4.5),rr(i+82,3.6,4.5),[3,8,0][i%3]],[rr(i+83,1.6,2.4),rr(i+84,1.6,2.2),rr(i+85,.5,.9),i%3===2?3:0],[.06,[1,3,0][i%3],0,0],[1,.3,.7,0]]);
- for(let i=0;i<6;i++)L.push([[rr(i+90,2.8,3),rr(i+91,3,3.8),rr(i+90,2.8,3),10],[rr(i+92,1.0,1.3),rr(i+93,1.3,1.5),.9,0],[.1,0,i%2?.5:0,.1],[0,.1,.9,.1]]);
- L.push([[6,6,6,11],[3.2,.9,4.4,3],[.06,3,0,0],[3,.2,.7,0]]);
- L.push([[12,4,12,0],[1.4,5.5,2.6,1],[.12,1,0,1],[0,.35,.85,1]]);
- return L;})();
-const HS={night:{value:0},lib:(()=>{const d=new Float32Array(4*64*4);HS_LIB.forEach((s,i)=>s.forEach((v,k)=>d.set(v,(i*4+k)*4)));
- const t=new THREE.DataTexture(d,4,64,THREE.RGBAFormat,THREE.FloatType);t.needsUpdate=true;return t;})()};
-const HS_GLSL=`
-uniform sampler2D hsLib;uniform float hsNight;uniform float hsRep[12];
-float hH(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,45.164)))*43758.5453);}
-vec3 hsFrameCol(float k){return k<.5?vec3(.86,.85,.82):k<1.5?vec3(.18,.19,.2):k<2.5?vec3(.28,.17,.1):k<3.5?vec3(.12,.13,.14):vec3(.13,.24,.16);}
-`;
-function facadeMat(vc){const m=new THREE.MeshStandardMaterial({vertexColors:vc,roughness:.9,metalness:0,color:0xffffff});m.defines={USE_UV:''};
- m.onBeforeCompile=sh=>{const G=PBR.grp.fal;Object.assign(sh.uniforms,{pbrOn:PBR.on,pC:{value:G.c},pN:{value:G.n},pA:{value:G.arm},pAvg:{value:PBR.avg.fal},hsLib:{value:HS.lib},hsNight:HS.night,hsRep:{value:HS_REP}});
-  pbrVert(sh);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform sampler2DArray pC,pN,pA;uniform vec3 pAvg[12];'+PBR_GLSL+HS_GLSL+'\nfloat hsR,hsM;vec3 hsE,hsNt;float hsNk;')
-  .replace('#include <color_fragment>',`#include <color_fragment>
-  {vec3 vc=${vc?'diffuseColor.rgb':'vec3(.82,.84,.86)'};float S=floor((vUv.y+64.)/1024.);float y=vUv.y-S*1024.,x=vUv.x;
-   vec4 P0=texelFetch(hsLib,ivec2(0,int(S)),0),P1=texelFetch(hsLib,ivec2(1,int(S)),0),P2=texelFetch(hsLib,ivec2(2,int(S)),0),P3=texelFetch(hsLib,ivec2(3,int(S)),0);
-   float fh=P0.x,bay=P0.y,gH=P0.z,L=P0.w,ww=P1.x,wh=P1.y,sill=P1.z,shp=P1.w,fw=P2.x,fcK=P2.y,shu=P2.z,cor=P2.w,gT=P3.x,tint=P3.y,wT=P3.z,orn=P3.w;
-   float seed=hH(vc*31.7+S);
-   /* fal: PBR-réteg a ház színével színezve (betöltés előtt csak a ház színe, finom zajjal) */
-   vec3 wall=vc;vec3 wn=vec3(0.,0.,1.);float wR=.88;float camD=length(vWP-cameraPosition);float near=1.-smoothstep(220.,420.,camD);
-   if(pbrOn>.5){vec2 wuv=vec2(x,y)/hsRep[int(L)];vec4 a=pbS(pC,wuv,L);vec3 t=a.rgb/max(pAvg[int(L)],vec3(.02));wall=mix(a.rgb,t*vc,wT);
-    wn=mix(vec3(0.,0.,1.),pbS(pN,wuv,L).xyz*2.-1.,near*.9);wR=pbS(pA,wuv,L).g;}
-   else wall*=.94+.12*pbN(vec2(x,y)*1.3);
-   vec3 col=wall;float R=wR,M=0.;vec3 E=vec3(0.);vec2 nd=vec2(0.);float ao=1.;
-   bool plain=y>400.||y<0.;
-   float gf=step(y,gH);float fl=gf>.5?0.:1.+floor((y-gH)/fh);float ly=gf>.5?y:mod(y-gH,fh);
-   float cx=floor(x/bay);float lx=(fract(x/bay)-.5)*bay;float cr=hH(vec3(cx,fl,seed*91.));
-   float ow=ww*.5,oy0=sill,oy1=sill+wh;bool shop=false;
-   if(gf>.5){if(gT>.5&&gT<1.5){ow=bay*.43;oy0=.45;oy1=gH-.75;shop=true;}else if(gT>2.5){ow=bay*.38;oy0=0.;oy1=min(gH*.75,4.5);}else if(gT>1.5){ow=ww*.42;oy0=1.2;oy1=min(gH-.9,oy0+wh*.85);
-     float gr=fract(y/.48);if(gr<.06){col*=.72;nd.y=.6;}}}
-   if(!plain){
-    float in0=0.;vec2 d=vec2(ow-abs(lx),min(ly-oy0,oy1-ly));
-    if(shp>3.5&&gf<.5){d=vec2(bay*.5-.05-abs(lx),min(ly-.12,fh-.12-ly));}
-    else if(shp>2.5&&gf<.5){d=vec2(bay*.5-.06-abs(lx),min(ly-oy0,oy1-ly));}
-    else if((shp>.5&&shp<1.5||(shp>1.5&&shp<2.5))&&gf<.5){float rr2=shp<1.5?ow:ow*1.6,cy=oy1-(shp<1.5?ow:ow*.35);if(ly>cy){float dd=rr2-length(vec2(lx,(ly-cy)*(shp<1.5?1.:1.)+(shp<1.5?0.:rr2-ow*.35)));d.y=min(d.y,dd);d.x=min(d.x,dd);}}
-    float inside=min(d.x,d.y);
-    float fwX=max(fwidth(x),fwidth(y));float det=1.-smoothstep(.06,.22,fwX);
-    /* párkány (szintenként), szemöldök, ablakpárkány */
-    if(cor>.05&&gf<.5&&ly<.28*cor+.04){col=mix(col,vc*1.12+.06,.7);nd.y=ly<.12?-.5:.5;ao=.92;}
-    if(gf>.5&&abs(y-gH)<.22&&cor>.05){col=mix(col,vc*1.15+.05,.8);nd.y=y<gH?-.6:.6;}
-    if(inside<0.){
-     if(orn>.05&&abs(lx)<ow+.14&&ly>oy1&&ly<oy1+.18+.3*orn&&!shop){col=mix(col,vc*1.15+.06,.75);nd.y=-.5;}
-     if(abs(lx)<ow+.09&&ly<oy0&&ly>oy0-.09&&!shop&&gf<.5){col=mix(col,vec3(.8,.79,.76),.8);nd.y=.8;}
-     if(shu>.05&&cr<shu&&gf<.5&&abs(lx)>ow&&abs(lx)<ow*2.&&ly>oy0&&ly<oy1){vec3 sc=fcK>3.5?vec3(.15,.3,.18):fcK>1.5?vec3(.33,.2,.11):vec3(.7,.7,.66);col=sc*(.85+.15*step(.5,fract(ly*9.)));R=.6;nd.y=fract(ly*9.)<.5?.4:-.4;}
-     float o=-inside;ao*=1.-.35*exp(-o*18.);
-    }else{
-     /* nyílás: keret, mélyedés (káva), üveg; osztás */
-     float fwd=fw*(shop?1.4:1.);
-     if(inside<fwd){col=hsFrameCol(fcK);R=fcK>2.5?.35:.55;M=fcK>2.5?.6:0.;nd=vec2(lx>0.?-1.:1.,0.)*(1.-inside/fwd)*.5;}
-     else{float g=inside-fwd;vec3 gl=mix(vec3(.05,.06,.07),vec3(.07,.14,.16),tint);
-      float mull=0.;if(!shop&&shp<2.5){mull=step(abs(lx),fw*.35)+step(abs(ly-(oy0+wh*.62)),fw*.3);}if(shp>2.5&&gf<.5)mull=step(abs(fract(x/(bay*.5))-.5)*bay*.5,.03)*0.;
-      if(mull>.5){col=hsFrameCol(fcK);R=.55;}else{
-       float cur=hH(vec3(cx,fl,seed*17.));vec3 inner=mix(vec3(.10,.09,.08),vec3(.55,.5,.42),cur*cur)*(shop?1.2:.6);
-       col=mix(inner,gl,.55);R=.06;M=.55;ao*=.8+.2*smoothstep(0.,.12,g);
-       float lit=step(.55,hH(vec3(cx,fl,seed*7.3)))*(shop?1.:1.);E=vec3(1.,.78,.5)*lit*hsNight*(.55+.45*cur)*(shop?1.6:1.);}}
-    }
-    /* távolban: az ablakminta átlaga (nem villódzik) */
-    float cov=clamp((ow*2.*(oy1-oy0))/(bay*(gf>.5?gH:fh)),0.,.9);if(shp>2.5)cov=.75;vec3 avg=mix(wall,vec3(.08,.1,.12),cov*.85);
-    col=mix(avg,col,det);R=mix(mix(wR,.08,cov),R,det);M=mix(cov*.4,M,det);E*=mix(cov*1.4,1.,det);nd*=det;
-   }
-   diffuseColor.rgb=col*ao;hsR=R;hsM=M;hsE=E;
-   hsNt=normalize(vec3(wn.xy+nd,max(wn.z,.2)));hsNk=near;}`)
-  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=hsR;')
-  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=hsM;')
-  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-  {vec3 N=normalize(vWN);vec3 T=normalize(vec3(N.z,0.,-N.x)+vec3(1e-4,0.,0.));vec3 B=vec3(0.,1.,0.);vec3 wnW=normalize(T*hsNt.x+B*hsNt.y+N*hsNt.z);
-   normal=normalize(mix(normal,normalize((viewMatrix*vec4(wnW,0.)).xyz),hsNk));}`)
-  .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=hsE*1.6;');};
- m.customProgramCacheKey=()=>'hs'+(vc?1:0);return m;}
-MAT.wu=facadeMat(true);MAT.wbr=facadeMat(true);MAT.wpa=facadeMat(true);MAT.wmo=facadeMat(false);
-
 /* ---------- játékos autók (garázs) ---------- */
 const CARS=[
  {id:'kis',gears:5,n:'Kisautó',d:'Fürge városi kisautó, szűk utcákba',ph:{m:1150,P:70e3,T:175,red:6200,gr:[3.62,1.95,1.28,.97,.78],fd:4.17,rw:.3,drv:'F',CdA:.64,L:2.56,cgF:.61,h:.52,mu:1,offMu:.62,lock:.62,esc:.6},vmax:52,t100:10.8,acc:9.5,grip:1.05,off:.72,steer:.7,brake:16,len:3.7,wid:1.72,wheel:.36,prof:'hatch',snd:['sawtooth',42,150]},
@@ -2025,73 +1761,30 @@ const PROF={
  sport:{lo:[[1,.26],[1.03,.48],[.85,.62],[.3,.7],[-.85,.76],[-1,.7],[-1.02,.36],[-.92,.22],[.92,.22]],cab:[[.3,.68],[-.02,1.08],[-.45,1.1],[-.86,.74]]},
  suv:{lo:[[1,.42],[1.02,.86],[.88,1.0],[.5,1.06],[-.95,1.08],[-1,1.0],[-1.01,.5],[-.93,.36],[.92,.36]],cab:[[.48,1.04],[.28,1.72],[-.94,1.74],[-.98,1.06]]},
  trabi:{lo:[[1,.34],[1.02,.64],[.95,.72],[.46,.8],[-.9,.84],[-1,.78],[-1.02,.42],[-.95,.3],[.94,.3]],cab:[[.46,.78],[.24,1.36],[-.62,1.38],[-.84,.82]]}};
-
-/* ---------- karosszéria: keresztmetszetekből (loft) ----------
-   z: hossz menti (elöl +), minden mennyiség méterben. Az oldalnézeti felső vonal (motorháztető → szélvédő → tető → hátsó ablak → csomagtartó),
-   az övvonal, az alsó él (kerékívekkel) és a felülnézeti szélesség adja a gyűrűket; a felső rész befelé dől (utastér). */
-const CARSH={
- sedan:{nose:.66,hood:.88,belt:.92,roof:1.44,zA:.42,zR1:.12,zR2:-.42,zC:-.74,trunk:.95,tail:.86,bot:.3},
- hatch:{nose:.66,hood:.86,belt:.92,roof:1.47,zA:.42,zR1:.08,zR2:-.8,zC:-.98,trunk:1.2,tail:.9,bot:.3},
- sport:{nose:.46,hood:.64,belt:.72,roof:1.12,zA:.28,zR1:-.04,zR2:-.42,zC:-.86,trunk:.78,tail:.74,bot:.22},
- suv:{nose:.92,hood:1.04,belt:1.08,roof:1.76,zA:.44,zR1:.24,zR2:-.9,zC:-.98,trunk:1.5,tail:1.04,bot:.42},
- trabi:{nose:.68,hood:.8,belt:.84,roof:1.38,zA:.42,zR1:.18,zR2:-.6,zC:-.84,trunk:.86,tail:.82,bot:.3}};
-function carShell(def){const C=CARSH[def.prof]||CARSH.sedan,hl=def.len/2,W=def.wid/2,R=def.wheel,wz=hl*.64/hl,ra=R*1.13;
- const sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t);};
- const top=z=>{if(z>C.zA)return C.nose+(C.hood-C.nose)*Math.pow(sm(1.0,C.zA-.05,z),.7);
-  if(z>C.zR1)return C.hood+(C.roof-C.hood)*sm(C.zA,C.zR1-.02,z);if(z>C.zR2)return C.roof+.02*Math.sin((z-C.zR2)/(C.zR1-C.zR2)*Math.PI);
-  if(z>C.zC)return C.trunk+(C.roof-C.trunk)*sm(C.zC,C.zR2+.02,z);return C.tail+(C.trunk-C.tail)*sm(-1.02,C.zC,z)+(z<-.95?(z+.95)*1.1:0);};
- const bot=z=>{let y=C.bot;for(const wc of [wz,-wz]){const dz=(z-wc)*hl;if(Math.abs(dz)<ra)y=Math.max(y,R+Math.sqrt(ra*ra-dz*dz)*.98);}if(Math.abs(z)>.93)y+=(Math.abs(z)-.93)*1.3;return y;};
- const halfW=z=>W*(1-.1*Math.pow(Math.abs(z),5))*(z>.8?1-.06*sm(.8,1,z):1);
- const NZ=72,NR=11,P=[],G=[];
- const zs=[...Array(NZ+1)].map((_,i)=>1-2*i/NZ);
- for(const z of zs){const w=halfW(z),yb=bot(z),yt=Math.max(top(z),yb+.15),belt=Math.min(Math.max(C.belt+(1-z)*.015,yb+.1),yt),gh=yt-belt,green=gh>.2;
-  const ring=[[0,yb],[w*.86,yb],[w*.98,yb+.06],[w,yb+(belt-yb)*.45],[w*.995,belt-.03],[w*.965,belt+Math.min(.02,gh*.3)],
-   [w*(green?.93:.9),belt+gh*(green?.28:.55)],[w*(green?.82:.7),belt+gh*(green?.85:.85)],[w*(green?.66:.45),yt-.004],[w*.3,yt+.008],[0,yt+.012]];
-  P.push(ring);G.push({z,belt,yt,green,yb});}
- const pos=[],idx=[[],[],[]];const vid=(i,j,sd)=>(i*(2*NR-1))+(sd>0?j:(2*NR-2-j));
- for(let i=0;i<=NZ;i++){const r=P[i];for(let j=0;j<NR;j++)pos.push(r[j][0],r[j][1],zs[i]*hl);for(let j=NR-2;j>=0;j--)pos.push(-r[j][0],r[j][1],zs[i]*hl);}
- const RW=2*NR-1;
- for(let i=0;i<NZ;i++){const g0=G[i],g1=G[i+1],z=(g0.z+g1.z)/2;
-  for(let k=0;k<RW-1;k++){const j=k<NR?k:2*NR-2-k;const jj=Math.min(j,k<NR?k+1:2*NR-3-k);const jm=Math.min(j,jj);
-   let mat=0;const gr=g0.green&&g1.green;
-   if(gr&&jm>=5){const ws=z<C.zA&&z>C.zR1,rf=z<=C.zR1&&z>=C.zR2,rr=z<C.zR2&&z>C.zC;
-    if(ws&&jm>=6)mat=1;if(rr&&jm>=6&&(C.zR2-C.zC)>.08)mat=1;
-    if(rf&&jm>=5&&jm<=6){const zb=(C.zR1+C.zR2)/2;mat=Math.abs(z-zb)<.035||z>C.zR1-.03||z<C.zR2+.03?0:1;}
-    if(ws&&jm===5)mat=0;}
-   if(jm<=1||(Math.abs(z)>.9&&jm<=2))mat=2;
-   const a=i*RW+k,b=i*RW+k+1,c=(i+1)*RW+k+1,d=(i+1)*RW+k;idx[mat].push(a,d,b,b,d,c);}}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
- const all=[...idx[0],...idx[1],...idx[2]];geo.setIndex(all);geo.addGroup(0,idx[0].length,0);geo.addGroup(idx[0].length,idx[1].length,1);geo.addGroup(idx[0].length+idx[1].length,idx[2].length,2);
- geo.computeVertexNormals();
- const head=[],tail=[],mir=[];const yH=C.nose-.07;for(const s of [-1,1]){head.push([s*(W-.36),yH,hl-.03,.19,.06]);tail.push([s*(W-.28),(C.tail+C.trunk)/2-.03,-hl*1.0,.36,.1]);mir.push([s*(W+.07),C.belt+.1,C.zA*hl-.05]);}
- return {geo,head,tail,mir};}
 const PAINT=['#ff5d8f','#4d80e4','#f9b84a','#14b1ab','#9fd3c7','#ef476f','#fffaf0','#2b2540','#8a6fd8','#06d6a0'];
 let carSel=1,carCol='#ff5d8f';try{const sv=JSON.parse(localStorage.getItem('vj_car')||'null');if(sv){carSel=Math.min(CARS.length-1,sv.i|0);carCol=sv.c||carCol;}}catch(e){}
 let CAR=CARS[carSel];
 const carParts={lights:[]};
 function makeCar(def,col){const g=new THREE.Group(),body=new THREE.Group();g.add(body);const P=PROF[def.prof],hl=def.len/2;
  const paint=new THREE.MeshPhysicalMaterial({color:new THREE.Color(col),roughness:.32,metalness:.35,clearcoat:1,clearcoatRoughness:.08}),dark=toon({color:0x1e1d24,roughness:.6}),glass=toon({color:0x1c2a3a,roughness:.06,metalness:.7}),white=toon({color:0xf2f2ee,roughness:.4});
- const {geo:bodyGeo,head:HL,tail:TL,mir:MR}=carShell(def);
- const trim=toon({color:0x16161a,roughness:.55}),chrome=new THREE.MeshPhysicalMaterial({color:0xd9dde2,roughness:.12,metalness:1});
- const m=new THREE.Mesh(bodyGeo,[paint,glass,trim]);m.castShadow=true;body.add(m);const cm=m;
- const head=new THREE.MeshPhysicalMaterial({color:0xf4f6f8,emissive:0xfff1c9,emissiveIntensity:.3,roughness:.05,metalness:.2,clearcoat:1}),tail=toon({color:0x8b0c24,emissive:0xff2d55,emissiveIntensity:.5,roughness:.2});
- for(const q of HL){const h=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),head);h.scale.set(q[3],q[4],.08);h.position.set(q[0],q[1],q[2]);h.rotation.y=q[0]>0?.25:-.25;body.add(h);}
- for(const q of TL){const t=new THREE.Mesh(new THREE.BoxGeometry(q[3],q[4],.06),tail);t.position.set(q[0],q[1],q[2]);body.add(t);}
- for(const q of MR){const mg=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.09),paint);mg.position.set(q[0],q[1],q[2]);body.add(mg);}
- {const plate=new THREE.MeshStandardMaterial({color:0xf3f3ef,roughness:.4}),pg=new THREE.BoxGeometry(.52,.11,.02),sh=CARSH[def.prof]||CARSH.sedan;
-  for(const zz of [hl+.005,-hl-.005]){const p=new THREE.Mesh(pg,plate);p.position.set(0,(zz>0?sh.nose:sh.tail)*.55+.12,zz);body.add(p);}
-  const gr=new THREE.Mesh(new THREE.BoxGeometry(def.wid*.42,.14,.04),trim);gr.position.set(0,sh.nose*.78,hl-.01);body.add(gr);}
- /* kerekek: gumi oldalfallal (esztergált profil), küllős felni, féktárcsa */
- const R=def.wheel,tw=def.prof==='suv'?.3:def.prof==='sport'?.29:.24;
- const tProf=[[R*.66,-tw/2],[R*.9,-tw/2-.012],[R*.98,-tw/2+.02],[R,-tw/2+.06],[R,tw/2-.06],[R*.98,tw/2-.02],[R*.9,tw/2+.012],[R*.66,tw/2]].map(q=>new THREE.Vector2(q[0],q[1]));
- const tire=new THREE.LatheGeometry(tProf,28).rotateZ(Math.PI/2);
- const rimM=def.prof==='trabi'?white:chrome,rubber=toon({color:0x18181b,roughness:.92});
- const rimG=mergeGeometries([new THREE.CylinderGeometry(R*.66,R*.66,tw*.7,24,1,true).rotateZ(Math.PI/2),new THREE.CylinderGeometry(R*.18,R*.18,tw*.8,12).rotateZ(Math.PI/2),
-  ...[0,1,2,3,4].map(i=>new THREE.BoxGeometry(.03,R*.52,R*.11).translate(tw*.33,R*.33,0).applyMatrix4(new THREE.Matrix4().makeRotationX(i/5*Math.PI*2)))]);
- const disc=new THREE.CylinderGeometry(R*.5,R*.5,.03,20).rotateZ(Math.PI/2),discM=toon({color:0x5a5d62,roughness:.4,metalness:.8});
- const wheels=[],pivots=[],wz=hl*.64,wx=def.wid/2-tw/2-.02;
+ const shp=pts=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0]*hl,pts[0][1]);for(const q of pts.slice(1))sh.lineTo(q[0]*hl,q[1]);return sh;};
+ const lower=new THREE.ExtrudeGeometry(shp(P.lo),{depth:def.wid-.28,bevelEnabled:true,bevelSize:.14,bevelThickness:.14,bevelSegments:3,curveSegments:2}).translate(0,0,-(def.wid-.28)/2).rotateY(-Math.PI/2);
+ const m=new THREE.Mesh(lower,paint);m.castShadow=true;body.add(m);
+ const cg=new THREE.ExtrudeGeometry(shp(P.cab),{depth:def.wid-.48,bevelEnabled:true,bevelSize:.1,bevelThickness:.1,bevelSegments:3}).translate(0,0,-(def.wid-.48)/2).rotateY(-Math.PI/2);
+ const cm=new THREE.Mesh(cg,glass);cm.castShadow=true;body.add(cm);
+ const z1=P.cab[1][0]*hl,z2=P.cab[2][0]*hl,ry=Math.max(P.cab[1][1],P.cab[2][1]);
+ body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.3,.1,Math.abs(z1-z2)+.2).translate(0,ry+.1,(z1+z2)/2),def.prof==='trabi'?white:paint));
+ if(def.prof==='sport'){body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.2,.08,.4).translate(0,1.0,-hl+.25),dark),new THREE.Mesh(new THREE.BoxGeometry(.1,.25,.1).translate(.6,.86,-hl+.3),dark),new THREE.Mesh(new THREE.BoxGeometry(.1,.25,.1).translate(-.6,.86,-hl+.3),dark));}
+ if(def.prof==='suv')body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.4,.08,1.6).translate(0,1.86,-.6),dark));
+ else body.add(new THREE.Mesh(new THREE.BoxGeometry(.36,.02,def.len-.4).translate(0,P.lo[3][1]+.13,0),white));
+ const head=toon({color:0xffffff,emissive:0xfff1c9,emissiveIntensity:.3}),tail=toon({color:0x9b1030,emissive:0xff2d55,emissiveIntensity:.5});
+ const fy=P.lo[1][1]-.02,ry2=P.lo[6][1]+.25;
+ for(const s of [-1,1]){const h=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),head);h.position.set(s*(def.wid/2-.3),fy,hl+.04);body.add(h);
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.4,.14,.1),tail);t.position.set(s*(def.wid/2-.32),ry2,-hl-.04);body.add(t);}
+ const tire=new THREE.CylinderGeometry(def.wheel,def.wheel,.3,16).rotateZ(Math.PI/2),rim=new THREE.CylinderGeometry(def.wheel*.55,def.wheel*.55,.32,10).rotateZ(Math.PI/2);
+ const wheels=[],pivots=[],wz=hl*.64,wx=def.wid/2-.04;
  for(const [x,z] of [[wx,wz],[-wx,wz],[wx,-wz],[-wx,-wz]]){const pv=new THREE.Group();pv.position.set(x,def.wheel,z);g.add(pv);
-  const wh=new THREE.Group(),t=new THREE.Mesh(tire,rubber);t.castShadow=true;const rm=new THREE.Mesh(rimG,rimM);if(x<0)rm.scale.x=-1;const dk=new THREE.Mesh(disc,discM);dk.position.x=x>0?-.03:.03;wh.add(t,rm,dk);pv.add(wh);wheels.push(wh);if(z>0)pivots.push(pv);}
+  const wh=new THREE.Group(),t=new THREE.Mesh(tire,dark);t.castShadow=true;wh.add(t,new THREE.Mesh(rim,white));pv.add(wh);wheels.push(wh);if(z>0)pivots.push(pv);}
  const lights=[];for(const s of [-1,1]){const l=new THREE.SpotLight(0xfff1d8,0,70,.5,.45,1.2);l.position.set(s*.6,.7,hl);l.target.position.set(s*.9,0,16);g.add(l,l.target);lights.push(l);}
  // ---- belső tér (vezetőülés-nézet): műszerfal, kormány, oszlopok, tükrök, ülések; csak belső nézetben látszik ----
  // belső nézetben a karosszéria a műszerfal mögött le van vágva (clip plane), így elöl a motorháztető látszik, bent a kárpit
@@ -2496,7 +2189,7 @@ function resetCar(atOrigin){const x0=atOrigin?SPAWN.x:car.x,z0=atOrigin?SPAWN.z:
  const off=Math.min(best[4]*.45,2.2);car.x=best[0]-Math.cos(hd)*off;car.z=best[1]+Math.sin(hd)*off;car.h=hd;
  car.vx=car.vz=car.vF=car.vy=0;car.w=0;car.ax=0;car.steer=0;car.wet=0;GB.g=1;car.y=surfaceAt(car.x,car.z,1e4);if(isNaN(car.y))car.y=0;car.ground=true;
  car.pitch=car.roll=car.pr=car.rr=0;car.SX=null;car.FZ=null;car.GW=null;car.GS=null;
- if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';setTimeout(pbrLoad,300);}}
+ if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';}}
 function trySpawn(){if(car.spawned)return;const t=tileOf(SPAWN.x,SPAWN.z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}
 
 /* ---------- forgalom ---------- */
@@ -3036,7 +2729,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}
  applyTime(dt);sky.position.copy(camera.position);
  for(const ch of chunks.values()){if(ch.state!=='ready'||!ch.rise)continue;const f=Math.min(1,(now-ch.t0)/900);if(f<1||ch.rise.scale.y!==1){const e=1-(1-f)**3;ch.rise.scale.y=Math.max(.001,e);ch.rise.position.y=ch.baseY*(1-e);}}
-
+ texWater.offset.set(now*.00002,now*.000012);
  sun.position.set(car.x+sunDir.x*400,car.y+Math.max(.2,sunDir.y)*400,car.z+sunDir.z*400);sun.target.position.set(car.x,car.y,car.z);
  $('kmh').textContent=Math.round(Math.abs(car.vF)*3.6);if(frame%10===0)hudLimit();$('cruise').textContent=cruise!=null?'Tempomat '+Math.round(cruise*3.6)+' km/h':'';
  if(frame%4===0)drawMini();updAudio();

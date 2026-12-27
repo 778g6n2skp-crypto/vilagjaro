@@ -156,7 +156,7 @@ async function build(tx,ty,g,rebuild){
    if(ht<=5.1){const L0=ST.lvl[0],L1=ST.lvl[1];let lv=ar<45?1:ar<110?Math.min(2,L1):L0+(r%(L1-L0+1));if(ar<600&&FUELP.some(f=>Math.abs(f.x-O[0][0])<45&&Math.abs(f.z-O[0][1])<45))lv=1;ht=lv*3.25+(lv>2?.6:0);if(hov)ht=Math.max(3,Math.min(80,hov));}
    let mn=1e9;for(const q of O)mn=Math.min(mn,H(q[0],q[1]));bOpen(O,mn);
    if(SHOWH.has(F))ht=Math.min(ht,30);
-   let vt=ht>=22?(ST.tall||r%3===0?1:2):(ar>2500&&ht<16?1:0);if(SHOWH.has(F))vt=ST.brick?3:0;if(vt===0&&ST.brick&&((r>>>3)%100)/100<ST.brick)vt=3;const WB=vt===0?WU:vt===1?WM:vt===2?WP:WK;CURS=pickSty(vt,ht,ar,r,ST,pr);
+   let vt=ht>=22?(ST.tall||r%3===0?1:2):(ar>2500&&ht<16?1:0);if(SHOWH.has(F))vt=ST.brick?3:0;if(vt===0&&ST.brick&&((r>>>3)%100)/100<ST.brick)vt=3;const WB=vt===0?WU:vt===1?WM:vt===2?WP:WK;
    for(const f of FUELP)if(f.x>=P.b[0]&&f.x<=P.b[2]&&f.z>=P.b[1]&&f.z<=P.b[3]&&pipR(f.x,f.z,O))f.dbgB=[Math.round(ar),ht,mh];
    if(FUELP.length&&ar<1500&&(+pr.render_height||0)<=9){const fp=FUELP.find(f=>!f.used&&f.x>=P.b[0]-3&&f.x<=P.b[2]+3&&f.z>=P.b[1]-3&&f.z<=P.b[3]+3&&(pipR(f.x,f.z,O)||O.some((p,k)=>segD(f.x,f.z,p[0],p[1],O[(k+1)%O.length][0],O[(k+1)%O.length][1])<3)));
     if(fp&&ar>60){fp.used=true;fp.mode=1;const fr=frameOf(O);canopy(fr.cx,fr.cz,fr.u,fr.L,fr.W,mn,Math.max(4.6,Math.min(6,(+pr.render_height||5)-.6)),fp.n);continue;}}
@@ -174,12 +174,12 @@ async function build(tx,ty,g,rebuild){
      const dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<.05)continue;
      let on=A>0?[dz/len,0,-dx/len]:[-dz/len,0,dx/len];if(hole)on=[-on[0],0,-on[2]];
      const P0=y=>[p[0],y,p[1]],Q0=y=>[q[0],y,q[1]],pas=!hole&&crossRoad(p,q);
-     if(pas){const b2=Math.max(base,top-Math.max(3,(top-base)*.35)),v0=(b2-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(b2),Q0(b2),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);quad(RF,P0(b2),Q0(b2),[q[0]-on[0]*1.5,b2,q[1]-on[2]*1.5],[p[0]-on[0]*1.5,b2,p[1]-on[2]*1.5],[0,-1,0],[wc[0]*.7,wc[1]*.7,wc[2]*.7]);per+=len;continue;}
+     if(pas){const b2=Math.max(base,top-Math.max(3,(top-base)*.35)),v0=(b2-mn)/13.2,v1=(top-mn)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(b2),Q0(b2),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);quad(RF,P0(b2),Q0(b2),[q[0]-on[0]*1.5,b2,q[1]-on[2]*1.5],[p[0]-on[0]*1.5,b2,p[1]-on[2]*1.5],[0,-1,0],[wc[0]*.7,wc[1]*.7,wc[2]*.7]);per+=len;continue;}
      if(!hole&&len>=3&&inC((p[0]+q[0])/2,(p[1]+q[1])/2))FAC.push(p[0],p[1],q[0],q[1],base,top,on[0],on[2]);
      let sf=false;if(shop&&!hole&&len>=2.5)for(const o of bp){const d=segD(o.x,o.z,p[0],p[1],q[0],q[1]);if(d<(o.din>0?4:12)){sf=true;if(!o.best||d<o.best.d)o.best={d,p,q,on,mn,top,len};}}
      if(sf){const u0=per/24,u1=(per+len)/24;quad(WG,P0(base),Q0(base),Q0(split),P0(split),on,wc,[[u0,0],[u1,0],[u1,1],[u0,1]]);
-      const v0=(split-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(split),Q0(split),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
-     else{const v0=(base-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(WB,P0(base),Q0(base),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
+      const v1=(top-split)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(split),Q0(split),Q0(top),P0(top),on,wc,[[w0,0],[w1,0],[w1,v1],[w0,v1]]);}
+     else{const v0=(base-mn)/13.2,v1=(top-mn)/13.2,w0=per/16,w1=(per+len)/16;quad(WB,P0(base),Q0(base),Q0(top),P0(top),on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);}
      if(ST.balc&&vt===0&&ht>12&&!hole&&len>3&&!sf)for(const fl of [2,5]){const yb=mn+fl*3.25+.15;if(yb>top-2)continue;const o2=.55,ox=on[0]*o2,oz=on[2]*o2,dk=[.05,.05,.06];
       quad(RF,[p[0],yb,p[1]],[q[0],yb,q[1]],[q[0]+ox,yb,q[1]+oz],[p[0]+ox,yb,p[1]+oz],[0,1,0],[wc[0]*.85,wc[1]*.85,wc[2]*.85]);quad(BX,[p[0]+ox,yb,p[1]+oz],[q[0]+ox,yb,q[1]+oz],[q[0]+ox,yb+.95,q[1]+oz],[p[0]+ox,yb+.95,p[1]+oz],on,dk);}
      if(vt===0&&ht>8&&!gable&&!hole&&ST.orn>=.5){const cc=[wc[0]*.8,wc[1]*.8,wc[2]*.8],o2=.45,ox=on[0]*o2,oz=on[2]*o2,ty2=top-.55;
@@ -193,7 +193,7 @@ async function build(tx,ty,g,rebuild){
     const o=e0>=e1?0:1,p0=O[o],p1=O[(o+1)%4],p2=O[(o+2)%4],p3=O[(o+3)%4],cx=(p0[0]+p2[0])/2,cz=(p0[1]+p2[1])/2;
     const rh=top+Math.min(e0,e1)*.45,ra=[(p0[0]+p3[0])/2,rh,(p0[1]+p3[1])/2],rb=[(p1[0]+p2[0])/2,rh,(p1[1]+p2[1])/2],v=a=>[a[0],top,a[1]];
     const gc=ST.pitch?prc:rc;quad(RF,v(p0),v(p1),rb,ra,[0,1,0],gc);quad(RF,v(p2),v(p3),ra,rb,[0,1,0],gc);
-    {const S0=500+CURS*1024,l12=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),l30=Math.hypot(p0[0]-p3[0],p0[1]-p3[1]),dR=rb[1]-v(p1)[1];tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,S0],[l12,S0],[l12/2,S0+dR]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,S0],[l30,S0],[l30/2,S0+dR]]);}}
+    tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);}
    else{const fl=[],holes=[];for(const q of O)fl.push(q[0],q[1]);for(const h of P.h){holes.push(fl.length/2);for(const q of h)fl.push(q[0],q[1]);}
     const all=[...O,...P.h.flat()],t=earcut(fl,holes.length?holes:null);
     const rc2=[rc[0]*.85+.03,rc[1]*.85+.03,rc[2]*.85+.03];
@@ -224,7 +224,7 @@ async function build(tx,ty,g,rebuild){
  function walls(O,base,top,wc,mn,vs,BUF){vs=vs||1;BUF=BUF||WU;let A=0;for(let k=0;k<O.length;k++){const p=O[k],q=O[(k+1)%O.length];A+=p[0]*q[1]-q[0]*p[1];}let per=0;
   for(let k=0;k<O.length;k++){const p=O[k],q=O[(k+1)%O.length],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<.05)continue;const on=A>0?[dz/len,0,-dx/len]:[-dz/len,0,dx/len];
    if(len>=3&&top-base>4&&inC((p[0]+q[0])/2,(p[1]+q[1])/2))FAC.push(p[0],p[1],q[0],q[1],Math.max(base,mn),top,on[0],on[2]);
-   const v0=(base-mn)+CURS*1024,v1=(top-mn)+CURS*1024,w0=per,w1=per+len;quad(BUF,[p[0],base,p[1]],[q[0],base,q[1]],[q[0],top,q[1]],[p[0],top,p[1]],on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
+   const v0=(base-mn)/13.2/vs,v1=(top-mn)/13.2/vs,w0=per/16/Math.sqrt(vs),w1=(per+len)/16/Math.sqrt(vs);quad(BUF,[p[0],base,p[1]],[q[0],base,q[1]],[q[0],top,q[1]],[p[0],top,p[1]],on,wc,[[w0,v0],[w1,v0],[w1,v1],[w0,v1]]);
    csAdd(2,p[0],p[1],q[0],q[1],base,top);per+=len;}}
  function roofGen(O,y0,y1,shape,rc,wc){const rh=y1-y0,L=O.length;let cx=0,cz=0;for(const q of O){cx+=q[0];cz+=q[1];}cx/=L;cz/=L;
   const flat=()=>{const fl=[];for(const q of O)fl.push(q[0],q[1]);const t=earcut(fl);for(let k=0;k<t.length;k+=3)tri(RF,[O[t[k]][0],y0,O[t[k]][1]],[O[t[k+1]][0],y0,O[t[k+1]][1]],[O[t[k+2]][0],y0,O[t[k+2]][1]],[0,1,0],rc);};
@@ -241,13 +241,13 @@ async function build(tx,ty,g,rebuild){
    const a=O[li],b=O[(li+1)%L],nx=-(b[1]-a[1])/ll,nz=(b[0]-a[0])/ll;let s0=1e9,s1=-1e9;const pr=O.map(q=>{const v=(q[0]-cx)*nx+(q[1]-cz)*nz;s0=Math.min(s0,v);s1=Math.max(s1,v);return v;});
    const yv=pr.map(v=>y0+rh*(s1-v)/((s1-s0)||1)),fl=[];for(const q of O)fl.push(q[0],q[1]);const t=earcut(fl);
    for(let k=0;k<t.length;k+=3)tri(RF,[O[t[k]][0],yv[t[k]],O[t[k]][1]],[O[t[k+1]][0],yv[t[k+1]],O[t[k+1]][1]],[O[t[k+2]][0],yv[t[k+2]],O[t[k+2]][1]],[0,1,0],rc);
-   for(let k=0;k<L;k++){const p=O[k],q=O[(k+1)%L],k2=(k+1)%L;if(yv[k]-y0<.05&&yv[k2]-y0<.05)continue;{const S0=500+CURS*1024,lq=Math.hypot(q[0]-p[0],q[1]-p[1]);quad(WU,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],yv[k2],q[1]],[p[0],yv[k],p[1]],[(p[0]+q[0])/2-cx,0,(p[1]+q[1])/2-cz],wc,[[0,S0],[lq,S0],[lq,S0+yv[k2]-y0],[0,S0+yv[k]-y0]]);}}return;}
+   for(let k=0;k<L;k++){const p=O[k],q=O[(k+1)%L],k2=(k+1)%L;if(yv[k]-y0<.05&&yv[k2]-y0<.05)continue;quad(WU,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],yv[k2],q[1]],[p[0],yv[k],p[1]],[(p[0]+q[0])/2-cx,0,(p[1]+q[1])/2-cz],wc,[[0,0],[.1,0],[.1,.1],[0,.1]]);}return;}
   const e0=Math.hypot(O[1][0]-O[0][0],O[1][1]-O[0][1]),e1=Math.hypot(O[2][0]-O[1][0],O[2][1]-O[1][1]),o=e0>=e1?0:1,p0=O[o],p1=O[(o+1)%4],p2=O[(o+2)%4],p3=O[(o+3)%4],v=a=>[a[0],y0,a[1]];
   let ra=[(p0[0]+p3[0])/2,y1,(p0[1]+p3[1])/2],rb=[(p1[0]+p2[0])/2,y1,(p1[1]+p2[1])/2];
   if(S==='hip'){const lx=rb[0]-ra[0],lz=rb[2]-ra[2],ln=Math.hypot(lx,lz)||1,ins=Math.min(Math.min(e0,e1)/2,ln*.45);ra=[ra[0]+lx/ln*ins,y1,ra[2]+lz/ln*ins];rb=[rb[0]-lx/ln*ins,y1,rb[2]-lz/ln*ins];}
   quad(RF,v(p0),v(p1),rb,ra,[0,1,0],rc);quad(RF,v(p2),v(p3),ra,rb,[0,1,0],rc);
   if(S==='hip'){tri(RF,v(p1),v(p2),rb,[rb[0]-cx,.5,rb[2]-cz],rc);tri(RF,v(p3),v(p0),ra,[ra[0]-cx,.5,ra[2]-cz],rc);}
-  else{{const S0=500+CURS*1024,l12=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),l30=Math.hypot(p0[0]-p3[0],p0[1]-p3[1]),dR=rb[1]-v(p1)[1];tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,S0],[l12,S0],[l12/2,S0+dR]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,S0],[l30,S0],[l30/2,S0+dR]]);}}}
+  else{tri(WU,v(p1),v(p2),rb,[rb[0]-cx,0,rb[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);tri(WU,v(p3),v(p0),ra,[ra[0]-cx,0,ra[2]-cz],wc,[[0,0],[.1,0],[.05,.1]]);}}
  const cyl=(B,cx,cz,r,y0,y1,n,col,r1)=>{r1=r1==null?r:r1;for(let k=0;k<n;k++){const a=k/n*6.2832,b=(k+1)/n*6.2832;
   quad(B,[cx+Math.cos(a)*r,y0,cz+Math.sin(a)*r],[cx+Math.cos(b)*r,y0,cz+Math.sin(b)*r],[cx+Math.cos(b)*r1,y1,cz+Math.sin(b)*r1],[cx+Math.cos(a)*r1,y1,cz+Math.sin(a)*r1],[Math.cos((a+b)/2),0,Math.sin((a+b)/2)],col);
   if(r1>.01)tri(B,[cx,y1,cz],[cx+Math.cos(a)*r1,y1,cz+Math.sin(a)*r1],[cx+Math.cos(b)*r1,y1,cz+Math.sin(b)*r1],[0,1,0],col);}};
@@ -271,7 +271,7 @@ async function build(tx,ty,g,rebuild){
   let wc=colOf(t['building:colour'],t['building:material'])||WALL[r%WALL.length];const rc=colOf(t['roof:colour'],t['roof:material'])||(shape==='flat'?ROOF[(r>>>5)%ROOF.length]:TERRA[r%3]);
   const nm=t.name||'';if(nm&&(church||t.tourism||t.historic||t.wikidata))marks.push([b.c[0],b.c[1],nm,church?'templom':'nevezetesség']);
   const K=lmKind(t,church,ar,h,nm);
-  if(K){CURS=K==='church'||K==='cath'||K==='basil'||K==='mosque'||K==='syn'?HSG.templom[0]:K==='sky'?hsIdx('iroda',r):hsIdx('klassz',r);const hT=num(t.height),wcT=colOf(t['building:colour'],t['building:material']),rcT=colOf(t['roof:colour'],t['roof:material']);
+  if(K){const hT=num(t.height),wcT=colOf(t['building:colour'],t['building:material']),rcT=colOf(t['roof:colour'],t['roof:material']);
    if(K==='church'||K==='cath'||K==='basil'){churchT(b,O,mn,wc,rc,hT,r,K,/orthodox/i.test(t.denomination||''));continue;}
    const fr=frameOf(O);if(fr.L<6||fr.W<4){walls(O,mn-.8,mn+h,wc,mn);roofGen(O,mn+h,mn+h,'flat',rc,wc);continue;}
    if(K==='mosque'){mosqueT(O,fr,mn,wcT||hx('#ece6d8'),rcT||hx('#8a9aa6'),hT,r,num(t.minarets));continue;}
@@ -281,7 +281,7 @@ async function build(tx,ty,g,rebuild){
    if(K==='tower'){towerT(O,fr,mn,wcT,hT||h,t);continue;}
    if(K==='sky'){skyT(O,fr,mn,h,r,ar);continue;}
    palaceT(O,fr,mn,wcT||wc,rcT||ST.R[r%ST.R.length],hT,r,ar,K);continue;}
-  CURS=pickSty(/glass|office/.test(String(t.building||''))&&h>=20?1:0,h-rh,ar,r,ST,t);const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);
+  const base=mh>0?mn+mh:mn-.8,eave=mn+h-rh;walls(O,base,eave,wc,mn);roofGen(O,eave,mn+h,shape,rc,wc);
   if(mh>0){const fl=[];for(const q of O)fl.push(q[0],q[1]);const tt=earcut(fl);for(let k=0;k<tt.length;k+=3)tri(RF,[O[tt[k]][0],base,O[tt[k]][1]],[O[tt[k+2]][0],base,O[tt[k+2]][1]],[O[tt[k+1]][0],base,O[tt[k+1]][1]],[0,-1,0],wc);}}
  function churchT(b,O,mn,wc,rc,hTag,r,K,orth){let li=0,ll=0;for(let k=0;k<O.length;k++){const l=Math.hypot(O[(k+1)%O.length][0]-O[k][0],O[(k+1)%O.length][1]-O[k][1]);if(l>ll){ll=l;li=k;}}
   const a=O[li],bq=O[(li+1)%O.length],u=[(bq[0]-a[0])/ll,(bq[1]-a[1])/ll],v=[-u[1],u[0]];let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;

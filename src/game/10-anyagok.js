@@ -67,9 +67,9 @@ const texWater=(()=>{const S=128,c=document.createElement('canvas');c.width=c.he
 const poolTex=cv(128,128,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);});
 const po=(f,u)=>({polygonOffset:true,polygonOffsetFactor:f,polygonOffsetUnits:u});
 function pbrW(T,o){const rm=T(2);return toon({map:T(0),emissiveMap:T(1),emissive:0xffffff,emissiveIntensity:0,roughnessMap:rm,metalnessMap:rm,roughness:1,metalness:1,...o});}
-function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvDWP=(modelMatrix*vec4(transformed,1.)).xyz;');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vDWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
- .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vDWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vDWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
+function detail(mat,sc,amp){mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;float hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}')
+ .replace('#include <color_fragment>','#include <color_fragment>\n{vec2 q=vWP.xz*'+sc.toFixed(3)+';float n=vn(q)*.5+vn(q*3.7)*.3+vn(q*13.)*.2;float big=vn(vWP.xz*.013);diffuseColor.rgb*=1.-'+amp.toFixed(3)+'+n*'+(2*amp).toFixed(3)+';diffuseColor.rgb*=.92+big*.16;}');};mat.customProgramCacheKey=()=>'det'+sc+amp;return mat;}
 const MAT={
  ground:detail(toon({vertexColors:true,roughness:.95}),.45,.16),
  road:texRoad.map((t,k)=>detail(toon({map:t,roughness:.82,...po(-2-k,-3-k)}),.08,.07)),
@@ -98,43 +98,6 @@ const GEO={trunk:new THREE.CylinderGeometry(.2,.3,2.6,6).translate(0,1.3,0),crow
  sigBox:colored(new THREE.BoxGeometry(.42,1.15,.32).translate(0,3.55,1.05),'#2b2540'),
  sigLamp:[3.9,3.55,3.2].map(y=>new THREE.SphereGeometry(.13,8,6).translate(0,y,1.23)),
  head:new THREE.SphereGeometry(.36,10,6).scale(1,.7,1).translate(0,6.15,1.35),pool:new THREE.CircleGeometry(6.5,20).rotateX(-Math.PI/2)};
-
-/* ---------- fák: levélkártyás lombkorona (rajzolt levéltextúra, átlátszó szélek), ágas törzs ---------- */
-const leafTex=k=>cv(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);const R=(a,b)=>a+(b-a)*rnd();
- if(k===0){g.strokeStyle='rgba(70,52,34,.9)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.quadraticCurveTo(w*.45,h*.55,w*.52,h*.12);g.stroke();
-  for(let i=0;i<150;i++){const a=R(0,6.28),r=Math.sqrt(rnd())*w*.44,x=w/2+Math.cos(a)*r,y=h*.48+Math.sin(a)*r*.92,l=R(9,17),v=R(.75,1.15);
-   g.save();g.translate(x,y);g.rotate(R(0,6.28));g.fillStyle=`rgb(${Math.round(70*v)},${Math.round(118*v)},${Math.round(45*v)})`;g.beginPath();g.ellipse(0,0,l*.42,l,0,0,6.28);g.fill();
-   g.fillStyle=`rgba(255,255,230,${R(.05,.18)})`;g.beginPath();g.ellipse(-l*.1,-l*.2,l*.15,l*.55,0,0,6.28);g.fill();g.restore();}}
- else{g.strokeStyle='rgba(60,45,30,.95)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.lineTo(w*.5,h*.05);g.stroke();
-  for(let i=0;i<420;i++){const t=rnd(),y=h*(.05+t*.92),side=rnd()<.5?-1:1,len=(1-Math.abs(t-.55)*1.2)*w*.42*R(.6,1),v=R(.7,1.1);
-   g.strokeStyle=`rgb(${Math.round(36*v)},${Math.round(78*v)},${Math.round(48*v)})`;g.lineWidth=R(1.2,2.2);g.beginPath();g.moveTo(w*.5,y);g.lineTo(w*.5+side*len*R(.6,1),y-len*.35);g.stroke();}}},true);
-/* az átlátszó képpontok színét levélzöldre töltjük (különben távolról, a kicsinyített szinteken fekete szegély folyik a levelekre) */
-function leafFix(t){const c=t.image,x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data;let r=0,g=0,b=0,n=0;
- for(let i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++;}r/=n;g/=n;b/=n;for(let i=0;i<a.length;i+=4)if(a[i+3]<128){a[i]=r;a[i+1]=g;a[i+2]=b;}
- const dt=new THREE.DataTexture(new Uint8Array(a.buffer),c.width,c.height,THREE.RGBAFormat);dt.flipY=true;dt.wrapS=dt.wrapT=THREE.ClampToEdgeWrapping;dt.minFilter=THREE.LinearMipmapLinearFilter;dt.magFilter=THREE.LinearFilter;
- dt.generateMipmaps=true;dt.colorSpace=THREE.SRGBColorSpace;dt.anisotropy=4;dt.needsUpdate=true;return dt;}
-const LEAFT=[leafFix(leafTex(0)),leafFix(leafTex(1))];
-MAT.leafC=LEAFT.map(t=>{const m=toon({map:t,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true,roughness:.82});
- m.onBeforeCompile=sh=>{sh.uniforms.uT=TREEWIND;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>',
-  '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip=instanceMatrix[3].xyz;float ph=ip.x*.13+ip.z*.17;\n#else\nfloat ph=0.;\n#endif\nfloat sw=max(0.,position.y-2.)*.025;transformed.x+=sin(uT*1.7+ph)*sw;transformed.z+=cos(uT*1.3+ph*1.3)*sw*.7;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.06;');};return m;});
-const TREEWIND={value:0};
-MAT.leafDepth=LEAFT.map(t=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5,side:THREE.DoubleSide}));
-function cardCrown(con,n,seedK){const pos=[],nor=[],uv=[],col=[];let sd=seedK*977+13;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
- const card=(cx,cy,cz,sz,ang,tilt,nx,ny,nz,shade)=>{const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
-  const ux=ca,uz=-sa,vx=sa*st,vy=ct,vz=ca*st;const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+(ux*a+vx*b)*sz*.5,cy+vy*b*sz*.5,cz+(uz*a+vz*b)*sz*.5]);
-  for(const k of [0,1,2,0,2,3]){pos.push(...P[k]);nor.push(nx,ny,nz);uv.push(k===0||k===3?0:1,k<2?0:1);col.push(shade,shade,shade*.96);}};
- if(!con){const cy=4.4;for(let i=0;i<n;i++){const u=R()*6.283,v=Math.acos(2*R()-1),rr=Math.pow(R(),.45),x=Math.sin(v)*Math.cos(u)*2.3*rr,y=Math.cos(v)*2.0*rr,z=Math.sin(v)*Math.sin(u)*2.3*rr;
-   const L=Math.hypot(x,y*1.1,z)||1,sh=.55+.45*Math.min(1,rr)+(y/2)*.12;card(x,cy+y,z,1.5+R()*.8,R()*6.283,(R()-.5)*1.2,x/L,y*1.1/L+.15,z/L,Math.min(1.15,sh));}}
- else{const tiers=9;for(let t=0;t<tiers;t++){const k=t/(tiers-1),y=1.9+k*5.6,r=(1-k)*2.0+.35;const m=Math.round(5+r*2.2);
-   for(let i=0;i<m;i++){const a=i/m*6.283+R()*.5+t*.7,x=Math.cos(a)*r*.55,z=Math.sin(a)*r*.55;card(x,y-.15,z,r*1.15+.5,-a+Math.PI/2,-.9-R()*.3,Math.cos(a)*.8,.45,Math.sin(a)*.8,.6+k*.5);}}
-  card(0,7.7,0,1.2,0,0,0,1,0,1.05);card(0,7.7,0,1.2,1.57,0,0,1,0,1.05);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
- g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g;}
-const branchTrunk=(()=>{const parts=[new THREE.CylinderGeometry(.16,.3,3.4,7).translate(0,1.7,0)];
- for(const [a,t,l,y] of [[0,.9,1.9,2.9],[2.1,1.0,1.7,3.2],[4.0,.85,1.8,2.7],[1.0,1.2,1.4,3.6],[3.2,1.1,1.5,3.9]]){const b=new THREE.CylinderGeometry(.05,.1,l,5).translate(0,l/2,0);
-  b.applyMatrix4(new THREE.Matrix4().makeRotationZ(t)).applyMatrix4(new THREE.Matrix4().makeRotationY(a)).translate(0,y,0);parts.push(b);}
- return mergeGeometries(parts);})();
 /* valódi közlekedési táblák (Mapillary) */
 const signTex=new Map();
 function signMat(code){let m=signTex.get(code);if(m)return m;const t=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);const c=w/2;
@@ -153,13 +116,10 @@ const TGEO={midC:shadeGeo(new THREE.IcosahedronGeometry(2.25,1).scale(1,1.12,1).
  midK:shadeGeo(new THREE.ConeGeometry(2.05,6.2,8).translate(0,4.4,0),1.4,7.6),farK:shadeGeo(new THREE.ConeGeometry(2,6,5).translate(0,4.4,0),1.4,7.6)};
 const TREE={dirty:true,t:0,cx:1e9,cz:1e9,cy:9,lists:null};
 {const mk=(geo,mat,cap,sh,col=true)=>{const m=new THREE.InstancedMesh(geo,mat,cap);m.count=0;m.castShadow=sh;m.frustumCulled=false;if(col){m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);}scene.add(m);return m;};
- const C0=mk(cardCrown(false,44,1),MAT.leafC[0],6000,true),K0=mk(cardCrown(true,0,2),MAT.leafC[1],6000,true);C0.customDepthMaterial=MAT.leafDepth[0];K0.customDepthMaterial=MAT.leafDepth[1];
- TREE.lists=[[C0,K0],[mk(cardCrown(false,16,3),MAT.leafC[0],24000,false),mk(cardCrown(true,0,4),MAT.leafC[1],24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
- TREE.trunk=mk(branchTrunk,MAT.trunk,30000,true,false);
- /* a sarokárnyékoló (GTAO) a saját menetében felülírt anyaggal rajzol: ott a levélkártyák tömör négyzetek lennének, ezért a lombot abból kihagyjuk */
- const crowns=TREE.lists.flat(),ro=gtao.renderOverride.bind(gtao);gtao.renderOverride=(...a)=>{const v=crowns.map(m=>m.visible);crowns.forEach(m=>m.visible=false);try{ro(...a);}finally{crowns.forEach((m,i)=>m.visible=v[i]);}};}
+ TREE.lists=[[mk(GEO.crown,MAT.leaf,6000,true),mk(GEO.cone,MAT.leaf,6000,true)],[mk(TGEO.midC,MAT.leaf,24000,false),mk(TGEO.midK,MAT.leaf,24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
+ TREE.trunk=mk(GEO.trunk,MAT.trunk,30000,true,false);}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere();
-function updTrees(dt){TREEWIND.value+=dt;TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
+function updTrees(dt){TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
  if(!TREE.dirty&&TREE.t>0&&Math.hypot(cp.x-TREE.cx,cp.z-TREE.cz)<10&&Math.abs(wrap(fw-TREE.cy))<.12)return;TREE.dirty=false;TREE.t=.4;TREE.cx=cp.x;TREE.cz=cp.z;TREE.cy=fw;
  const D=[[140,380,900],[95,260,600],[60,160,320]][quality],d0=D[0]*D[0],d1=D[1]*D[1],d2=D[2]*D[2];
  camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);

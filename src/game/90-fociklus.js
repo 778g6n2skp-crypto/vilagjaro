@@ -9,7 +9,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  else{camH+=dt*.12;const g=terrainH(SPAWN.x,SPAWN.z),y=isNaN(g)?100:g;camera.position.set(SPAWN.x+Math.sin(camH)*90,y+55,SPAWN.z+Math.cos(camH)*90);camera.lookAt(SPAWN.x,y,SPAWN.z);}
  applyTime(dt);sky.position.copy(camera.position);
  for(const ch of chunks.values()){if(ch.state!=='ready'||!ch.rise)continue;const f=Math.min(1,(now-ch.t0)/900);if(f<1||ch.rise.scale.y!==1){const e=1-(1-f)**3;ch.rise.scale.y=Math.max(.001,e);ch.rise.position.y=ch.baseY*(1-e);}}
-
+ texWater.offset.set(now*.00002,now*.000012);
  sun.position.set(car.x+sunDir.x*400,car.y+Math.max(.2,sunDir.y)*400,car.z+sunDir.z*400);sun.target.position.set(car.x,car.y,car.z);
  $('kmh').textContent=Math.round(Math.abs(car.vF)*3.6);if(frame%10===0)hudLimit();$('cruise').textContent=cruise!=null?'Tempomat '+Math.round(cruise*3.6)+' km/h':'';
  if(frame%4===0)drawMini();updAudio();

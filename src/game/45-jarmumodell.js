@@ -97,5 +97,5 @@ function resetCar(atOrigin){const x0=atOrigin?SPAWN.x:car.x,z0=atOrigin?SPAWN.z:
  const off=Math.min(best[4]*.45,2.2);car.x=best[0]-Math.cos(hd)*off;car.z=best[1]+Math.sin(hd)*off;car.h=hd;
  car.vx=car.vz=car.vF=car.vy=0;car.w=0;car.ax=0;car.steer=0;car.wet=0;GB.g=1;car.y=surfaceAt(car.x,car.z,1e4);if(isNaN(car.y))car.y=0;car.ground=true;
  car.pitch=car.roll=car.pr=car.rr=0;car.SX=null;car.FZ=null;car.GW=null;car.GS=null;
- if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';setTimeout(pbrLoad,300);}}
+ if(atOrigin){car.spawned=true;carMesh.visible=true;camH=car.h;cam.pos.set(car.x-Math.sin(car.h)*9,car.y+4,car.z-Math.cos(car.h)*9);$('go').disabled=false;$('go').textContent='Indulás!';}}
 function trySpawn(){if(car.spawned)return;const t=tileOf(SPAWN.x,SPAWN.z),ch=chunks.get(t[0]+','+t[1]);if(ch&&ch.state==='ready')resetCar(true);}
