@@ -88,3 +88,8 @@ pbrPatch(MAT.roof,'teto','f',`
  vec4 a=fl>.5?pbS(pC,vWP.xz*.3,L):pbS(pC,uv,L);vec3 t=a.rgb/max(pAvg[int(L)],vec3(.02));
  diffuseColor.rgb=mix(diffuseColor.rgb,mix(a.rgb,t*vc,.65),.85*(.3+.7*pbK));
  vec3 n=(fl>.5?pbS(pN,vWP.xz*.3,L):pbS(pN,uv,L)).xyz*2.-1.;pbNrm=normalize(N+vec3(n.x,0.,n.y)*.6);pbArm=fl>.5?pbS(pA,vWP.xz*.3,L):pbS(pA,uv,L);`,{far:300,nk:.6});
+
+/* HÍD: beton, háromirányú vetítéssel (pálya alja, pillérek, korlát) */
+pbrPatch(MAT.bridge,'ut','b',`
+ vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;vec4 a=pbTri(pC,vWP,w,4.,.3);
+ diffuseColor.rgb=mix(diffuseColor.rgb,a.rgb*1.05,.85*(.35+.65*pbK));pbNrm=pbTriN(pN,vWP,w,4.,.3,N);pbArm=pbTri(pA,vWP,w,4.,.3);`,{far:300,nk:.6});

@@ -1,6 +1,6 @@
 /* ---------- színek ---------- */
 const hx=s=>[(parseInt(s.slice(1,3),16)/255)**2.2,(parseInt(s.slice(3,5),16)/255)**2.2,(parseInt(s.slice(5,7),16)/255)**2.2];
-const C={grass:hx('#6f8f48'),res:hx('#8f8b84'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
+const C={grass:hx('#6f8f48'),res:hx('#7d8a5c'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
  sand:hx('#d2c39a'),wet:hx('#5f7f62'),rock:hx('#8f8a80'),ice:hx('#e6eef2'),water:hx('#2c6e86'),plaza:hx('#a29c92'),pitch:hx('#4f8c3a'),cem:hx('#5f7f48'),play:hx('#b59a74'),edu:hx('#9a938a')};
 /* regionális építészeti profilok: falszín, tetőanyag, jellemző szintszám, tetőforma, díszítettség */
 const STY={

@@ -554,7 +554,7 @@ async function tunnelProfile(tx,ty,E,R,pr){
 
 /* ---------- színek ---------- */
 const hx=s=>[(parseInt(s.slice(1,3),16)/255)**2.2,(parseInt(s.slice(3,5),16)/255)**2.2,(parseInt(s.slice(5,7),16)/255)**2.2];
-const C={grass:hx('#6f8f48'),res:hx('#8f8b84'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
+const C={grass:hx('#6f8f48'),res:hx('#7d8a5c'),com:hx('#8e8b87'),ind:hx('#85827c'),park:hx('#5f8b3c'),wood:hx('#41683a'),farm:hx('#a99a62'),
  sand:hx('#d2c39a'),wet:hx('#5f7f62'),rock:hx('#8f8a80'),ice:hx('#e6eef2'),water:hx('#2c6e86'),plaza:hx('#a29c92'),pitch:hx('#4f8c3a'),cem:hx('#5f7f48'),play:hx('#b59a74'),edu:hx('#9a938a')};
 /* regionális építészeti profilok: falszín, tetőanyag, jellemző szintszám, tetőforma, díszítettség */
 const STY={
@@ -1578,6 +1578,12 @@ const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPrefer
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xf3e3cf,180,920);
+/* magassági köd: távolsággal és a talaj fölötti magassággal együtt számolva (völgyekben sűrűbb, a hegytetők kilátszanak).
+   A Fog.near itt a talajszint (az autó magassága), a Fog.far a sűrűség mértéke. */
+THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogWP;\n#endif';
+THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFogWP=transpose(mat3(viewMatrix))*(mvPosition.xyz-viewMatrix[3].xyz);\n#endif';
+THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogWP;\n#ifdef FOG_EXP2\nuniform float fogDensity;\n#else\nuniform float fogNear;uniform float fogFar;\n#endif\n#endif';
+THREE.ShaderChunk.fog_fragment='#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat fogFactor=1.0-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);\n#else\nfloat fD=length(vFogWP-cameraPosition),hc=(cameraPosition.y-fogNear)/60.,hp=(vFogWP.y-fogNear)/60.,dh=hp-hc;float fH=abs(dh)>1e-3?(exp(-hc)-exp(-hp))/dh:exp(-hc);fH=clamp(fH,.05,2.5);float fogFactor=1.0-exp(-2.7/fogFar*fD*fH);\n#endif\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);\n#endif';
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.3,5000);
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(mapObj)mapObj.resize();});
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
@@ -1611,7 +1617,7 @@ Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:
 applyQuality();scene.add(sun,sun.target);const hemi=new THREE.HemisphereLight(0xbfe3ff,0xa68a6d,1.5);scene.add(hemi);
 
 const TIMES=[
- {n:'Nappal',el:48,az:215,top:'#3a86d4',hor:'#d9e8f3',fog:'#cfdde8',sunC:'#fff3e2',sunI:2.6,hs:'#bcd7f0',hg:'#8c7b66',hemiI:1.1,night:0,fn:220,ff:1300},
+ {n:'Nappal',el:33,az:205,top:'#3a86d4',hor:'#d9e8f3',fog:'#cfdde8',sunC:'#fff3e2',sunI:2.6,hs:'#bcd7f0',hg:'#76766c',hemiI:1.1,night:0,fn:220,ff:1300},
  {n:'Naplemente',el:6,az:258,top:'#3e4d9c',hor:'#ffa77a',fog:'#f3a888',sunC:'#ffb37a',sunI:1.6,hs:'#ffc6a8',hg:'#6a4e6a',hemiI:1.05,night:.5,fn:150,ff:820},
  {n:'Éjszaka',el:38,az:300,top:'#070b22',hor:'#2a3366',fog:'#1e2650',sunC:'#8ea4ff',sunI:.28,hs:'#3a4890',hg:'#121228',hemiI:.55,night:1,fn:60,ff:650},
  {n:'Hajnal',el:8,az:95,top:'#6d8fd0',hor:'#ffd2c0',fog:'#f4d3c4',sunC:'#ffd3b0',sunI:1.5,hs:'#ffdcd2',hg:'#73606e',hemiI:1.05,night:.3,fn:150,ff:860}];
@@ -1625,7 +1631,7 @@ function applyTime(dt){if(tK<1){tK=Math.min(1,tK+dt/2.2);const e=tK*tK*(3-2*tK);
   for(const k in tTo){if(typeof tTo[k]==='string')continue;if(tTo[k].isColor)tCur[k].copy(tFrom[k]).lerp(tTo[k],e);else tCur[k]=tFrom[k]+(tTo[k]-tFrom[k])*e;}}
  const T=tCur;sunDir.setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-T.el),THREE.MathUtils.degToRad(T.az));
  const u=skyMat.uniforms;u.top.value.copy(T.top);u.hor.value.copy(T.hor);u.sunDir.value.copy(sunDir);u.sunCol.value.copy(T.sunC).multiplyScalar(1-T.night*.85);u.stars.value=Math.max(0,T.night-.5)*1.6;
- scene.fog.color.copy(T.fog);scene.fog.near=T.fn*[1,.8,.6][quality];scene.fog.far=T.ff*[1,.8,.55][quality];hemi.color.copy(T.hs);hemi.groundColor.copy(T.hg);hemi.intensity=T.hemiI*.55;sun.color.copy(T.sunC);sun.intensity=T.sunI;
+ scene.fog.color.copy(T.fog);scene.fog.near=(typeof car!=='undefined'&&car.spawned?car.y:0)-12;scene.fog.far=T.ff*[1,.8,.55][quality];hemi.color.copy(T.hs);hemi.groundColor.copy(T.hg);hemi.intensity=T.hemiI*.55;sun.color.copy(T.sunC);sun.intensity=T.sunI;
  envT-=dt;if(!envRT||(tK<1&&envT<=0)||(tK>=1&&envT>-9&&envT<=0)){envT=tK<1?.35:-10;updEnv();}
  const n=T.night;try{HS.night.value=n;}catch(e){}MAT.wmo.emissiveIntensity=n*.8;MAT.wpa.emissiveIntensity=n*.8;MAT.wbr.emissiveIntensity=n*.85;MAT.wu.emissiveIntensity=n*.9;MAT.wg.emissiveIntensity=n*1.3;MAT.lampHead.emissiveIntensity=n*3;MAT.pool.opacity=n*.8;
  carParts.head.emissiveIntensity=.3+n*2.5;SHOPNIGHT=n;for(const m of SHOPMATS)m.emissiveIntensity=.12+n*.95;for(const l of carParts.lights)l.intensity=n*45;MAT.aiLight.emissiveIntensity=.2+n*2;MAT.tramWin.emissiveIntensity=n*1.2;}
@@ -1730,6 +1736,43 @@ const GEO={trunk:new THREE.CylinderGeometry(.2,.3,2.6,6).translate(0,1.3,0),crow
  sigBox:colored(new THREE.BoxGeometry(.42,1.15,.32).translate(0,3.55,1.05),'#2b2540'),
  sigLamp:[3.9,3.55,3.2].map(y=>new THREE.SphereGeometry(.13,8,6).translate(0,y,1.23)),
  head:new THREE.SphereGeometry(.36,10,6).scale(1,.7,1).translate(0,6.15,1.35),pool:new THREE.CircleGeometry(6.5,20).rotateX(-Math.PI/2)};
+
+/* ---------- fák: levélkártyás lombkorona (rajzolt levéltextúra, átlátszó szélek), ágas törzs ---------- */
+const leafTex=k=>cv(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);const R=(a,b)=>a+(b-a)*rnd();
+ if(k===0){g.strokeStyle='rgba(70,52,34,.9)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.quadraticCurveTo(w*.45,h*.55,w*.52,h*.12);g.stroke();
+  for(let i=0;i<150;i++){const a=R(0,6.28),r=Math.sqrt(rnd())*w*.44,x=w/2+Math.cos(a)*r,y=h*.48+Math.sin(a)*r*.92,l=R(9,17),v=R(.75,1.15);
+   g.save();g.translate(x,y);g.rotate(R(0,6.28));g.fillStyle=`rgb(${Math.round(70*v)},${Math.round(118*v)},${Math.round(45*v)})`;g.beginPath();g.ellipse(0,0,l*.42,l,0,0,6.28);g.fill();
+   g.fillStyle=`rgba(255,255,230,${R(.05,.18)})`;g.beginPath();g.ellipse(-l*.1,-l*.2,l*.15,l*.55,0,0,6.28);g.fill();g.restore();}}
+ else{g.strokeStyle='rgba(60,45,30,.95)';g.lineWidth=3;g.beginPath();g.moveTo(w*.5,h);g.lineTo(w*.5,h*.05);g.stroke();
+  for(let i=0;i<420;i++){const t=rnd(),y=h*(.05+t*.92),side=rnd()<.5?-1:1,len=(1-Math.abs(t-.55)*1.2)*w*.42*R(.6,1),v=R(.7,1.1);
+   g.strokeStyle=`rgb(${Math.round(36*v)},${Math.round(78*v)},${Math.round(48*v)})`;g.lineWidth=R(1.2,2.2);g.beginPath();g.moveTo(w*.5,y);g.lineTo(w*.5+side*len*R(.6,1),y-len*.35);g.stroke();}}},true);
+/* az átlátszó képpontok színét levélzöldre töltjük (különben távolról, a kicsinyített szinteken fekete szegély folyik a levelekre) */
+function leafFix(t){const c=t.image,x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data;let r=0,g=0,b=0,n=0;
+ for(let i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++;}r/=n;g/=n;b/=n;for(let i=0;i<a.length;i+=4)if(a[i+3]<128){a[i]=r;a[i+1]=g;a[i+2]=b;}
+ const dt=new THREE.DataTexture(new Uint8Array(a.buffer),c.width,c.height,THREE.RGBAFormat);dt.flipY=true;dt.wrapS=dt.wrapT=THREE.ClampToEdgeWrapping;dt.minFilter=THREE.LinearMipmapLinearFilter;dt.magFilter=THREE.LinearFilter;
+ dt.generateMipmaps=true;dt.colorSpace=THREE.SRGBColorSpace;dt.anisotropy=4;dt.needsUpdate=true;return dt;}
+const LEAFT=[leafFix(leafTex(0)),leafFix(leafTex(1))];
+MAT.leafC=LEAFT.map(t=>{const m=toon({map:t,alphaTest:.42,side:THREE.DoubleSide,vertexColors:true,roughness:.82});
+ m.onBeforeCompile=sh=>{sh.uniforms.uT=TREEWIND;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>',
+  '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec3 ip=instanceMatrix[3].xyz;float ph=ip.x*.13+ip.z*.17;\n#else\nfloat ph=0.;\n#endif\nfloat sw=max(0.,position.y-2.)*.025;transformed.x+=sin(uT*1.7+ph)*sw;transformed.z+=cos(uT*1.3+ph*1.3)*sw*.7;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.06;');};return m;});
+const TREEWIND={value:0};
+MAT.leafDepth=LEAFT.map(t=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5,side:THREE.DoubleSide}));
+function cardCrown(con,n,seedK){const pos=[],nor=[],uv=[],col=[];let sd=seedK*977+13;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+ const card=(cx,cy,cz,sz,ang,tilt,nx,ny,nz,shade)=>{const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const ux=ca,uz=-sa,vx=sa*st,vy=ct,vz=ca*st;const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+(ux*a+vx*b)*sz*.5,cy+vy*b*sz*.5,cz+(uz*a+vz*b)*sz*.5]);
+  for(const k of [0,1,2,0,2,3]){pos.push(...P[k]);nor.push(nx,ny,nz);uv.push(k===0||k===3?0:1,k<2?0:1);col.push(shade,shade,shade*.96);}};
+ if(!con){const cy=4.4;for(let i=0;i<n;i++){const u=R()*6.283,v=Math.acos(2*R()-1),rr=Math.pow(R(),.45),x=Math.sin(v)*Math.cos(u)*2.3*rr,y=Math.cos(v)*2.0*rr,z=Math.sin(v)*Math.sin(u)*2.3*rr;
+   const L=Math.hypot(x,y*1.1,z)||1,sh=.55+.45*Math.min(1,rr)+(y/2)*.12;card(x,cy+y,z,1.5+R()*.8,R()*6.283,(R()-.5)*1.2,x/L,y*1.1/L+.15,z/L,Math.min(1.15,sh));}}
+ else{const tiers=9;for(let t=0;t<tiers;t++){const k=t/(tiers-1),y=1.9+k*5.6,r=(1-k)*2.0+.35;const m=Math.round(5+r*2.2);
+   for(let i=0;i<m;i++){const a=i/m*6.283+R()*.5+t*.7,x=Math.cos(a)*r*.55,z=Math.sin(a)*r*.55;card(x,y-.15,z,r*1.15+.5,-a+Math.PI/2,-.9-R()*.3,Math.cos(a)*.8,.45,Math.sin(a)*.8,.6+k*.5);}}
+  card(0,7.7,0,1.2,0,0,0,1,0,1.05);card(0,7.7,0,1.2,1.57,0,0,1,0,1.05);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g;}
+const branchTrunk=(()=>{const parts=[new THREE.CylinderGeometry(.16,.3,3.4,7).translate(0,1.7,0)];
+ for(const [a,t,l,y] of [[0,.9,1.9,2.9],[2.1,1.0,1.7,3.2],[4.0,.85,1.8,2.7],[1.0,1.2,1.4,3.6],[3.2,1.1,1.5,3.9]]){const b=new THREE.CylinderGeometry(.05,.1,l,5).translate(0,l/2,0);
+  b.applyMatrix4(new THREE.Matrix4().makeRotationZ(t)).applyMatrix4(new THREE.Matrix4().makeRotationY(a)).translate(0,y,0);parts.push(b);}
+ return mergeGeometries(parts);})();
 /* valódi közlekedési táblák (Mapillary) */
 const signTex=new Map();
 function signMat(code){let m=signTex.get(code);if(m)return m;const t=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);const c=w/2;
@@ -1748,10 +1791,13 @@ const TGEO={midC:shadeGeo(new THREE.IcosahedronGeometry(2.25,1).scale(1,1.12,1).
  midK:shadeGeo(new THREE.ConeGeometry(2.05,6.2,8).translate(0,4.4,0),1.4,7.6),farK:shadeGeo(new THREE.ConeGeometry(2,6,5).translate(0,4.4,0),1.4,7.6)};
 const TREE={dirty:true,t:0,cx:1e9,cz:1e9,cy:9,lists:null};
 {const mk=(geo,mat,cap,sh,col=true)=>{const m=new THREE.InstancedMesh(geo,mat,cap);m.count=0;m.castShadow=sh;m.frustumCulled=false;if(col){m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);}scene.add(m);return m;};
- TREE.lists=[[mk(GEO.crown,MAT.leaf,6000,true),mk(GEO.cone,MAT.leaf,6000,true)],[mk(TGEO.midC,MAT.leaf,24000,false),mk(TGEO.midK,MAT.leaf,24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
- TREE.trunk=mk(GEO.trunk,MAT.trunk,30000,true,false);}
+ const C0=mk(cardCrown(false,44,1),MAT.leafC[0],6000,true),K0=mk(cardCrown(true,0,2),MAT.leafC[1],6000,true);C0.customDepthMaterial=MAT.leafDepth[0];K0.customDepthMaterial=MAT.leafDepth[1];
+ TREE.lists=[[C0,K0],[mk(cardCrown(false,16,3),MAT.leafC[0],24000,false),mk(cardCrown(true,0,4),MAT.leafC[1],24000,false)],[mk(TGEO.farC,MAT.leaf,60000,false),mk(TGEO.farK,MAT.leaf,60000,false)]];
+ TREE.trunk=mk(branchTrunk,MAT.trunk,30000,true,false);
+ /* a sarokárnyékoló (GTAO) a saját menetében felülírt anyaggal rajzol: ott a levélkártyák tömör négyzetek lennének, ezért a lombot abból kihagyjuk */
+ const crowns=TREE.lists.flat(),ro=gtao.renderOverride.bind(gtao);gtao.renderOverride=(...a)=>{const v=crowns.map(m=>m.visible);crowns.forEach(m=>m.visible=false);try{ro(...a);}finally{crowns.forEach((m,i)=>m.visible=v[i]);}};}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere();
-function updTrees(dt){TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
+function updTrees(dt){TREEWIND.value+=dt;TREE.t-=dt;const cp=camera.position,fw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]);
  if(!TREE.dirty&&TREE.t>0&&Math.hypot(cp.x-TREE.cx,cp.z-TREE.cz)<10&&Math.abs(wrap(fw-TREE.cy))<.12)return;TREE.dirty=false;TREE.t=.4;TREE.cx=cp.x;TREE.cz=cp.z;TREE.cy=fw;
  const D=[[140,380,900],[95,260,600],[60,160,320]][quality],d0=D[0]*D[0],d1=D[1]*D[1],d2=D[2]*D[2];
  camera.updateMatrixWorld();_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);
@@ -1857,6 +1903,11 @@ pbrPatch(MAT.roof,'teto','f',`
  diffuseColor.rgb=mix(diffuseColor.rgb,mix(a.rgb,t*vc,.65),.85*(.3+.7*pbK));
  vec3 n=(fl>.5?pbS(pN,vWP.xz*.3,L):pbS(pN,uv,L)).xyz*2.-1.;pbNrm=normalize(N+vec3(n.x,0.,n.y)*.6);pbArm=fl>.5?pbS(pA,vWP.xz*.3,L):pbS(pA,uv,L);`,{far:300,nk:.6});
 
+/* HÍD: beton, háromirányú vetítéssel (pálya alja, pillérek, korlát) */
+pbrPatch(MAT.bridge,'ut','b',`
+ vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;vec4 a=pbTri(pC,vWP,w,4.,.3);
+ diffuseColor.rgb=mix(diffuseColor.rgb,a.rgb*1.05,.85*(.35+.65*pbK));pbNrm=pbTriN(pN,vWP,w,4.,.3,N);pbArm=pbTri(pA,vWP,w,4.,.3);`,{far:300,nk:.6});
+
 /* ---------- homlokzatok: stíluskönyvtár + képpontonként számolt ablakok, keretek, párkányok, üzletek ----------
    A falak textúrakoordinátája (dolgozószál, 70-szinek.js): u = méter a fal mentén, v = magasság a talaj fölött + stílus × 1024.
    A stílus sorszáma a ház típusából, magasságából, a régióból és egy azonosítóból jön; ugyanaz a ház mindig ugyanazt kapja.
@@ -1959,30 +2010,73 @@ const PROF={
  sport:{lo:[[1,.26],[1.03,.48],[.85,.62],[.3,.7],[-.85,.76],[-1,.7],[-1.02,.36],[-.92,.22],[.92,.22]],cab:[[.3,.68],[-.02,1.08],[-.45,1.1],[-.86,.74]]},
  suv:{lo:[[1,.42],[1.02,.86],[.88,1.0],[.5,1.06],[-.95,1.08],[-1,1.0],[-1.01,.5],[-.93,.36],[.92,.36]],cab:[[.48,1.04],[.28,1.72],[-.94,1.74],[-.98,1.06]]},
  trabi:{lo:[[1,.34],[1.02,.64],[.95,.72],[.46,.8],[-.9,.84],[-1,.78],[-1.02,.42],[-.95,.3],[.94,.3]],cab:[[.46,.78],[.24,1.36],[-.62,1.38],[-.84,.82]]}};
+
+/* ---------- karosszéria: keresztmetszetekből (loft) ----------
+   z: hossz menti (elöl +), minden mennyiség méterben. Az oldalnézeti felső vonal (motorháztető → szélvédő → tető → hátsó ablak → csomagtartó),
+   az övvonal, az alsó él (kerékívekkel) és a felülnézeti szélesség adja a gyűrűket; a felső rész befelé dől (utastér). */
+const CARSH={
+ sedan:{nose:.66,hood:.88,belt:.92,roof:1.44,zA:.42,zR1:.12,zR2:-.42,zC:-.74,trunk:.95,tail:.86,bot:.3},
+ hatch:{nose:.66,hood:.86,belt:.92,roof:1.47,zA:.42,zR1:.08,zR2:-.8,zC:-.98,trunk:1.2,tail:.9,bot:.3},
+ sport:{nose:.46,hood:.64,belt:.72,roof:1.12,zA:.28,zR1:-.04,zR2:-.42,zC:-.86,trunk:.78,tail:.74,bot:.22},
+ suv:{nose:.92,hood:1.04,belt:1.08,roof:1.76,zA:.44,zR1:.24,zR2:-.9,zC:-.98,trunk:1.5,tail:1.04,bot:.42},
+ trabi:{nose:.68,hood:.8,belt:.84,roof:1.38,zA:.42,zR1:.18,zR2:-.6,zC:-.84,trunk:.86,tail:.82,bot:.3}};
+function carShell(def){const C=CARSH[def.prof]||CARSH.sedan,hl=def.len/2,W=def.wid/2,R=def.wheel,wz=hl*.64/hl,ra=R*1.13;
+ const sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t);};
+ const top=z=>{if(z>C.zA)return C.nose+(C.hood-C.nose)*Math.pow(sm(1.0,C.zA-.05,z),.7);
+  if(z>C.zR1)return C.hood+(C.roof-C.hood)*sm(C.zA,C.zR1-.02,z);if(z>C.zR2)return C.roof+.02*Math.sin((z-C.zR2)/(C.zR1-C.zR2)*Math.PI);
+  if(z>C.zC)return C.trunk+(C.roof-C.trunk)*sm(C.zC,C.zR2+.02,z);return C.tail+(C.trunk-C.tail)*sm(-1.02,C.zC,z)+(z<-.95?(z+.95)*1.1:0);};
+ const bot=z=>{let y=C.bot;for(const wc of [wz,-wz]){const dz=(z-wc)*hl;if(Math.abs(dz)<ra)y=Math.max(y,R+Math.sqrt(ra*ra-dz*dz)*.98);}if(Math.abs(z)>.93)y+=(Math.abs(z)-.93)*1.3;return y;};
+ const halfW=z=>W*(1-.1*Math.pow(Math.abs(z),5))*(z>.8?1-.06*sm(.8,1,z):1);
+ const NZ=72,NR=11,P=[],G=[];
+ const zs=[...Array(NZ+1)].map((_,i)=>1-2*i/NZ);
+ for(const z of zs){const w=halfW(z),yb=bot(z),yt=Math.max(top(z),yb+.15),belt=Math.min(Math.max(C.belt+(1-z)*.015,yb+.1),yt),gh=yt-belt,green=gh>.2;
+  const ring=[[0,yb],[w*.86,yb],[w*.98,yb+.06],[w,yb+(belt-yb)*.45],[w*.995,belt-.03],[w*.965,belt+Math.min(.02,gh*.3)],
+   [w*(green?.93:.9),belt+gh*(green?.28:.55)],[w*(green?.82:.7),belt+gh*(green?.85:.85)],[w*(green?.66:.45),yt-.004],[w*.3,yt+.008],[0,yt+.012]];
+  P.push(ring);G.push({z,belt,yt,green,yb});}
+ const pos=[],idx=[[],[],[]];const vid=(i,j,sd)=>(i*(2*NR-1))+(sd>0?j:(2*NR-2-j));
+ for(let i=0;i<=NZ;i++){const r=P[i];for(let j=0;j<NR;j++)pos.push(r[j][0],r[j][1],zs[i]*hl);for(let j=NR-2;j>=0;j--)pos.push(-r[j][0],r[j][1],zs[i]*hl);}
+ const RW=2*NR-1;
+ for(let i=0;i<NZ;i++){const g0=G[i],g1=G[i+1],z=(g0.z+g1.z)/2;
+  for(let k=0;k<RW-1;k++){const j=k<NR?k:2*NR-2-k;const jj=Math.min(j,k<NR?k+1:2*NR-3-k);const jm=Math.min(j,jj);
+   let mat=0;const gr=g0.green&&g1.green;
+   if(gr&&jm>=5){const ws=z<C.zA&&z>C.zR1,rf=z<=C.zR1&&z>=C.zR2,rr=z<C.zR2&&z>C.zC;
+    if(ws&&jm>=6)mat=1;if(rr&&jm>=6&&(C.zR2-C.zC)>.08)mat=1;
+    if(rf&&jm>=5&&jm<=6){const zb=(C.zR1+C.zR2)/2;mat=Math.abs(z-zb)<.035||z>C.zR1-.03||z<C.zR2+.03?0:1;}
+    if(ws&&jm===5)mat=0;}
+   if(jm<=1||(Math.abs(z)>.9&&jm<=2))mat=2;
+   const a=i*RW+k,b=i*RW+k+1,c=(i+1)*RW+k+1,d=(i+1)*RW+k;idx[mat].push(a,d,b,b,d,c);}}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ const all=[...idx[0],...idx[1],...idx[2]];geo.setIndex(all);geo.addGroup(0,idx[0].length,0);geo.addGroup(idx[0].length,idx[1].length,1);geo.addGroup(idx[0].length+idx[1].length,idx[2].length,2);
+ geo.computeVertexNormals();
+ const head=[],tail=[],mir=[];const yH=C.nose-.07;for(const s of [-1,1]){head.push([s*(W-.36),yH,hl-.03,.19,.06]);tail.push([s*(W-.28),(C.tail+C.trunk)/2-.03,-hl*1.0,.36,.1]);mir.push([s*(W+.07),C.belt+.1,C.zA*hl-.05]);}
+ return {geo,head,tail,mir};}
 const PAINT=['#ff5d8f','#4d80e4','#f9b84a','#14b1ab','#9fd3c7','#ef476f','#fffaf0','#2b2540','#8a6fd8','#06d6a0'];
 let carSel=1,carCol='#ff5d8f';try{const sv=JSON.parse(localStorage.getItem('vj_car')||'null');if(sv){carSel=Math.min(CARS.length-1,sv.i|0);carCol=sv.c||carCol;}}catch(e){}
 let CAR=CARS[carSel];
 const carParts={lights:[]};
 function makeCar(def,col){const g=new THREE.Group(),body=new THREE.Group();g.add(body);const P=PROF[def.prof],hl=def.len/2;
  const paint=new THREE.MeshPhysicalMaterial({color:new THREE.Color(col),roughness:.32,metalness:.35,clearcoat:1,clearcoatRoughness:.08}),dark=toon({color:0x1e1d24,roughness:.6}),glass=toon({color:0x1c2a3a,roughness:.06,metalness:.7}),white=toon({color:0xf2f2ee,roughness:.4});
- const shp=pts=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0]*hl,pts[0][1]);for(const q of pts.slice(1))sh.lineTo(q[0]*hl,q[1]);return sh;};
- const lower=new THREE.ExtrudeGeometry(shp(P.lo),{depth:def.wid-.28,bevelEnabled:true,bevelSize:.14,bevelThickness:.14,bevelSegments:3,curveSegments:2}).translate(0,0,-(def.wid-.28)/2).rotateY(-Math.PI/2);
- const m=new THREE.Mesh(lower,paint);m.castShadow=true;body.add(m);
- const cg=new THREE.ExtrudeGeometry(shp(P.cab),{depth:def.wid-.48,bevelEnabled:true,bevelSize:.1,bevelThickness:.1,bevelSegments:3}).translate(0,0,-(def.wid-.48)/2).rotateY(-Math.PI/2);
- const cm=new THREE.Mesh(cg,glass);cm.castShadow=true;body.add(cm);
- const z1=P.cab[1][0]*hl,z2=P.cab[2][0]*hl,ry=Math.max(P.cab[1][1],P.cab[2][1]);
- body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.3,.1,Math.abs(z1-z2)+.2).translate(0,ry+.1,(z1+z2)/2),def.prof==='trabi'?white:paint));
- if(def.prof==='sport'){body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.2,.08,.4).translate(0,1.0,-hl+.25),dark),new THREE.Mesh(new THREE.BoxGeometry(.1,.25,.1).translate(.6,.86,-hl+.3),dark),new THREE.Mesh(new THREE.BoxGeometry(.1,.25,.1).translate(-.6,.86,-hl+.3),dark));}
- if(def.prof==='suv')body.add(new THREE.Mesh(new THREE.BoxGeometry(def.wid-.4,.08,1.6).translate(0,1.86,-.6),dark));
- else body.add(new THREE.Mesh(new THREE.BoxGeometry(.36,.02,def.len-.4).translate(0,P.lo[3][1]+.13,0),white));
- const head=toon({color:0xffffff,emissive:0xfff1c9,emissiveIntensity:.3}),tail=toon({color:0x9b1030,emissive:0xff2d55,emissiveIntensity:.5});
- const fy=P.lo[1][1]-.02,ry2=P.lo[6][1]+.25;
- for(const s of [-1,1]){const h=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),head);h.position.set(s*(def.wid/2-.3),fy,hl+.04);body.add(h);
-  const t=new THREE.Mesh(new THREE.BoxGeometry(.4,.14,.1),tail);t.position.set(s*(def.wid/2-.32),ry2,-hl-.04);body.add(t);}
- const tire=new THREE.CylinderGeometry(def.wheel,def.wheel,.3,16).rotateZ(Math.PI/2),rim=new THREE.CylinderGeometry(def.wheel*.55,def.wheel*.55,.32,10).rotateZ(Math.PI/2);
- const wheels=[],pivots=[],wz=hl*.64,wx=def.wid/2-.04;
+ const {geo:bodyGeo,head:HL,tail:TL,mir:MR}=carShell(def);
+ const trim=toon({color:0x16161a,roughness:.55}),chrome=new THREE.MeshPhysicalMaterial({color:0xd9dde2,roughness:.12,metalness:1});
+ const m=new THREE.Mesh(bodyGeo,[paint,glass,trim]);m.castShadow=true;body.add(m);const cm=m;
+ const head=new THREE.MeshPhysicalMaterial({color:0xf4f6f8,emissive:0xfff1c9,emissiveIntensity:.3,roughness:.05,metalness:.2,clearcoat:1}),tail=toon({color:0x8b0c24,emissive:0xff2d55,emissiveIntensity:.5,roughness:.2});
+ for(const q of HL){const h=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),head);h.scale.set(q[3],q[4],.08);h.position.set(q[0],q[1],q[2]);h.rotation.y=q[0]>0?.25:-.25;body.add(h);}
+ for(const q of TL){const t=new THREE.Mesh(new THREE.BoxGeometry(q[3],q[4],.06),tail);t.position.set(q[0],q[1],q[2]);body.add(t);}
+ for(const q of MR){const mg=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.09),paint);mg.position.set(q[0],q[1],q[2]);body.add(mg);}
+ {const plate=new THREE.MeshStandardMaterial({color:0xf3f3ef,roughness:.4}),pg=new THREE.BoxGeometry(.52,.11,.02),sh=CARSH[def.prof]||CARSH.sedan;
+  for(const zz of [hl+.005,-hl-.005]){const p=new THREE.Mesh(pg,plate);p.position.set(0,(zz>0?sh.nose:sh.tail)*.55+.12,zz);body.add(p);}
+  const gr=new THREE.Mesh(new THREE.BoxGeometry(def.wid*.42,.14,.04),trim);gr.position.set(0,sh.nose*.78,hl-.01);body.add(gr);}
+ /* kerekek: gumi oldalfallal (esztergált profil), küllős felni, féktárcsa */
+ const R=def.wheel,tw=def.prof==='suv'?.3:def.prof==='sport'?.29:.24;
+ const tProf=[[R*.66,-tw/2],[R*.9,-tw/2-.012],[R*.98,-tw/2+.02],[R,-tw/2+.06],[R,tw/2-.06],[R*.98,tw/2-.02],[R*.9,tw/2+.012],[R*.66,tw/2]].map(q=>new THREE.Vector2(q[0],q[1]));
+ const tire=new THREE.LatheGeometry(tProf,28).rotateZ(Math.PI/2);
+ const rimM=def.prof==='trabi'?white:chrome,rubber=toon({color:0x18181b,roughness:.92});
+ const rimG=mergeGeometries([new THREE.CylinderGeometry(R*.66,R*.66,tw*.7,24,1,true).rotateZ(Math.PI/2),new THREE.CylinderGeometry(R*.18,R*.18,tw*.8,12).rotateZ(Math.PI/2),
+  ...[0,1,2,3,4].map(i=>new THREE.BoxGeometry(.03,R*.52,R*.11).translate(tw*.33,R*.33,0).applyMatrix4(new THREE.Matrix4().makeRotationX(i/5*Math.PI*2)))]);
+ const disc=new THREE.CylinderGeometry(R*.5,R*.5,.03,20).rotateZ(Math.PI/2),discM=toon({color:0x5a5d62,roughness:.4,metalness:.8});
+ const wheels=[],pivots=[],wz=hl*.64,wx=def.wid/2-tw/2-.02;
  for(const [x,z] of [[wx,wz],[-wx,wz],[wx,-wz],[-wx,-wz]]){const pv=new THREE.Group();pv.position.set(x,def.wheel,z);g.add(pv);
-  const wh=new THREE.Group(),t=new THREE.Mesh(tire,dark);t.castShadow=true;wh.add(t,new THREE.Mesh(rim,white));pv.add(wh);wheels.push(wh);if(z>0)pivots.push(pv);}
+  const wh=new THREE.Group(),t=new THREE.Mesh(tire,rubber);t.castShadow=true;const rm=new THREE.Mesh(rimG,rimM);if(x<0)rm.scale.x=-1;const dk=new THREE.Mesh(disc,discM);dk.position.x=x>0?-.03:.03;wh.add(t,rm,dk);pv.add(wh);wheels.push(wh);if(z>0)pivots.push(pv);}
  const lights=[];for(const s of [-1,1]){const l=new THREE.SpotLight(0xfff1d8,0,70,.5,.45,1.2);l.position.set(s*.6,.7,hl);l.target.position.set(s*.9,0,16);g.add(l,l.target);lights.push(l);}
  // ---- belső tér (vezetőülés-nézet): műszerfal, kormány, oszlopok, tükrök, ülések; csak belső nézetben látszik ----
  // belső nézetben a karosszéria a műszerfal mögött le van vágva (clip plane), így elöl a motorháztető látszik, bent a kárpit
