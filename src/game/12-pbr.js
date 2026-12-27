@@ -93,3 +93,16 @@ pbrPatch(MAT.roof,'teto','f',`
 pbrPatch(MAT.bridge,'ut','b',`
  vec3 N=normalize(vWN),w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;vec4 a=pbTri(pC,vWP,w,4.,.3);
  diffuseColor.rgb=mix(diffuseColor.rgb,a.rgb*1.05,.85*(.35+.65*pbK));pbNrm=pbTriN(pN,vWP,w,4.,.3,N);pbArm=pbTri(pA,vWP,w,4.,.3);`,{far:300,nk:.6});
+
+/* VÍZ: időben mozgó, több irányú hullámok normálja; dielektromos tükröződés (lapos szögben az ég, közelről a mélyvíz színe) */
+MAT.water.map=null;MAT.water.color.set(0x1d4a55);MAT.water.roughness=.04;MAT.water.metalness=0;MAT.water.envMapIntensity=1.25;
+{const prev=MAT.water.onBeforeCompile;MAT.water.onBeforeCompile=(sh,r)=>{sh.uniforms.uT=TREEWIND;pbrVert(sh);
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uT;'+PBR_GLSL)
+  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+  {vec2 p=vWP.xz;vec2 g=vec2(0.);float camD=length(vWP-cameraPosition);float k=1.-smoothstep(80.,600.,camD)*.75;
+   const vec2 D0=vec2(.8,.6),D1=vec2(-.5,.86),D2=vec2(.95,-.3),D3=vec2(-.2,-.98);
+   g+=D0*cos(dot(p,D0)*.55+uT*1.6)*.11;g+=D1*cos(dot(p,D1)*.9+uT*2.1)*.08;g+=D2*cos(dot(p,D2)*1.7+uT*2.9)*.05;g+=D3*cos(dot(p,D3)*3.1+uT*3.7)*.035;
+   g+=vec2(pbN(p*1.3+uT*.4)-.5,pbN(p*1.3-uT*.33+7.)-.5)*.09;
+   vec3 wn=normalize(vec3(-g.x*k,1.,-g.y*k));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`)
+  .replace('#include <color_fragment>','#include <color_fragment>\n{float d=length(vWP-cameraPosition);diffuseColor.rgb=mix(vec3(.05,.16,.18),vec3(.11,.24,.26),smoothstep(10.,200.,d))*(.9+.2*pbN(vWP.xz*.03));}');
+ if(prev)prev(sh,r);};MAT.water.customProgramCacheKey=()=>'viz2';MAT.water.needsUpdate=true;}
