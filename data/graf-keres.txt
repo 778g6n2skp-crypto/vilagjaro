@@ -1,0 +1,3 @@
+# Úthálózat-gráf csomagok (M1) a nyers OSM-ből: tools/grafcsomag.py a GitHub gépén, feltöltés a Hugging Face-re (graf/<név>.pmtiles, kind=graph).
+# Egy sor: név geofabrik-régió [minLon,minLat,maxLon,maxLat kivágat]
+magyarorszag europe/hungary
