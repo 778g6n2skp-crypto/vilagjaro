@@ -1,0 +1,1 @@
+{"status": 200, "headers": {"content-type": "application/json; charset=UTF-8", "access-control-allow-origin": "*"}, "url": "https://graph.mapillary.com/182643410393439/detections?access_token=MLY%7C29949466331324987%7C62e5847d12580b480a0078677c3c0e5c&fields=value,geometry"}

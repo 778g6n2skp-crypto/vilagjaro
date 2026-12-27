@@ -1,0 +1,3071 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T09:13:58Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass171f"},
+  "elements": [
+
+{
+  "type": "node",
+  "id": 9203157495,
+  "lat": 47.5933688,
+  "lon": 19.0745240,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4696267829,
+  "lat": 47.5968351,
+  "lon": 19.0746074,
+  "tags": {
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4696267830,
+  "lat": 47.5967270,
+  "lon": 19.0742305,
+  "tags": {
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4843830987,
+  "lat": 47.6059268,
+  "lon": 19.0735320,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4843830988,
+  "lat": 47.6060842,
+  "lon": 19.0736607,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9203157496,
+  "lat": 47.6030525,
+  "lon": 19.0829730,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9203157497,
+  "lat": 47.6026546,
+  "lon": 19.0826726,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10219207965,
+  "lat": 47.5932724,
+  "lon": 19.0874017,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "backward"
+  }
+},
+{
+  "type": "node",
+  "id": 10219207966,
+  "lat": 47.5931425,
+  "lon": 19.0872327,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 7117510223,
+  "lat": 47.5928877,
+  "lon": 19.0939540,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7117510224,
+  "lat": 47.5925404,
+  "lon": 19.0937957,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9202476532,
+  "lat": 47.5948358,
+  "lon": 19.0929615,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9202476536,
+  "lat": 47.5945011,
+  "lon": 19.0933129,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 682211567,
+  "lat": 47.5958475,
+  "lon": 19.0905106,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 682211571,
+  "lat": 47.5956389,
+  "lon": 19.0903756,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 3254644821,
+  "lat": 47.5957533,
+  "lon": 19.0907388,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243891,
+  "lat": 47.6007050,
+  "lon": 19.0931010,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "evergreen",
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243894,
+  "lat": 47.6008443,
+  "lon": 19.0931305,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243895,
+  "lat": 47.6015261,
+  "lon": 19.0923017,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243940,
+  "lat": 47.6003143,
+  "lon": 19.0931037,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243941,
+  "lat": 47.6005567,
+  "lon": 19.0933880,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "evergreen",
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243942,
+  "lat": 47.6008497,
+  "lon": 19.0941015,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243943,
+  "lat": 47.6003758,
+  "lon": 19.0937447,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243944,
+  "lat": 47.5984876,
+  "lon": 19.0919235,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243945,
+  "lat": 47.5989145,
+  "lon": 19.0933531,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243947,
+  "lat": 47.5993232,
+  "lon": 19.0936267,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243948,
+  "lat": 47.5992183,
+  "lon": 19.0935409,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243949,
+  "lat": 47.5984225,
+  "lon": 19.0927845,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243950,
+  "lat": 47.5988964,
+  "lon": 19.0907460,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9202611345,
+  "lat": 47.5978207,
+  "lon": 19.0914032,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9202611346,
+  "lat": 47.5977261,
+  "lon": 19.0912610,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 14175948200,
+  "lat": 47.5999404,
+  "lon": 19.0936855,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243897,
+  "lat": 47.6023978,
+  "lon": 19.0898663,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7781243896,
+  "lat": 47.6032062,
+  "lon": 19.0908265,
+  "tags": {
+    "denotation": "landmark",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "way",
+  "id": 7835505,
+  "bounds": {
+    "minlat": 47.5941916,
+    "minlon": 19.0689659,
+    "maxlat": 47.6063648,
+    "maxlon": 19.0737711
+  },
+  "geometry": [
+    { "lat": 47.5941916, "lon": 19.0689659 },
+    { "lat": 47.5942334, "lon": 19.0690901 },
+    { "lat": 47.5942826, "lon": 19.0691690 },
+    { "lat": 47.5943426, "lon": 19.0692136 },
+    { "lat": 47.5944269, "lon": 19.0692263 },
+    { "lat": 47.5955163, "lon": 19.0693830 },
+    { "lat": 47.5956385, "lon": 19.0694137 },
+    { "lat": 47.5959265, "lon": 19.0694881 },
+    { "lat": 47.5970852, "lon": 19.0696158 },
+    { "lat": 47.5986440, "lon": 19.0697797 },
+    { "lat": 47.5990201, "lon": 19.0698377 },
+    { "lat": 47.5995916, "lon": 19.0698888 },
+    { "lat": 47.5999512, "lon": 19.0699245 },
+    { "lat": 47.6005958, "lon": 19.0700093 },
+    { "lat": 47.6007857, "lon": 19.0700555 },
+    { "lat": 47.6009091, "lon": 19.0700962 },
+    { "lat": 47.6010277, "lon": 19.0701531 },
+    { "lat": 47.6014920, "lon": 19.0704050 },
+    { "lat": 47.6022674, "lon": 19.0708385 },
+    { "lat": 47.6024185, "lon": 19.0709174 },
+    { "lat": 47.6026474, "lon": 19.0710517 },
+    { "lat": 47.6031671, "lon": 19.0713555 },
+    { "lat": 47.6036334, "lon": 19.0716076 },
+    { "lat": 47.6039971, "lon": 19.0718373 },
+    { "lat": 47.6042035, "lon": 19.0719957 },
+    { "lat": 47.6047398, "lon": 19.0724433 },
+    { "lat": 47.6052311, "lon": 19.0728409 },
+    { "lat": 47.6055387, "lon": 19.0730881 },
+    { "lat": 47.6058448, "lon": 19.0733479 },
+    { "lat": 47.6062659, "lon": 19.0736908 },
+    { "lat": 47.6063218, "lon": 19.0737369 },
+    { "lat": 47.6063648, "lon": 19.0737711 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "carriage": "yes",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Kossuth Lajos üdülőpart",
+    "surface": "asphalt",
+    "vehicle": "permit"
+  }
+},
+{
+  "type": "way",
+  "id": 272984625,
+  "bounds": {
+    "minlat": 47.5915397,
+    "minlon": 19.0827769,
+    "maxlat": 47.5954691,
+    "maxlon": 19.0868435
+  },
+  "geometry": [
+    { "lat": 47.5915397, "lon": 19.0833795 },
+    { "lat": 47.5917522, "lon": 19.0832210 },
+    { "lat": 47.5918732, "lon": 19.0830484 },
+    { "lat": 47.5919230, "lon": 19.0829450 },
+    { "lat": 47.5919428, "lon": 19.0829180 },
+    { "lat": 47.5919860, "lon": 19.0828590 },
+    { "lat": 47.5920453, "lon": 19.0828078 },
+    { "lat": 47.5921062, "lon": 19.0827808 },
+    { "lat": 47.5921681, "lon": 19.0827769 },
+    { "lat": 47.5922425, "lon": 19.0827931 },
+    { "lat": 47.5923123, "lon": 19.0828471 },
+    { "lat": 47.5925469, "lon": 19.0831278 },
+    { "lat": 47.5926124, "lon": 19.0832149 },
+    { "lat": 47.5927456, "lon": 19.0833920 },
+    { "lat": 47.5928044, "lon": 19.0834822 },
+    { "lat": 47.5931209, "lon": 19.0839109 },
+    { "lat": 47.5931511, "lon": 19.0839583 },
+    { "lat": 47.5931869, "lon": 19.0840145 },
+    { "lat": 47.5935527, "lon": 19.0847489 },
+    { "lat": 47.5939048, "lon": 19.0854560 },
+    { "lat": 47.5944643, "lon": 19.0857552 },
+    { "lat": 47.5948413, "lon": 19.0861124 },
+    { "lat": 47.5949411, "lon": 19.0863551 },
+    { "lat": 47.5950105, "lon": 19.0864538 },
+    { "lat": 47.5954691, "lon": 19.0868435 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 272984640,
+  "bounds": {
+    "minlat": 47.5938319,
+    "minlon": 19.0840260,
+    "maxlat": 47.5965076,
+    "maxlon": 19.0863174
+  },
+  "geometry": [
+    { "lat": 47.5965076, "lon": 19.0849685 },
+    { "lat": 47.5962344, "lon": 19.0853286 },
+    { "lat": 47.5959504, "lon": 19.0859476 },
+    { "lat": 47.5958224, "lon": 19.0862268 },
+    { "lat": 47.5957376, "lon": 19.0863174 },
+    { "lat": 47.5956113, "lon": 19.0863166 },
+    { "lat": 47.5953268, "lon": 19.0860725 },
+    { "lat": 47.5946148, "lon": 19.0854618 },
+    { "lat": 47.5943648, "lon": 19.0852474 },
+    { "lat": 47.5943251, "lon": 19.0852569 },
+    { "lat": 47.5940400, "lon": 19.0854467 },
+    { "lat": 47.5939750, "lon": 19.0853744 },
+    { "lat": 47.5939813, "lon": 19.0852577 },
+    { "lat": 47.5941755, "lon": 19.0849905 },
+    { "lat": 47.5941662, "lon": 19.0849318 },
+    { "lat": 47.5940710, "lon": 19.0846740 },
+    { "lat": 47.5938752, "lon": 19.0841433 },
+    { "lat": 47.5938319, "lon": 19.0840260 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272984643,
+  "bounds": {
+    "minlat": 47.5941321,
+    "minlon": 19.0822488,
+    "maxlat": 47.5965076,
+    "maxlon": 19.0866717
+  },
+  "geometry": [
+    { "lat": 47.5948413, "lon": 19.0861124 },
+    { "lat": 47.5949922, "lon": 19.0860707 },
+    { "lat": 47.5950715, "lon": 19.0860913 },
+    { "lat": 47.5951448, "lon": 19.0861384 },
+    { "lat": 47.5953818, "lon": 19.0863687 },
+    { "lat": 47.5956084, "lon": 19.0866013 },
+    { "lat": 47.5957064, "lon": 19.0866717 },
+    { "lat": 47.5957713, "lon": 19.0866344 },
+    { "lat": 47.5957973, "lon": 19.0866297 },
+    { "lat": 47.5958206, "lon": 19.0865969 },
+    { "lat": 47.5958767, "lon": 19.0865181 },
+    { "lat": 47.5963085, "lon": 19.0854587 },
+    { "lat": 47.5964505, "lon": 19.0851394 },
+    { "lat": 47.5965076, "lon": 19.0849685 },
+    { "lat": 47.5964649, "lon": 19.0846696 },
+    { "lat": 47.5963155, "lon": 19.0843917 },
+    { "lat": 47.5958396, "lon": 19.0838635 },
+    { "lat": 47.5941321, "lon": 19.0822488 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 957479075,
+  "bounds": {
+    "minlat": 47.5930682,
+    "minlon": 19.0839583,
+    "maxlat": 47.5931511,
+    "maxlon": 19.0840843
+  },
+  "geometry": [
+    { "lat": 47.5931511, "lon": 19.0839583 },
+    { "lat": 47.5930682, "lon": 19.0840843 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1333537799,
+  "bounds": {
+    "minlat": 47.5909294,
+    "minlon": 19.0827529,
+    "maxlat": 47.5917902,
+    "maxlon": 19.0843130
+  },
+  "geometry": [
+    { "lat": 47.5909294, "lon": 19.0843130 },
+    { "lat": 47.5909998, "lon": 19.0841948 },
+    { "lat": 47.5910445, "lon": 19.0841273 },
+    { "lat": 47.5911391, "lon": 19.0839500 },
+    { "lat": 47.5913302, "lon": 19.0837569 },
+    { "lat": 47.5913891, "lon": 19.0836813 },
+    { "lat": 47.5914656, "lon": 19.0835193 },
+    { "lat": 47.5915397, "lon": 19.0833795 },
+    { "lat": 47.5916450, "lon": 19.0831571 },
+    { "lat": 47.5917009, "lon": 19.0830112 },
+    { "lat": 47.5917902, "lon": 19.0827529 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "destination",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272984622,
+  "bounds": {
+    "minlat": 47.5925469,
+    "minlon": 19.0829286,
+    "maxlat": 47.5928536,
+    "maxlon": 19.0833920
+  },
+  "geometry": [
+    { "lat": 47.5925469, "lon": 19.0831278 },
+    { "lat": 47.5926490, "lon": 19.0829585 },
+    { "lat": 47.5926860, "lon": 19.0829298 },
+    { "lat": 47.5927354, "lon": 19.0829286 },
+    { "lat": 47.5927736, "lon": 19.0829404 },
+    { "lat": 47.5928052, "lon": 19.0829677 },
+    { "lat": 47.5928298, "lon": 19.0830076 },
+    { "lat": 47.5928512, "lon": 19.0830628 },
+    { "lat": 47.5928536, "lon": 19.0831291 },
+    { "lat": 47.5928450, "lon": 19.0831856 },
+    { "lat": 47.5928254, "lon": 19.0832423 },
+    { "lat": 47.5927456, "lon": 19.0833920 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 272984632,
+  "bounds": {
+    "minlat": 47.5917902,
+    "minlon": 19.0807311,
+    "maxlat": 47.5925018,
+    "maxlon": 19.0827529
+  },
+  "geometry": [
+    { "lat": 47.5917902, "lon": 19.0827529 },
+    { "lat": 47.5921509, "lon": 19.0817315 },
+    { "lat": 47.5925018, "lon": 19.0807311 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "destination",
+    "name": "Üdülő sor",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272984639,
+  "bounds": {
+    "minlat": 47.5904148,
+    "minlon": 19.0817116,
+    "maxlat": 47.5917902,
+    "maxlon": 19.0827529
+  },
+  "geometry": [
+    { "lat": 47.5917902, "lon": 19.0827529 },
+    { "lat": 47.5904148, "lon": 19.0817116 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "destination",
+    "source": "survey"
+  }
+},
+{
+  "type": "way",
+  "id": 272984641,
+  "bounds": {
+    "minlat": 47.5908669,
+    "minlon": 19.0800161,
+    "maxlat": 47.5915547,
+    "maxlon": 19.0812285
+  },
+  "geometry": [
+    { "lat": 47.5915547, "lon": 19.0801243 },
+    { "lat": 47.5913988, "lon": 19.0800161 },
+    { "lat": 47.5913534, "lon": 19.0800365 },
+    { "lat": 47.5913090, "lon": 19.0801053 },
+    { "lat": 47.5911023, "lon": 19.0806888 },
+    { "lat": 47.5909189, "lon": 19.0811816 },
+    { "lat": 47.5908669, "lon": 19.0812285 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1001553076,
+  "bounds": {
+    "minlat": 47.5922784,
+    "minlon": 19.0801561,
+    "maxlat": 47.5923686,
+    "maxlon": 19.0803903
+  },
+  "geometry": [
+    { "lat": 47.5922784, "lon": 19.0803903 },
+    { "lat": 47.5923686, "lon": 19.0801561 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1362348481,
+  "bounds": {
+    "minlat": 47.5924738,
+    "minlon": 19.0832149,
+    "maxlat": 47.5926124,
+    "maxlon": 19.0832540
+  },
+  "geometry": [
+    { "lat": 47.5926124, "lon": 19.0832149 },
+    { "lat": 47.5924738, "lon": 19.0832540 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1362348482,
+  "bounds": {
+    "minlat": 47.5919428,
+    "minlon": 19.0829180,
+    "maxlat": 47.5920741,
+    "maxlon": 19.0830494
+  },
+  "geometry": [
+    { "lat": 47.5920741, "lon": 19.0830494 },
+    { "lat": 47.5919428, "lon": 19.0829180 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 475927640,
+  "bounds": {
+    "minlat": 47.6011334,
+    "minlon": 19.0815281,
+    "maxlat": 47.6012679,
+    "maxlon": 19.0817308
+  },
+  "geometry": [
+    { "lat": 47.6012679, "lon": 19.0816096 },
+    { "lat": 47.6012062, "lon": 19.0817308 },
+    { "lat": 47.6011334, "lon": 19.0816493 },
+    { "lat": 47.6011950, "lon": 19.0815281 },
+    { "lat": 47.6012679, "lon": 19.0816096 }
+  ],
+  "tags": {
+    "building": "yes",
+    "roof:shape": "hipped"
+  }
+},
+{
+  "type": "way",
+  "id": 488541695,
+  "bounds": {
+    "minlat": 47.6048910,
+    "minlon": 19.0738886,
+    "maxlat": 47.6058151,
+    "maxlon": 19.0745752
+  },
+  "geometry": [
+    { "lat": 47.6048910, "lon": 19.0738886 },
+    { "lat": 47.6058151, "lon": 19.0745752 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 488541696,
+  "bounds": {
+    "minlat": 47.6045148,
+    "minlon": 19.0736204,
+    "maxlat": 47.6047897,
+    "maxlon": 19.0738215
+  },
+  "geometry": [
+    { "lat": 47.6045148, "lon": 19.0736204 },
+    { "lat": 47.6047897, "lon": 19.0738215 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 488541698,
+  "bounds": {
+    "minlat": 47.6034044,
+    "minlon": 19.0727701,
+    "maxlat": 47.6043774,
+    "maxlon": 19.0735158
+  },
+  "geometry": [
+    { "lat": 47.6034044, "lon": 19.0727701 },
+    { "lat": 47.6043774, "lon": 19.0735158 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 488541699,
+  "bounds": {
+    "minlat": 47.6021204,
+    "minlon": 19.0719467,
+    "maxlat": 47.6032001,
+    "maxlon": 19.0726440
+  },
+  "geometry": [
+    { "lat": 47.6021204, "lon": 19.0719467 },
+    { "lat": 47.6032001, "lon": 19.0726440 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 492357114,
+  "bounds": {
+    "minlat": 47.6042819,
+    "minlon": 19.0721731,
+    "maxlat": 47.6044085,
+    "maxlon": 19.0722837
+  },
+  "geometry": [
+    { "lat": 47.6044085, "lon": 19.0722837 },
+    { "lat": 47.6042819, "lon": 19.0721731 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 492357116,
+  "bounds": {
+    "minlat": 47.6053154,
+    "minlon": 19.0730670,
+    "maxlat": 47.6054588,
+    "maxlon": 19.0731486
+  },
+  "geometry": [
+    { "lat": 47.6054588, "lon": 19.0731486 },
+    { "lat": 47.6053154, "lon": 19.0730670 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 25653382,
+  "bounds": {
+    "minlat": 47.5953930,
+    "minlon": 19.0905330,
+    "maxlat": 47.5957533,
+    "maxlon": 19.0921465
+  },
+  "geometry": [
+    { "lat": 47.5953930, "lon": 19.0921465 },
+    { "lat": 47.5955425, "lon": 19.0918537 },
+    { "lat": 47.5956225, "lon": 19.0916212 },
+    { "lat": 47.5956890, "lon": 19.0913844 },
+    { "lat": 47.5957211, "lon": 19.0912187 },
+    { "lat": 47.5957459, "lon": 19.0910318 },
+    { "lat": 47.5957533, "lon": 19.0907388 },
+    { "lat": 47.5957529, "lon": 19.0906957 },
+    { "lat": 47.5957409, "lon": 19.0905330 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "foot": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093863,
+  "bounds": {
+    "minlat": 47.5953601,
+    "minlon": 19.0894213,
+    "maxlat": 47.5956908,
+    "maxlon": 19.0900750
+  },
+  "geometry": [
+    { "lat": 47.5956908, "lon": 19.0900750 },
+    { "lat": 47.5956195, "lon": 19.0898477 },
+    { "lat": 47.5955307, "lon": 19.0896392 },
+    { "lat": 47.5953601, "lon": 19.0894213 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 54093872,
+  "bounds": {
+    "minlat": 47.5953601,
+    "minlon": 19.0894213,
+    "maxlat": 47.5956389,
+    "maxlon": 19.0903756
+  },
+  "geometry": [
+    { "lat": 47.5953601, "lon": 19.0894213 },
+    { "lat": 47.5954520, "lon": 19.0896950 },
+    { "lat": 47.5955351, "lon": 19.0899308 },
+    { "lat": 47.5955981, "lon": 19.0901418 },
+    { "lat": 47.5956389, "lon": 19.0903756 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "destination:lanes": "Dunakeszi 2|Vác, Hont M2;Miskolc, Debrecen M3;M0|Vác, Hont M2;Miskolc, Debrecen M3;M0",
+    "destination:ref:lanes": "2|M0|M0",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 610280440,
+  "bounds": {
+    "minlat": 47.5953930,
+    "minlon": 19.0910022,
+    "maxlat": 47.5956384,
+    "maxlon": 19.0921465
+  },
+  "geometry": [
+    { "lat": 47.5956384, "lon": 19.0910022 },
+    { "lat": 47.5956037, "lon": 19.0912766 },
+    { "lat": 47.5955533, "lon": 19.0915320 },
+    { "lat": 47.5954636, "lon": 19.0918014 },
+    { "lat": 47.5953930, "lon": 19.0921465 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "oneway": "yes",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 804957422,
+  "bounds": {
+    "minlat": 47.5936619,
+    "minlon": 19.0890763,
+    "maxlat": 47.5948712,
+    "maxlon": 19.0907926
+  },
+  "geometry": [
+    { "lat": 47.5948712, "lon": 19.0890763 },
+    { "lat": 47.5944951, "lon": 19.0897937 },
+    { "lat": 47.5944564, "lon": 19.0898692 },
+    { "lat": 47.5942628, "lon": 19.0900880 },
+    { "lat": 47.5941586, "lon": 19.0902639 },
+    { "lat": 47.5940633, "lon": 19.0904752 },
+    { "lat": 47.5938776, "lon": 19.0906688 },
+    { "lat": 47.5936619, "lon": 19.0907926 }
+  ],
+  "tags": {
+    "covered": "no",
+    "highway": "service",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1449380361,
+  "bounds": {
+    "minlat": 47.5918285,
+    "minlon": 19.0895042,
+    "maxlat": 47.5930405,
+    "maxlon": 19.0914066
+  },
+  "geometry": [
+    { "lat": 47.5930405, "lon": 19.0895042 },
+    { "lat": 47.5925796, "lon": 19.0901187 },
+    { "lat": 47.5918285, "lon": 19.0914066 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+},
+{
+  "type": "way",
+  "id": 272984637,
+  "bounds": {
+    "minlat": 47.5925473,
+    "minlon": 19.0863077,
+    "maxlat": 47.5926706,
+    "maxlon": 19.0864525
+  },
+  "geometry": [
+    { "lat": 47.5925473, "lon": 19.0864525 },
+    { "lat": 47.5926230, "lon": 19.0863613 },
+    { "lat": 47.5926706, "lon": 19.0863077 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "destination",
+    "source": "bing",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 272984642,
+  "bounds": {
+    "minlat": 47.5924083,
+    "minlon": 19.0860649,
+    "maxlat": 47.5926782,
+    "maxlon": 19.0863077
+  },
+  "geometry": [
+    { "lat": 47.5926706, "lon": 19.0863077 },
+    { "lat": 47.5926782, "lon": 19.0862119 },
+    { "lat": 47.5926561, "lon": 19.0861174 },
+    { "lat": 47.5926091, "lon": 19.0860649 },
+    { "lat": 47.5925580, "lon": 19.0860725 },
+    { "lat": 47.5925139, "lon": 19.0861090 },
+    { "lat": 47.5924662, "lon": 19.0861756 },
+    { "lat": 47.5924083, "lon": 19.0862609 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "bing",
+    "surface": "ground"
+  }
+},
+{
+  "type": "way",
+  "id": 902695528,
+  "bounds": {
+    "minlat": 47.5951188,
+    "minlon": 19.0890988,
+    "maxlat": 47.5952469,
+    "maxlon": 19.0892400
+  },
+  "geometry": [
+    { "lat": 47.5951188, "lon": 19.0890988 },
+    { "lat": 47.5952469, "lon": 19.0892400 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "bridge": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "layer": "1",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "maxweight:signed": "no",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 902695529,
+  "bounds": {
+    "minlat": 47.5952469,
+    "minlon": 19.0892400,
+    "maxlat": 47.5953601,
+    "maxlon": 19.0894213
+  },
+  "geometry": [
+    { "lat": 47.5952469, "lon": 19.0892400 },
+    { "lat": 47.5953601, "lon": 19.0894213 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 957455782,
+  "bounds": {
+    "minlat": 47.5949111,
+    "minlon": 19.0877030,
+    "maxlat": 47.5954392,
+    "maxlon": 19.0889017
+  },
+  "geometry": [
+    { "lat": 47.5949111, "lon": 19.0889017 },
+    { "lat": 47.5949515, "lon": 19.0887674 },
+    { "lat": 47.5950582, "lon": 19.0885042 },
+    { "lat": 47.5951627, "lon": 19.0882250 },
+    { "lat": 47.5952518, "lon": 19.0880102 },
+    { "lat": 47.5953148, "lon": 19.0878693 },
+    { "lat": 47.5953305, "lon": 19.0878452 },
+    { "lat": 47.5953456, "lon": 19.0878258 },
+    { "lat": 47.5954392, "lon": 19.0877030 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 957455784,
+  "bounds": {
+    "minlat": 47.5948712,
+    "minlon": 19.0889017,
+    "maxlat": 47.5949111,
+    "maxlon": 19.0890763
+  },
+  "geometry": [
+    { "lat": 47.5949111, "lon": 19.0889017 },
+    { "lat": 47.5948712, "lon": 19.0890763 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1032692362,
+  "bounds": {
+    "minlat": 47.5925140,
+    "minlon": 19.0882803,
+    "maxlat": 47.5936270,
+    "maxlon": 19.0893406
+  },
+  "geometry": [
+    { "lat": 47.5925140, "lon": 19.0885894 },
+    { "lat": 47.5925627, "lon": 19.0886530 },
+    { "lat": 47.5930884, "lon": 19.0893406 },
+    { "lat": 47.5934466, "lon": 19.0887290 },
+    { "lat": 47.5936270, "lon": 19.0882803 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1032692363,
+  "bounds": {
+    "minlat": 47.5930405,
+    "minlon": 19.0892204,
+    "maxlat": 47.5946189,
+    "maxlon": 19.0902847
+  },
+  "geometry": [
+    { "lat": 47.5946189, "lon": 19.0892204 },
+    { "lat": 47.5943935, "lon": 19.0895940 },
+    { "lat": 47.5941737, "lon": 19.0894210 },
+    { "lat": 47.5936627, "lon": 19.0902847 },
+    { "lat": 47.5930405, "lon": 19.0895042 },
+    { "lat": 47.5930884, "lon": 19.0893406 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1032692364,
+  "bounds": {
+    "minlat": 47.5924145,
+    "minlon": 19.0873598,
+    "maxlat": 47.5932394,
+    "maxlon": 19.0887647
+  },
+  "geometry": [
+    { "lat": 47.5932394, "lon": 19.0873598 },
+    { "lat": 47.5931577, "lon": 19.0875024 },
+    { "lat": 47.5928528, "lon": 19.0880457 },
+    { "lat": 47.5925140, "lon": 19.0885894 },
+    { "lat": 47.5924145, "lon": 19.0887647 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310856,
+  "bounds": {
+    "minlat": 47.5945981,
+    "minlon": 19.0890776,
+    "maxlat": 47.5947050,
+    "maxlon": 19.0892372
+  },
+  "geometry": [
+    { "lat": 47.5946005, "lon": 19.0891340 },
+    { "lat": 47.5945981, "lon": 19.0891577 },
+    { "lat": 47.5946006, "lon": 19.0891814 },
+    { "lat": 47.5946077, "lon": 19.0892030 },
+    { "lat": 47.5946189, "lon": 19.0892204 },
+    { "lat": 47.5946351, "lon": 19.0892332 },
+    { "lat": 47.5946534, "lon": 19.0892372 },
+    { "lat": 47.5946714, "lon": 19.0892318 },
+    { "lat": 47.5946872, "lon": 19.0892177 },
+    { "lat": 47.5946989, "lon": 19.0891966 },
+    { "lat": 47.5947050, "lon": 19.0891708 },
+    { "lat": 47.5947049, "lon": 19.0891435 },
+    { "lat": 47.5946987, "lon": 19.0891178 },
+    { "lat": 47.5946869, "lon": 19.0890968 },
+    { "lat": 47.5946711, "lon": 19.0890828 },
+    { "lat": 47.5946530, "lon": 19.0890776 },
+    { "lat": 47.5946348, "lon": 19.0890818 },
+    { "lat": 47.5946186, "lon": 19.0890948 },
+    { "lat": 47.5946075, "lon": 19.0891123 },
+    { "lat": 47.5946005, "lon": 19.0891340 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310857,
+  "bounds": {
+    "minlat": 47.5928528,
+    "minlon": 19.0880457,
+    "maxlat": 47.5946186,
+    "maxlon": 19.0890948
+  },
+  "geometry": [
+    { "lat": 47.5928528, "lon": 19.0880457 },
+    { "lat": 47.5929140, "lon": 19.0881218 },
+    { "lat": 47.5930161, "lon": 19.0882489 },
+    { "lat": 47.5931101, "lon": 19.0882324 },
+    { "lat": 47.5934882, "lon": 19.0881658 },
+    { "lat": 47.5936270, "lon": 19.0882803 },
+    { "lat": 47.5946186, "lon": 19.0890948 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310858,
+  "bounds": {
+    "minlat": 47.5927470,
+    "minlon": 19.0878973,
+    "maxlat": 47.5928528,
+    "maxlon": 19.0880457
+  },
+  "geometry": [
+    { "lat": 47.5928528, "lon": 19.0880457 },
+    { "lat": 47.5928057, "lon": 19.0879957 },
+    { "lat": 47.5927470, "lon": 19.0878973 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "compacted"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310859,
+  "bounds": {
+    "minlat": 47.5936558,
+    "minlon": 19.0878669,
+    "maxlat": 47.5951188,
+    "maxlon": 19.0890988
+  },
+  "geometry": [
+    { "lat": 47.5936558, "lon": 19.0878669 },
+    { "lat": 47.5937911, "lon": 19.0880195 },
+    { "lat": 47.5940465, "lon": 19.0882352 },
+    { "lat": 47.5943201, "lon": 19.0884825 },
+    { "lat": 47.5946527, "lon": 19.0887285 },
+    { "lat": 47.5948556, "lon": 19.0888587 },
+    { "lat": 47.5949111, "lon": 19.0889017 },
+    { "lat": 47.5951188, "lon": 19.0890988 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310860,
+  "bounds": {
+    "minlat": 47.5932394,
+    "minlon": 19.0873598,
+    "maxlat": 47.5936558,
+    "maxlon": 19.0878669
+  },
+  "geometry": [
+    { "lat": 47.5932394, "lon": 19.0873598 },
+    { "lat": 47.5932724, "lon": 19.0874017 },
+    { "lat": 47.5933679, "lon": 19.0875230 },
+    { "lat": 47.5936558, "lon": 19.0878669 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1117310861,
+  "bounds": {
+    "minlat": 47.5926853,
+    "minlon": 19.0866445,
+    "maxlat": 47.5932394,
+    "maxlon": 19.0873598
+  },
+  "geometry": [
+    { "lat": 47.5926853, "lon": 19.0866445 },
+    { "lat": 47.5931425, "lon": 19.0872327 },
+    { "lat": 47.5932394, "lon": 19.0873598 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 1160946251,
+  "bounds": {
+    "minlat": 47.5937722,
+    "minlon": 19.0850335,
+    "maxlat": 47.5943112,
+    "maxlon": 19.0855862
+  },
+  "geometry": [
+    { "lat": 47.5937722, "lon": 19.0855862 },
+    { "lat": 47.5939048, "lon": 19.0854560 },
+    { "lat": 47.5939750, "lon": 19.0853744 },
+    { "lat": 47.5943078, "lon": 19.0850369 },
+    { "lat": 47.5943112, "lon": 19.0850335 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1362348478,
+  "bounds": {
+    "minlat": 47.5935527,
+    "minlon": 19.0846529,
+    "maxlat": 47.5936310,
+    "maxlon": 19.0847489
+  },
+  "geometry": [
+    { "lat": 47.5936310, "lon": 19.0846529 },
+    { "lat": 47.5935527, "lon": 19.0847489 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1432109549,
+  "bounds": {
+    "minlat": 47.5925473,
+    "minlon": 19.0864525,
+    "maxlat": 47.5926853,
+    "maxlon": 19.0866445
+  },
+  "geometry": [
+    { "lat": 47.5925473, "lon": 19.0864525 },
+    { "lat": 47.5926853, "lon": 19.0866445 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1432109550,
+  "bounds": {
+    "minlat": 47.5926706,
+    "minlon": 19.0855862,
+    "maxlat": 47.5937722,
+    "maxlon": 19.0863077
+  },
+  "geometry": [
+    { "lat": 47.5926706, "lon": 19.0863077 },
+    { "lat": 47.5929525, "lon": 19.0861206 },
+    { "lat": 47.5931735, "lon": 19.0860428 },
+    { "lat": 47.5933254, "lon": 19.0859031 },
+    { "lat": 47.5936076, "lon": 19.0857491 },
+    { "lat": 47.5937478, "lon": 19.0856103 },
+    { "lat": 47.5937722, "lon": 19.0855862 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "destination",
+    "source": "bing",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1432109551,
+  "bounds": {
+    "minlat": 47.5924083,
+    "minlon": 19.0862609,
+    "maxlat": 47.5925473,
+    "maxlon": 19.0864525
+  },
+  "geometry": [
+    { "lat": 47.5924083, "lon": 19.0862609 },
+    { "lat": 47.5925473, "lon": 19.0864525 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1432110013,
+  "bounds": {
+    "minlat": 47.5909294,
+    "minlon": 19.0843130,
+    "maxlat": 47.5924083,
+    "maxlon": 19.0862609
+  },
+  "geometry": [
+    { "lat": 47.5909294, "lon": 19.0843130 },
+    { "lat": 47.5912521, "lon": 19.0847478 },
+    { "lat": 47.5916964, "lon": 19.0853467 },
+    { "lat": 47.5919748, "lon": 19.0857062 },
+    { "lat": 47.5924083, "lon": 19.0862609 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "maxspeed:hgv": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093847,
+  "bounds": {
+    "minlat": 47.5950594,
+    "minlon": 19.0934462,
+    "maxlat": 47.5952191,
+    "maxlon": 19.0949414
+  },
+  "geometry": [
+    { "lat": 47.5950810, "lon": 19.0934462 },
+    { "lat": 47.5950594, "lon": 19.0936791 },
+    { "lat": 47.5950600, "lon": 19.0941927 },
+    { "lat": 47.5951187, "lon": 19.0945509 },
+    { "lat": 47.5952191, "lon": 19.0949414 }
+  ],
+  "tags": {
+    "agricultural": "no",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "secondary",
+    "lanes": "6",
+    "lanes:backward": "3",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "merge_to_right|through|through",
+    "turn:lanes:forward": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 554886888,
+  "bounds": {
+    "minlat": 47.5950810,
+    "minlon": 19.0921465,
+    "maxlat": 47.5953930,
+    "maxlon": 19.0934462
+  },
+  "geometry": [
+    { "lat": 47.5953930, "lon": 19.0921465 },
+    { "lat": 47.5952101, "lon": 19.0927074 },
+    { "lat": 47.5951566, "lon": 19.0929176 },
+    { "lat": 47.5951071, "lon": 19.0931725 },
+    { "lat": 47.5950810, "lon": 19.0934462 }
+  ],
+  "tags": {
+    "agricultural": "no",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "60",
+    "shoulder": "no",
+    "sidewalk": "separate",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "through|through",
+    "turn:lanes:forward": "through|through;slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 761780675,
+  "bounds": {
+    "minlat": 47.5919242,
+    "minlon": 19.0939218,
+    "maxlat": 47.5927665,
+    "maxlon": 19.0948056
+  },
+  "geometry": [
+    { "lat": 47.5927665, "lon": 19.0939218 },
+    { "lat": 47.5925584, "lon": 19.0945441 },
+    { "lat": 47.5924906, "lon": 19.0946943 },
+    { "lat": 47.5923748, "lon": 19.0948056 },
+    { "lat": 47.5922663, "lon": 19.0947439 },
+    { "lat": 47.5921460, "lon": 19.0946151 },
+    { "lat": 47.5920899, "lon": 19.0944864 },
+    { "lat": 47.5920610, "lon": 19.0943630 },
+    { "lat": 47.5920266, "lon": 19.0942316 },
+    { "lat": 47.5920031, "lon": 19.0941820 },
+    { "lat": 47.5919742, "lon": 19.0941752 },
+    { "lat": 47.5919633, "lon": 19.0941820 },
+    { "lat": 47.5919242, "lon": 19.0942387 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "no",
+    "smoothness": "bad",
+    "surface": "unpaved",
+    "tracktype": "grade4"
+  }
+},
+{
+  "type": "way",
+  "id": 25653113,
+  "bounds": {
+    "minlat": 47.5961018,
+    "minlon": 19.0905035,
+    "maxlat": 47.5970406,
+    "maxlon": 19.0906171
+  },
+  "geometry": [
+    { "lat": 47.5961018, "lon": 19.0905782 },
+    { "lat": 47.5963316, "lon": 19.0905223 },
+    { "lat": 47.5965660, "lon": 19.0905035 },
+    { "lat": 47.5967408, "lon": 19.0905245 },
+    { "lat": 47.5969259, "lon": 19.0905902 },
+    { "lat": 47.5970406, "lon": 19.0906171 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25653205,
+  "bounds": {
+    "minlat": 47.5961221,
+    "minlon": 19.0904027,
+    "maxlat": 47.5970406,
+    "maxlon": 19.0906171
+  },
+  "geometry": [
+    { "lat": 47.5970406, "lon": 19.0906171 },
+    { "lat": 47.5969302, "lon": 19.0905290 },
+    { "lat": 47.5967484, "lon": 19.0904475 },
+    { "lat": 47.5965891, "lon": 19.0904136 },
+    { "lat": 47.5963380, "lon": 19.0904027 },
+    { "lat": 47.5961221, "lon": 19.0904213 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt",
+    "turn:lanes": "left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 54093861,
+  "bounds": {
+    "minlat": 47.5956908,
+    "minlon": 19.0900750,
+    "maxlat": 47.5961221,
+    "maxlon": 19.0904213
+  },
+  "geometry": [
+    { "lat": 47.5961221, "lon": 19.0904213 },
+    { "lat": 47.5960082, "lon": 19.0904169 },
+    { "lat": 47.5959269, "lon": 19.0904211 },
+    { "lat": 47.5958754, "lon": 19.0904019 },
+    { "lat": 47.5958202, "lon": 19.0903618 },
+    { "lat": 47.5957725, "lon": 19.0902750 },
+    { "lat": 47.5956908, "lon": 19.0900750 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "destination": "2;Centrum",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093870,
+  "bounds": {
+    "minlat": 47.5956389,
+    "minlon": 19.0903756,
+    "maxlat": 47.5957409,
+    "maxlon": 19.0905330
+  },
+  "geometry": [
+    { "lat": 47.5956389, "lon": 19.0903756 },
+    { "lat": 47.5956935, "lon": 19.0904802 },
+    { "lat": 47.5957409, "lon": 19.0905330 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093874,
+  "bounds": {
+    "minlat": 47.5957409,
+    "minlon": 19.0904213,
+    "maxlat": 47.5961221,
+    "maxlon": 19.0905330
+  },
+  "geometry": [
+    { "lat": 47.5961221, "lon": 19.0904213 },
+    { "lat": 47.5959780, "lon": 19.0904723 },
+    { "lat": 47.5958475, "lon": 19.0905106 },
+    { "lat": 47.5957409, "lon": 19.0905330 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "destination": "Miskolc M0",
+    "highway": "secondary",
+    "lanes": "1",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 272984626,
+  "bounds": {
+    "minlat": 47.5956113,
+    "minlon": 19.0863166,
+    "maxlat": 47.5957713,
+    "maxlon": 19.0866344
+  },
+  "geometry": [
+    { "lat": 47.5956113, "lon": 19.0863166 },
+    { "lat": 47.5957713, "lon": 19.0866344 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272984629,
+  "bounds": {
+    "minlat": 47.5958206,
+    "minlon": 19.0862268,
+    "maxlat": 47.5958224,
+    "maxlon": 19.0865969
+  },
+  "geometry": [
+    { "lat": 47.5958224, "lon": 19.0862268 },
+    { "lat": 47.5958206, "lon": 19.0865969 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 395999350,
+  "bounds": {
+    "minlat": 47.5956908,
+    "minlon": 19.0900750,
+    "maxlat": 47.5957409,
+    "maxlon": 19.0905330
+  },
+  "geometry": [
+    { "lat": 47.5957409, "lon": 19.0905330 },
+    { "lat": 47.5957254, "lon": 19.0903441 },
+    { "lat": 47.5956908, "lon": 19.0900750 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 395999352,
+  "bounds": {
+    "minlat": 47.5957409,
+    "minlon": 19.0905330,
+    "maxlat": 47.5961018,
+    "maxlon": 19.0905924
+  },
+  "geometry": [
+    { "lat": 47.5957409, "lon": 19.0905330 },
+    { "lat": 47.5958076, "lon": 19.0905818 },
+    { "lat": 47.5958795, "lon": 19.0905924 },
+    { "lat": 47.5961018, "lon": 19.0905782 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 121856472,
+  "bounds": {
+    "minlat": 47.5976617,
+    "minlon": 19.0910846,
+    "maxlat": 47.5977624,
+    "maxlon": 19.0913419
+  },
+  "geometry": [
+    { "lat": 47.5977624, "lon": 19.0910846 },
+    { "lat": 47.5976868, "lon": 19.0911719 },
+    { "lat": 47.5976716, "lon": 19.0912146 },
+    { "lat": 47.5976617, "lon": 19.0912737 },
+    { "lat": 47.5976777, "lon": 19.0913419 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 121856473,
+  "bounds": {
+    "minlat": 47.5974238,
+    "minlon": 19.0908460,
+    "maxlat": 47.5976777,
+    "maxlon": 19.0913419
+  },
+  "geometry": [
+    { "lat": 47.5974238, "lon": 19.0908460 },
+    { "lat": 47.5975192, "lon": 19.0910361 },
+    { "lat": 47.5975378, "lon": 19.0910721 },
+    { "lat": 47.5976181, "lon": 19.0912268 },
+    { "lat": 47.5976250, "lon": 19.0912402 },
+    { "lat": 47.5976777, "lon": 19.0913419 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 127554089,
+  "bounds": {
+    "minlat": 47.5980719,
+    "minlon": 19.0913285,
+    "maxlat": 47.5981749,
+    "maxlon": 19.0914111
+  },
+  "geometry": [
+    { "lat": 47.5980719, "lon": 19.0913285 },
+    { "lat": 47.5981749, "lon": 19.0914111 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 127554091,
+  "bounds": {
+    "minlat": 47.5977624,
+    "minlon": 19.0910846,
+    "maxlat": 47.5980719,
+    "maxlon": 19.0913285
+  },
+  "geometry": [
+    { "lat": 47.5977624, "lon": 19.0910846 },
+    { "lat": 47.5980719, "lon": 19.0913285 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 127554092,
+  "bounds": {
+    "minlat": 47.5974238,
+    "minlon": 19.0908460,
+    "maxlat": 47.5974865,
+    "maxlon": 19.0908915
+  },
+  "geometry": [
+    { "lat": 47.5974238, "lon": 19.0908460 },
+    { "lat": 47.5974865, "lon": 19.0908915 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 127554439,
+  "bounds": {
+    "minlat": 47.5976777,
+    "minlon": 19.0913419,
+    "maxlat": 47.5979379,
+    "maxlon": 19.0916852
+  },
+  "geometry": [
+    { "lat": 47.5976777, "lon": 19.0913419 },
+    { "lat": 47.5978257, "lon": 19.0915904 },
+    { "lat": 47.5979379, "lon": 19.0916852 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 272986105,
+  "bounds": {
+    "minlat": 47.5989848,
+    "minlon": 19.0907610,
+    "maxlat": 47.5995118,
+    "maxlon": 19.0921893
+  },
+  "geometry": [
+    { "lat": 47.5992755, "lon": 19.0921893 },
+    { "lat": 47.5992851, "lon": 19.0920779 },
+    { "lat": 47.5992811, "lon": 19.0919857 },
+    { "lat": 47.5992369, "lon": 19.0918687 },
+    { "lat": 47.5992166, "lon": 19.0918527 },
+    { "lat": 47.5990122, "lon": 19.0916915 },
+    { "lat": 47.5989848, "lon": 19.0916153 },
+    { "lat": 47.5989895, "lon": 19.0914203 },
+    { "lat": 47.5991879, "lon": 19.0908550 },
+    { "lat": 47.5992632, "lon": 19.0907758 },
+    { "lat": 47.5993325, "lon": 19.0907610 },
+    { "lat": 47.5994652, "lon": 19.0908213 },
+    { "lat": 47.5995106, "lon": 19.0908869 },
+    { "lat": 47.5995118, "lon": 19.0909879 },
+    { "lat": 47.5993856, "lon": 19.0913577 },
+    { "lat": 47.5992166, "lon": 19.0918527 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 272986108,
+  "bounds": {
+    "minlat": 47.5991937,
+    "minlon": 19.0921893,
+    "maxlat": 47.5992755,
+    "maxlon": 19.0923879
+  },
+  "geometry": [
+    { "lat": 47.5991937, "lon": 19.0923879 },
+    { "lat": 47.5992755, "lon": 19.0921893 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 272986112,
+  "bounds": {
+    "minlat": 47.5992851,
+    "minlon": 19.0920779,
+    "maxlat": 47.6000384,
+    "maxlon": 19.0922686
+  },
+  "geometry": [
+    { "lat": 47.5992851, "lon": 19.0920779 },
+    { "lat": 47.5996859, "lon": 19.0921195 },
+    { "lat": 47.6000384, "lon": 19.0922686 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 272986115,
+  "bounds": {
+    "minlat": 47.6000384,
+    "minlon": 19.0915338,
+    "maxlat": 47.6004621,
+    "maxlon": 19.0922686
+  },
+  "geometry": [
+    { "lat": 47.6004621, "lon": 19.0915338 },
+    { "lat": 47.6003188, "lon": 19.0919709 },
+    { "lat": 47.6000384, "lon": 19.0922686 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272986116,
+  "bounds": {
+    "minlat": 47.6000368,
+    "minlon": 19.0913301,
+    "maxlat": 47.6001594,
+    "maxlon": 19.0915829
+  },
+  "geometry": [
+    { "lat": 47.6001594, "lon": 19.0913301 },
+    { "lat": 47.6001021, "lon": 19.0913632 },
+    { "lat": 47.6000368, "lon": 19.0915829 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272986117,
+  "bounds": {
+    "minlat": 47.6008153,
+    "minlon": 19.0911923,
+    "maxlat": 47.6008757,
+    "maxlon": 19.0914791
+  },
+  "geometry": [
+    { "lat": 47.6008742, "lon": 19.0911923 },
+    { "lat": 47.6008757, "lon": 19.0912472 },
+    { "lat": 47.6008153, "lon": 19.0914791 }
+  ],
+  "tags": {
+    "access": "permit",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272986119,
+  "bounds": {
+    "minlat": 47.6001164,
+    "minlon": 19.0909142,
+    "maxlat": 47.6007511,
+    "maxlon": 19.0917283
+  },
+  "geometry": [
+    { "lat": 47.6007511, "lon": 19.0917283 },
+    { "lat": 47.6004621, "lon": 19.0915338 },
+    { "lat": 47.6001594, "lon": 19.0913301 },
+    { "lat": 47.6001164, "lon": 19.0909142 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272986122,
+  "bounds": {
+    "minlat": 47.5993856,
+    "minlon": 19.0908869,
+    "maxlat": 47.5995596,
+    "maxlon": 19.0913577
+  },
+  "geometry": [
+    { "lat": 47.5993856, "lon": 19.0913577 },
+    { "lat": 47.5994891, "lon": 19.0912715 },
+    { "lat": 47.5995524, "lon": 19.0911013 },
+    { "lat": 47.5995596, "lon": 19.0909720 },
+    { "lat": 47.5995106, "lon": 19.0908869 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 272986125,
+  "bounds": {
+    "minlat": 47.6007075,
+    "minlon": 19.0914791,
+    "maxlat": 47.6008153,
+    "maxlon": 19.0922162
+  },
+  "geometry": [
+    { "lat": 47.6008153, "lon": 19.0914791 },
+    { "lat": 47.6007511, "lon": 19.0917283 },
+    { "lat": 47.6007283, "lon": 19.0918169 },
+    { "lat": 47.6007490, "lon": 19.0918736 },
+    { "lat": 47.6007075, "lon": 19.0920248 },
+    { "lat": 47.6007649, "lon": 19.0921146 },
+    { "lat": 47.6007346, "lon": 19.0922162 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272987439,
+  "bounds": {
+    "minlat": 47.5990111,
+    "minlon": 19.0938658,
+    "maxlat": 47.6003663,
+    "maxlon": 19.0963955
+  },
+  "geometry": [
+    { "lat": 47.5995404, "lon": 19.0938658 },
+    { "lat": 47.5995405, "lon": 19.0939716 },
+    { "lat": 47.5995722, "lon": 19.0941107 },
+    { "lat": 47.5996146, "lon": 19.0941855 },
+    { "lat": 47.6000248, "lon": 19.0945526 },
+    { "lat": 47.6003663, "lon": 19.0956065 },
+    { "lat": 47.6002649, "lon": 19.0958613 },
+    { "lat": 47.6001173, "lon": 19.0962325 },
+    { "lat": 47.6000844, "lon": 19.0963151 },
+    { "lat": 47.5999838, "lon": 19.0963818 },
+    { "lat": 47.5997972, "lon": 19.0963955 },
+    { "lat": 47.5995908, "lon": 19.0962954 },
+    { "lat": 47.5990111, "lon": 19.0957420 },
+    { "lat": 47.6002649, "lon": 19.0958613 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272987440,
+  "bounds": {
+    "minlat": 47.5977259,
+    "minlon": 19.0930866,
+    "maxlat": 47.5995933,
+    "maxlon": 19.0951003
+  },
+  "geometry": [
+    { "lat": 47.5995933, "lon": 19.0937411 },
+    { "lat": 47.5995404, "lon": 19.0938658 },
+    { "lat": 47.5994769, "lon": 19.0939188 },
+    { "lat": 47.5994121, "lon": 19.0939227 },
+    { "lat": 47.5993432, "lon": 19.0939204 },
+    { "lat": 47.5991156, "lon": 19.0937166 },
+    { "lat": 47.5990428, "lon": 19.0936931 },
+    { "lat": 47.5989594, "lon": 19.0937460 },
+    { "lat": 47.5987702, "lon": 19.0942269 },
+    { "lat": 47.5987053, "lon": 19.0942524 },
+    { "lat": 47.5986630, "lon": 19.0943584 },
+    { "lat": 47.5986603, "lon": 19.0944585 },
+    { "lat": 47.5984261, "lon": 19.0950375 },
+    { "lat": 47.5983665, "lon": 19.0951003 },
+    { "lat": 47.5977511, "lon": 19.0944860 },
+    { "lat": 47.5977259, "lon": 19.0943957 },
+    { "lat": 47.5982315, "lon": 19.0931906 },
+    { "lat": 47.5983056, "lon": 19.0931101 },
+    { "lat": 47.5984009, "lon": 19.0930866 },
+    { "lat": 47.5985703, "lon": 19.0932083 },
+    { "lat": 47.5991156, "lon": 19.0937166 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272987442,
+  "bounds": {
+    "minlat": 47.5984261,
+    "minlon": 19.0941855,
+    "maxlat": 47.5996146,
+    "maxlon": 19.0957420
+  },
+  "geometry": [
+    { "lat": 47.5984261, "lon": 19.0950375 },
+    { "lat": 47.5984393, "lon": 19.0951512 },
+    { "lat": 47.5985055, "lon": 19.0952690 },
+    { "lat": 47.5986272, "lon": 19.0953828 },
+    { "lat": 47.5990111, "lon": 19.0957420 },
+    { "lat": 47.5996146, "lon": 19.0941855 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272987445,
+  "bounds": {
+    "minlat": 47.5969707,
+    "minlon": 19.0920562,
+    "maxlat": 47.5978069,
+    "maxlon": 19.0945037
+  },
+  "geometry": [
+    { "lat": 47.5977768, "lon": 19.0920562 },
+    { "lat": 47.5973658, "lon": 19.0929925 },
+    { "lat": 47.5969707, "lon": 19.0939363 },
+    { "lat": 47.5970029, "lon": 19.0941894 },
+    { "lat": 47.5972586, "lon": 19.0944248 },
+    { "lat": 47.5973443, "lon": 19.0945037 },
+    { "lat": 47.5978069, "lon": 19.0933986 },
+    { "lat": 47.5973658, "lon": 19.0929925 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 272987618,
+  "bounds": {
+    "minlat": 47.5993432,
+    "minlon": 19.0939204,
+    "maxlat": 47.5995722,
+    "maxlon": 19.0941107
+  },
+  "geometry": [
+    { "lat": 47.5993432, "lon": 19.0939204 },
+    { "lat": 47.5994115, "lon": 19.0939772 },
+    { "lat": 47.5995722, "lon": 19.0941107 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 272987620,
+  "bounds": {
+    "minlat": 47.5986272,
+    "minlon": 19.0939188,
+    "maxlat": 47.5994769,
+    "maxlon": 19.0953828
+  },
+  "geometry": [
+    { "lat": 47.5994769, "lon": 19.0939188 },
+    { "lat": 47.5994115, "lon": 19.0939772 },
+    { "lat": 47.5993197, "lon": 19.0939984 },
+    { "lat": 47.5992199, "lon": 19.0940925 },
+    { "lat": 47.5991268, "lon": 19.0942325 },
+    { "lat": 47.5986272, "lon": 19.0953828 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 833545954,
+  "bounds": {
+    "minlat": 47.6004880,
+    "minlon": 19.0938118,
+    "maxlat": 47.6008045,
+    "maxlon": 19.0940639
+  },
+  "geometry": [
+    { "lat": 47.6008045, "lon": 19.0940639 },
+    { "lat": 47.6004880, "lon": 19.0938118 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545968,
+  "bounds": {
+    "minlat": 47.6010689,
+    "minlon": 19.0936375,
+    "maxlat": 47.6011499,
+    "maxlon": 19.0941158
+  },
+  "geometry": [
+    { "lat": 47.6010689, "lon": 19.0941158 },
+    { "lat": 47.6011275, "lon": 19.0939567 },
+    { "lat": 47.6011499, "lon": 19.0938453 },
+    { "lat": 47.6011246, "lon": 19.0937380 },
+    { "lat": 47.6011336, "lon": 19.0936375 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "surface": "grass_paver"
+  }
+},
+{
+  "type": "way",
+  "id": 833545972,
+  "bounds": {
+    "minlat": 47.5996289,
+    "minlon": 19.0926504,
+    "maxlat": 47.6007574,
+    "maxlon": 19.0937018
+  },
+  "geometry": [
+    { "lat": 47.5996289, "lon": 19.0926504 },
+    { "lat": 47.6007574, "lon": 19.0937018 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545974,
+  "bounds": {
+    "minlat": 47.5997970,
+    "minlon": 19.0932808,
+    "maxlat": 47.6002402,
+    "maxlon": 19.0936213
+  },
+  "geometry": [
+    { "lat": 47.5997970, "lon": 19.0934470 },
+    { "lat": 47.5998658, "lon": 19.0932808 },
+    { "lat": 47.6002402, "lon": 19.0936213 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545975,
+  "bounds": {
+    "minlat": 47.5994023,
+    "minlon": 19.0928616,
+    "maxlat": 47.5997735,
+    "maxlon": 19.0933981
+  },
+  "geometry": [
+    { "lat": 47.5994023, "lon": 19.0928616 },
+    { "lat": 47.5997735, "lon": 19.0931962 },
+    { "lat": 47.5996908, "lon": 19.0933981 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545976,
+  "bounds": {
+    "minlat": 47.5987263,
+    "minlon": 19.0921918,
+    "maxlat": 47.5992165,
+    "maxlon": 19.0926558
+  },
+  "geometry": [
+    { "lat": 47.5987263, "lon": 19.0921918 },
+    { "lat": 47.5992165, "lon": 19.0926558 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 902706961,
+  "bounds": {
+    "minlat": 47.5956384,
+    "minlon": 19.0906993,
+    "maxlat": 47.5956492,
+    "maxlon": 19.0910022
+  },
+  "geometry": [
+    { "lat": 47.5956492, "lon": 19.0906993 },
+    { "lat": 47.5956384, "lon": 19.0910022 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 902975357,
+  "bounds": {
+    "minlat": 47.5974865,
+    "minlon": 19.0908915,
+    "maxlat": 47.5977624,
+    "maxlon": 19.0910846
+  },
+  "geometry": [
+    { "lat": 47.5974865, "lon": 19.0908915 },
+    { "lat": 47.5977624, "lon": 19.0910846 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 902975358,
+  "bounds": {
+    "minlat": 47.5979379,
+    "minlon": 19.0913285,
+    "maxlat": 47.5980719,
+    "maxlon": 19.0916852
+  },
+  "geometry": [
+    { "lat": 47.5979379, "lon": 19.0916852 },
+    { "lat": 47.5980274, "lon": 19.0914528 },
+    { "lat": 47.5980719, "lon": 19.0913285 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 957434253,
+  "bounds": {
+    "minlat": 47.6007635,
+    "minlon": 19.0936093,
+    "maxlat": 47.6011336,
+    "maxlon": 19.0938798
+  },
+  "geometry": [
+    { "lat": 47.6011336, "lon": 19.0936375 },
+    { "lat": 47.6010351, "lon": 19.0936697 },
+    { "lat": 47.6009519, "lon": 19.0936348 },
+    { "lat": 47.6008931, "lon": 19.0936093 },
+    { "lat": 47.6008669, "lon": 19.0936361 },
+    { "lat": 47.6008174, "lon": 19.0937169 },
+    { "lat": 47.6007960, "lon": 19.0937731 },
+    { "lat": 47.6007890, "lon": 19.0937914 },
+    { "lat": 47.6007635, "lon": 19.0938798 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "surface": "grass_paver"
+  }
+},
+{
+  "type": "way",
+  "id": 996636172,
+  "bounds": {
+    "minlat": 47.5977768,
+    "minlon": 19.0916852,
+    "maxlat": 47.5979379,
+    "maxlon": 19.0920562
+  },
+  "geometry": [
+    { "lat": 47.5979379, "lon": 19.0916852 },
+    { "lat": 47.5978983, "lon": 19.0917806 },
+    { "lat": 47.5978280, "lon": 19.0919502 },
+    { "lat": 47.5977768, "lon": 19.0920562 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 996636173,
+  "bounds": {
+    "minlat": 47.5995933,
+    "minlon": 19.0930623,
+    "maxlat": 47.5998823,
+    "maxlon": 19.0937411
+  },
+  "geometry": [
+    { "lat": 47.5998823, "lon": 19.0930623 },
+    { "lat": 47.5998468, "lon": 19.0931443 },
+    { "lat": 47.5998247, "lon": 19.0931964 },
+    { "lat": 47.5997358, "lon": 19.0934057 },
+    { "lat": 47.5997007, "lon": 19.0934883 },
+    { "lat": 47.5995933, "lon": 19.0937411 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 996636186,
+  "bounds": {
+    "minlat": 47.6011336,
+    "minlon": 19.0933880,
+    "maxlat": 47.6013877,
+    "maxlon": 19.0936375
+  },
+  "geometry": [
+    { "lat": 47.6013877, "lon": 19.0933880 },
+    { "lat": 47.6013000, "lon": 19.0935168 },
+    { "lat": 47.6012371, "lon": 19.0935624 },
+    { "lat": 47.6011336, "lon": 19.0936375 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "smoothness": "intermediate",
+    "surface": "grass_paver"
+  }
+},
+{
+  "type": "way",
+  "id": 54093857,
+  "bounds": {
+    "minlat": 47.5970406,
+    "minlon": 19.0906171,
+    "maxlat": 47.5974238,
+    "maxlon": 19.0908460
+  },
+  "geometry": [
+    { "lat": 47.5970406, "lon": 19.0906171 },
+    { "lat": 47.5974238, "lon": 19.0908460 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "sidewalk": "no",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093875,
+  "bounds": {
+    "minlat": 47.5956389,
+    "minlon": 19.0903756,
+    "maxlat": 47.5956492,
+    "maxlon": 19.0906993
+  },
+  "geometry": [
+    { "lat": 47.5956389, "lon": 19.0903756 },
+    { "lat": 47.5956467, "lon": 19.0905373 },
+    { "lat": 47.5956492, "lon": 19.0906993 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 54093876,
+  "bounds": {
+    "minlat": 47.5957459,
+    "minlon": 19.0905782,
+    "maxlat": 47.5961018,
+    "maxlon": 19.0910318
+  },
+  "geometry": [
+    { "lat": 47.5957459, "lon": 19.0910318 },
+    { "lat": 47.5958177, "lon": 19.0907726 },
+    { "lat": 47.5958417, "lon": 19.0907362 },
+    { "lat": 47.5958805, "lon": 19.0906918 },
+    { "lat": 47.5959487, "lon": 19.0906320 },
+    { "lat": 47.5961018, "lon": 19.0905782 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "1",
+    "lit": "yes",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 395999351,
+  "bounds": {
+    "minlat": 47.5956492,
+    "minlon": 19.0905330,
+    "maxlat": 47.5957409,
+    "maxlon": 19.0906993
+  },
+  "geometry": [
+    { "lat": 47.5957409, "lon": 19.0905330 },
+    { "lat": 47.5956957, "lon": 19.0905997 },
+    { "lat": 47.5956492, "lon": 19.0906993 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "1",
+    "oneway": "yes",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 610280439,
+  "bounds": {
+    "minlat": 47.5981749,
+    "minlon": 19.0914111,
+    "maxlat": 47.6064809,
+    "maxlon": 19.0979777
+  },
+  "geometry": [
+    { "lat": 47.5981749, "lon": 19.0914111 },
+    { "lat": 47.5983339, "lon": 19.0915472 },
+    { "lat": 47.5987668, "lon": 19.0919599 },
+    { "lat": 47.5991937, "lon": 19.0923879 },
+    { "lat": 47.5998823, "lon": 19.0930623 },
+    { "lat": 47.5999480, "lon": 19.0931229 },
+    { "lat": 47.6004842, "lon": 19.0936341 },
+    { "lat": 47.6006237, "lon": 19.0937596 },
+    { "lat": 47.6007635, "lon": 19.0938798 },
+    { "lat": 47.6010689, "lon": 19.0941158 },
+    { "lat": 47.6012092, "lon": 19.0942083 },
+    { "lat": 47.6015729, "lon": 19.0944414 },
+    { "lat": 47.6016690, "lon": 19.0944975 },
+    { "lat": 47.6021847, "lon": 19.0947525 },
+    { "lat": 47.6028871, "lon": 19.0950481 },
+    { "lat": 47.6031859, "lon": 19.0951903 },
+    { "lat": 47.6035559, "lon": 19.0953926 },
+    { "lat": 47.6039452, "lon": 19.0956649 },
+    { "lat": 47.6041643, "lon": 19.0958323 },
+    { "lat": 47.6043446, "lon": 19.0959791 },
+    { "lat": 47.6048263, "lon": 19.0964181 },
+    { "lat": 47.6053577, "lon": 19.0969154 },
+    { "lat": 47.6054619, "lon": 19.0970140 },
+    { "lat": 47.6058797, "lon": 19.0974310 },
+    { "lat": 47.6064809, "lon": 19.0979777 }
+  ],
+  "tags": {
+    "alt_name:de": "Waitzener Gasse",
+    "bicycle": "no",
+    "cycleway:both": "separate",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxheight": "default",
+    "maxspeed": "60",
+    "name": "Váci út",
+    "name:de": "Waiznergasse",
+    "priority_road": "yes",
+    "ref": "2",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 833545955,
+  "bounds": {
+    "minlat": 47.6027125,
+    "minlon": 19.0904537,
+    "maxlat": 47.6031067,
+    "maxlon": 19.0907353
+  },
+  "geometry": [
+    { "lat": 47.6027125, "lon": 19.0904537 },
+    { "lat": 47.6028933, "lon": 19.0906763 },
+    { "lat": 47.6030742, "lon": 19.0907353 },
+    { "lat": 47.6031067, "lon": 19.0907112 },
+    { "lat": 47.6030416, "lon": 19.0904859 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545957,
+  "bounds": {
+    "minlat": 47.6023187,
+    "minlon": 19.0903893,
+    "maxlat": 47.6026853,
+    "maxlon": 19.0912365
+  },
+  "geometry": [
+    { "lat": 47.6026853, "lon": 19.0903893 },
+    { "lat": 47.6023187, "lon": 19.0912365 }
+  ],
+  "tags": {
+    "access": "private",
+    "bridge": "yes",
+    "highway": "service",
+    "layer": "1",
+    "smoothness": "intermediate",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 833545969,
+  "bounds": {
+    "minlat": 47.6013877,
+    "minlon": 19.0912365,
+    "maxlat": 47.6023187,
+    "maxlon": 19.0933880
+  },
+  "geometry": [
+    { "lat": 47.6023187, "lon": 19.0912365 },
+    { "lat": 47.6013877, "lon": 19.0933880 }
+  ],
+  "tags": {
+    "access": "private",
+    "bridge": "yes",
+    "highway": "service",
+    "layer": "1",
+    "smoothness": "intermediate",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 833545956,
+  "bounds": {
+    "minlat": 47.6024792,
+    "minlon": 19.0899521,
+    "maxlat": 47.6026510,
+    "maxlon": 19.0903705
+  },
+  "geometry": [
+    { "lat": 47.6024792, "lon": 19.0899521 },
+    { "lat": 47.6024900, "lon": 19.0901318 },
+    { "lat": 47.6025154, "lon": 19.0902016 },
+    { "lat": 47.6026510, "lon": 19.0903705 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 833545958,
+  "bounds": {
+    "minlat": 47.6026853,
+    "minlon": 19.0903223,
+    "maxlat": 47.6027143,
+    "maxlon": 19.0903893
+  },
+  "geometry": [
+    { "lat": 47.6027143, "lon": 19.0903223 },
+    { "lat": 47.6026853, "lon": 19.0903893 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "smoothness": "intermediate",
+    "surface": "paving_stones"
+  }
+}
+
+  ]
+}
