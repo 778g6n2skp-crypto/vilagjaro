@@ -17,9 +17,11 @@ jobs:
           mkdir -p /tmp/osm
           # a meglévő (sikeres) kivonatok megmaradnak, csak a hiányzó vagy hibás tölthető le újra
           git fetch -q origin osmadat && git archive FETCH_HEAD osm | tar -x -C /tmp && ls /tmp/osm || true
-          grep -v '^#' data/osm-keres.txt | grep -v '^\s*$' | while read n la lo r; do
+          sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq osmium-tool >/dev/null
+          grep -v '^#' data/osm-keres.txt | grep -v '^\s*$' | while read n la lo r gf; do
             r=${r:-0.045}
             if [ -s /tmp/osm/$n.osm.gz ] && [ $(stat -c%s /tmp/osm/$n.osm.gz) -gt 5000 ]; then echo "$n megvan"; continue; fi
+            if [ -s /tmp/osm/$n.osm.pbf ]; then echo "$n megvan (pbf)"; continue; fi
             rm -f /tmp/osm/$n.osm.gz
             s=$(python3 -c "print(round($la-$r,5))"); w=$(python3 -c "print(round($lo-$r*1.4,5))"); nn=$(python3 -c "print(round($la+$r,5))"); e=$(python3 -c "print(round($lo+$r*1.4,5))")
             q="[out:xml][timeout:600];(way[highway]($s,$w,$nn,$e);way[railway~\"^(tram|rail|light_rail|subway|narrow_gauge)$\"]($s,$w,$nn,$e);way[man_made=bridge]($s,$w,$nn,$e););(._;>;);out meta;"
@@ -27,6 +29,15 @@ jobs:
               if curl -sS -m 900 --data-urlencode "data=$q" -o /tmp/osm/$n.osm "$srv" && grep -q '<way' /tmp/osm/$n.osm; then echo "$n ok ($srv) $(du -h /tmp/osm/$n.osm | cut -f1)"; break; fi
               echo "$n: $srv nem sikerült: $(head -c 300 /tmp/osm/$n.osm | tr '\n' ' ')"; sleep 60
             done
+            if ! grep -q '<way' /tmp/osm/$n.osm 2>/dev/null && [ -n "$gf" ]; then
+              # tartalék: Geofabrik régiókivonat + osmium kivágás (ugyanazok a címkék, csomópont-azonosítókkal)
+              rm -f /tmp/osm/$n.osm
+              curl -sS -L -m 1800 -o /tmp/reg.pbf "https://download.geofabrik.de/$gf-latest.osm.pbf" && \
+              osmium extract -b $w,$s,$e,$nn /tmp/reg.pbf -o /tmp/cut.pbf --overwrite && \
+              osmium tags-filter /tmp/cut.pbf w/highway w/railway=tram,rail,light_rail,subway,narrow_gauge w/man_made=bridge -o /tmp/osm/$n.osm.pbf --overwrite && \
+              echo "$n ok (Geofabrik $gf) $(du -h /tmp/osm/$n.osm.pbf | cut -f1)"
+              rm -f /tmp/reg.pbf /tmp/cut.pbf; continue
+            fi
             gzip -9 -f /tmp/osm/$n.osm || true
             sleep 30
           done
@@ -35,4 +46,4 @@ jobs:
         run: |
           git config user.name vj-bot; git config user.email vj-bot@users.noreply.github.com
           git fetch origin osmadat || true
-          git checkout --orphan osmadat-uj && git rm -rfq . && mkdir -p osm && cp /tmp/osm/*.osm.gz osm/ && git add osm && git commit -qm "OSM-kivonat a tesztterületekre ($(date -u +%F))" && git push -q -f origin osmadat-uj:osmadat
+          git checkout --orphan osmadat-uj && git rm -rfq . && mkdir -p osm && cp /tmp/osm/*.osm.gz /tmp/osm/*.osm.pbf osm/ 2>/dev/null; && git add osm && git commit -qm "OSM-kivonat a tesztterületekre ($(date -u +%F))" && git push -q -f origin osmadat-uj:osmadat
