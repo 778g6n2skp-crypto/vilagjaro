@@ -1,0 +1,5358 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T22:45:44Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass2"},
+  "elements": [
+
+{
+  "type": "node",
+  "id": 10691667282,
+  "lat": 47.4463385,
+  "lon": 19.0725419,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667283,
+  "lat": 47.4462152,
+  "lon": 19.0750203,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667287,
+  "lat": 47.4480926,
+  "lon": 19.0770534,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667288,
+  "lat": 47.4496089,
+  "lon": 19.0772411,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667286,
+  "lat": 47.4478187,
+  "lon": 19.0798885,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667289,
+  "lat": 47.4504143,
+  "lon": 19.0819404,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691669131,
+  "lat": 47.4508931,
+  "lon": 19.0815353,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691669132,
+  "lat": 47.4505231,
+  "lon": 19.0815313,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691669133,
+  "lat": 47.4503743,
+  "lon": 19.0810686,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691511900,
+  "lat": 47.4555924,
+  "lon": 19.0735531,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667231,
+  "lat": 47.4574259,
+  "lon": 19.0756533,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667234,
+  "lat": 47.4576671,
+  "lon": 19.0728262,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10691667261,
+  "lat": 47.4577922,
+  "lon": 19.0722911,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 1604235492,
+  "lat": 47.4538079,
+  "lon": 19.0776234,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9077633846,
+  "lat": 47.4558499,
+  "lon": 19.0827960,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9077633847,
+  "lat": 47.4561002,
+  "lon": 19.0821093,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9077633848,
+  "lat": 47.4551081,
+  "lon": 19.0838447,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 244932661,
+  "lat": 47.4511227,
+  "lon": 19.0888121,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 2331715694,
+  "lat": 47.4512327,
+  "lon": 19.0889015,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 2331715699,
+  "lat": 47.4548770,
+  "lon": 19.0868019,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298443,
+  "lat": 47.4558425,
+  "lon": 19.0864956,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298444,
+  "lat": 47.4558698,
+  "lon": 19.0860264,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298445,
+  "lat": 47.4556787,
+  "lon": 19.0863714,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298447,
+  "lat": 47.4548238,
+  "lon": 19.0871891,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298448,
+  "lat": 47.4547312,
+  "lon": 19.0868408,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 8516298449,
+  "lat": 47.4546600,
+  "lon": 19.0870451,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 9077633849,
+  "lat": 47.4542176,
+  "lon": 19.0842497,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 9077633850,
+  "lat": 47.4532382,
+  "lon": 19.0848827,
+  "tags": {
+    "denotation": "urban",
+    "leaf_cycle": "deciduous",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 84681220,
+  "lat": 47.4541511,
+  "lon": 19.0909091,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "way",
+  "id": 1590002390,
+  "bounds": {
+    "minlat": 47.4439084,
+    "minlon": 19.0750355,
+    "maxlat": 47.4439226,
+    "maxlon": 19.0756935
+  },
+  "geometry": [
+    { "lat": 47.4439084, "lon": 19.0750355 },
+    { "lat": 47.4439226, "lon": 19.0756935 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+},
+{
+  "type": "way",
+  "id": 985049811,
+  "bounds": {
+    "minlat": 47.4421700,
+    "minlon": 19.0817311,
+    "maxlat": 47.4434307,
+    "maxlon": 19.0830282
+  },
+  "geometry": [
+    { "lat": 47.4434289, "lon": 19.0829623 },
+    { "lat": 47.4434300, "lon": 19.0822669 },
+    { "lat": 47.4434307, "lon": 19.0818170 },
+    { "lat": 47.4434252, "lon": 19.0817715 },
+    { "lat": 47.4434020, "lon": 19.0817424 },
+    { "lat": 47.4433745, "lon": 19.0817392 },
+    { "lat": 47.4423586, "lon": 19.0817311 },
+    { "lat": 47.4422080, "lon": 19.0817311 },
+    { "lat": 47.4421845, "lon": 19.0817419 },
+    { "lat": 47.4421700, "lon": 19.0817821 },
+    { "lat": 47.4421702, "lon": 19.0830282 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 985049812,
+  "bounds": {
+    "minlat": 47.4419903,
+    "minlon": 19.0829623,
+    "maxlat": 47.4435945,
+    "maxlon": 19.0839945
+  },
+  "geometry": [
+    { "lat": 47.4419903, "lon": 19.0830344 },
+    { "lat": 47.4421702, "lon": 19.0830282 },
+    { "lat": 47.4422476, "lon": 19.0830032 },
+    { "lat": 47.4423600, "lon": 19.0829995 },
+    { "lat": 47.4425294, "lon": 19.0829959 },
+    { "lat": 47.4434289, "lon": 19.0829623 },
+    { "lat": 47.4434618, "lon": 19.0829664 },
+    { "lat": 47.4434839, "lon": 19.0829756 },
+    { "lat": 47.4435192, "lon": 19.0830048 },
+    { "lat": 47.4435465, "lon": 19.0830410 },
+    { "lat": 47.4435697, "lon": 19.0830817 },
+    { "lat": 47.4435840, "lon": 19.0831297 },
+    { "lat": 47.4435922, "lon": 19.0831899 },
+    { "lat": 47.4435945, "lon": 19.0837580 },
+    { "lat": 47.4435881, "lon": 19.0838227 },
+    { "lat": 47.4435742, "lon": 19.0838815 },
+    { "lat": 47.4435586, "lon": 19.0839191 },
+    { "lat": 47.4435336, "lon": 19.0839486 },
+    { "lat": 47.4434961, "lon": 19.0839751 },
+    { "lat": 47.4434607, "lon": 19.0839849 },
+    { "lat": 47.4425361, "lon": 19.0839859 },
+    { "lat": 47.4420838, "lon": 19.0839945 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1570331308,
+  "bounds": {
+    "minlat": 47.4423576,
+    "minlon": 19.0822576,
+    "maxlat": 47.4434300,
+    "maxlon": 19.0822669
+  },
+  "geometry": [
+    { "lat": 47.4423576, "lon": 19.0822576 },
+    { "lat": 47.4434300, "lon": 19.0822669 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1590465799,
+  "bounds": {
+    "minlat": 47.4423537,
+    "minlon": 19.0801548,
+    "maxlat": 47.4435162,
+    "maxlon": 19.0811647
+  },
+  "geometry": [
+    { "lat": 47.4423537, "lon": 19.0801687 },
+    { "lat": 47.4425312, "lon": 19.0801671 },
+    { "lat": 47.4434320, "lon": 19.0801548 },
+    { "lat": 47.4434558, "lon": 19.0801680 },
+    { "lat": 47.4434803, "lon": 19.0801992 },
+    { "lat": 47.4434994, "lon": 19.0802458 },
+    { "lat": 47.4435100, "lon": 19.0803268 },
+    { "lat": 47.4435141, "lon": 19.0804304 },
+    { "lat": 47.4435162, "lon": 19.0807544 },
+    { "lat": 47.4435110, "lon": 19.0808651 },
+    { "lat": 47.4434989, "lon": 19.0809734 },
+    { "lat": 47.4434815, "lon": 19.0810303 },
+    { "lat": 47.4434576, "lon": 19.0810755 },
+    { "lat": 47.4434318, "lon": 19.0811073 },
+    { "lat": 47.4433971, "lon": 19.0811338 },
+    { "lat": 47.4433621, "lon": 19.0811475 },
+    { "lat": 47.4433270, "lon": 19.0811542 },
+    { "lat": 47.4425273, "lon": 19.0811647 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 846655240,
+  "bounds": {
+    "minlat": 47.4436492,
+    "minlon": 19.0720374,
+    "maxlat": 47.4449988,
+    "maxlon": 19.0750682
+  },
+  "geometry": [
+    { "lat": 47.4448571, "lon": 19.0720374 },
+    { "lat": 47.4448611, "lon": 19.0720922 },
+    { "lat": 47.4449656, "lon": 19.0733535 },
+    { "lat": 47.4449988, "lon": 19.0738111 },
+    { "lat": 47.4449936, "lon": 19.0738659 },
+    { "lat": 47.4449792, "lon": 19.0738927 },
+    { "lat": 47.4449364, "lon": 19.0739326 },
+    { "lat": 47.4448302, "lon": 19.0740067 },
+    { "lat": 47.4448299, "lon": 19.0749454 },
+    { "lat": 47.4447863, "lon": 19.0750173 },
+    { "lat": 47.4439084, "lon": 19.0750355 },
+    { "lat": 47.4437645, "lon": 19.0750307 },
+    { "lat": 47.4436492, "lon": 19.0750682 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "unpaved"
+  }
+},
+{
+  "type": "way",
+  "id": 232514249,
+  "bounds": {
+    "minlat": 47.4458180,
+    "minlon": 19.0751694,
+    "maxlat": 47.4465275,
+    "maxlon": 19.0765021
+  },
+  "geometry": [
+    { "lat": 47.4465134, "lon": 19.0751694 },
+    { "lat": 47.4463909, "lon": 19.0751870 },
+    { "lat": 47.4463034, "lon": 19.0752000 },
+    { "lat": 47.4458180, "lon": 19.0752561 },
+    { "lat": 47.4458391, "lon": 19.0756657 },
+    { "lat": 47.4458772, "lon": 19.0765021 },
+    { "lat": 47.4465275, "lon": 19.0764087 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 232514258,
+  "bounds": {
+    "minlat": 47.4463084,
+    "minlon": 19.0718147,
+    "maxlat": 47.4466308,
+    "maxlon": 19.0773779
+  },
+  "geometry": [
+    { "lat": 47.4463084, "lon": 19.0718147 },
+    { "lat": 47.4463151, "lon": 19.0719422 },
+    { "lat": 47.4463170, "lon": 19.0719818 },
+    { "lat": 47.4463329, "lon": 19.0721353 },
+    { "lat": 47.4463503, "lon": 19.0722200 },
+    { "lat": 47.4464111, "lon": 19.0724507 },
+    { "lat": 47.4464269, "lon": 19.0725612 },
+    { "lat": 47.4465562, "lon": 19.0751619 },
+    { "lat": 47.4466058, "lon": 19.0763992 },
+    { "lat": 47.4466308, "lon": 19.0770450 },
+    { "lat": 47.4466300, "lon": 19.0773779 }
+  ],
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "1",
+    "maxspeed": "50",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 500388173,
+  "bounds": {
+    "minlat": 47.4456937,
+    "minlon": 19.0770543,
+    "maxlat": 47.4465836,
+    "maxlon": 19.0771941
+  },
+  "geometry": [
+    { "lat": 47.4465836, "lon": 19.0770543 },
+    { "lat": 47.4456937, "lon": 19.0771941 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 526292494,
+  "bounds": {
+    "minlat": 47.4458045,
+    "minlon": 19.0747241,
+    "maxlat": 47.4462742,
+    "maxlon": 19.0747909
+  },
+  "geometry": [
+    { "lat": 47.4462742, "lon": 19.0747241 },
+    { "lat": 47.4458841, "lon": 19.0747909 },
+    { "lat": 47.4458045, "lon": 19.0747774 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 526292495,
+  "bounds": {
+    "minlat": 47.4456790,
+    "minlon": 19.0734284,
+    "maxlat": 47.4458570,
+    "maxlon": 19.0747774
+  },
+  "geometry": [
+    { "lat": 47.4458045, "lon": 19.0747774 },
+    { "lat": 47.4457490, "lon": 19.0747011 },
+    { "lat": 47.4457082, "lon": 19.0745817 },
+    { "lat": 47.4456790, "lon": 19.0741953 },
+    { "lat": 47.4457771, "lon": 19.0736430 },
+    { "lat": 47.4458570, "lon": 19.0734284 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 526292496,
+  "bounds": {
+    "minlat": 47.4456790,
+    "minlon": 19.0741351,
+    "maxlat": 47.4463034,
+    "maxlon": 19.0752000
+  },
+  "geometry": [
+    { "lat": 47.4463034, "lon": 19.0752000 },
+    { "lat": 47.4462742, "lon": 19.0747241 },
+    { "lat": 47.4462451, "lon": 19.0741351 },
+    { "lat": 47.4456790, "lon": 19.0741953 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 526292498,
+  "bounds": {
+    "minlat": 47.4455376,
+    "minlon": 19.0751870,
+    "maxlat": 47.4464048,
+    "maxlon": 19.0757136
+  },
+  "geometry": [
+    { "lat": 47.4463909, "lon": 19.0751870 },
+    { "lat": 47.4464048, "lon": 19.0754165 },
+    { "lat": 47.4463957, "lon": 19.0754836 },
+    { "lat": 47.4463730, "lon": 19.0755252 },
+    { "lat": 47.4463339, "lon": 19.0755614 },
+    { "lat": 47.4462588, "lon": 19.0755889 },
+    { "lat": 47.4458391, "lon": 19.0756657 },
+    { "lat": 47.4455376, "lon": 19.0757136 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1065687176,
+  "bounds": {
+    "minlat": 47.4451891,
+    "minlon": 19.0752561,
+    "maxlat": 47.4458180,
+    "maxlon": 19.0753128
+  },
+  "geometry": [
+    { "lat": 47.4458180, "lon": 19.0752561 },
+    { "lat": 47.4451891, "lon": 19.0753128 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "source": "maxar"
+  }
+},
+{
+  "type": "way",
+  "id": 1149252340,
+  "bounds": {
+    "minlat": 47.4465689,
+    "minlon": 19.0734056,
+    "maxlat": 47.4466179,
+    "maxlon": 19.0749639
+  },
+  "geometry": [
+    { "lat": 47.4466179, "lon": 19.0749639 },
+    { "lat": 47.4465689, "lon": 19.0734056 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 1149252346,
+  "bounds": {
+    "minlat": 47.4465275,
+    "minlon": 19.0763992,
+    "maxlat": 47.4466058,
+    "maxlon": 19.0764087
+  },
+  "geometry": [
+    { "lat": 47.4465275, "lon": 19.0764087 },
+    { "lat": 47.4466058, "lon": 19.0763992 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1149252347,
+  "bounds": {
+    "minlat": 47.4465134,
+    "minlon": 19.0751619,
+    "maxlat": 47.4465562,
+    "maxlon": 19.0751694
+  },
+  "geometry": [
+    { "lat": 47.4465562, "lon": 19.0751619 },
+    { "lat": 47.4465134, "lon": 19.0751694 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1590002404,
+  "bounds": {
+    "minlat": 47.4465836,
+    "minlon": 19.0770450,
+    "maxlat": 47.4466308,
+    "maxlon": 19.0770543
+  },
+  "geometry": [
+    { "lat": 47.4466308, "lon": 19.0770450 },
+    { "lat": 47.4465836, "lon": 19.0770543 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1149254989,
+  "bounds": {
+    "minlat": 47.4566043,
+    "minlon": 19.0756586,
+    "maxlat": 47.4570466,
+    "maxlon": 19.0763664
+  },
+  "geometry": [
+    { "lat": 47.4570466, "lon": 19.0763664 },
+    { "lat": 47.4566043, "lon": 19.0756586 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1395320146,
+  "bounds": {
+    "minlat": 47.4569872,
+    "minlon": 19.0721883,
+    "maxlat": 47.4576174,
+    "maxlon": 19.0725267
+  },
+  "geometry": [
+    { "lat": 47.4576174, "lon": 19.0725267 },
+    { "lat": 47.4575066, "lon": 19.0725126 },
+    { "lat": 47.4573796, "lon": 19.0724728 },
+    { "lat": 47.4572729, "lon": 19.0724134 },
+    { "lat": 47.4569872, "lon": 19.0721883 }
+  ],
+  "tags": {
+    "access": "destination",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "40",
+    "name": "Wein János út",
+    "sidewalk": "left",
+    "source:name": "http://einfoszab.budapest.hu/list/fovarosi-kozgyules-nyilvanos-ulesei;parenttype=2;parentid=6801;type=3;id=92017",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 380110462,
+  "bounds": {
+    "minlat": 47.4560334,
+    "minlon": 19.0828070,
+    "maxlat": 47.4564910,
+    "maxlon": 19.0833583
+  },
+  "geometry": [
+    { "lat": 47.4561026, "lon": 19.0833583 },
+    { "lat": 47.4560334, "lon": 19.0832138 },
+    { "lat": 47.4562065, "lon": 19.0830324 },
+    { "lat": 47.4561874, "lon": 19.0829925 },
+    { "lat": 47.4562326, "lon": 19.0829452 },
+    { "lat": 47.4562517, "lon": 19.0829851 },
+    { "lat": 47.4564218, "lon": 19.0828070 },
+    { "lat": 47.4564910, "lon": 19.0829516 },
+    { "lat": 47.4561026, "lon": 19.0833583 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "8-10",
+    "addr:postcode": "1095",
+    "addr:street": "Hídépítő utca",
+    "building": "yes",
+    "name": "Bigprint Hungary Kft.",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 950011311,
+  "bounds": {
+    "minlat": 47.4558406,
+    "minlon": 19.0820211,
+    "maxlat": 47.4562892,
+    "maxlon": 19.0825686
+  },
+  "geometry": [
+    { "lat": 47.4562892, "lon": 19.0820211 },
+    { "lat": 47.4560104, "lon": 19.0823334 },
+    { "lat": 47.4558406, "lon": 19.0825686 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Hídépítő utca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 950011312,
+  "bounds": {
+    "minlat": 47.4562892,
+    "minlon": 19.0814806,
+    "maxlat": 47.4567537,
+    "maxlon": 19.0820211
+  },
+  "geometry": [
+    { "lat": 47.4567537, "lon": 19.0814806 },
+    { "lat": 47.4563252, "lon": 19.0819792 },
+    { "lat": 47.4562892, "lon": 19.0820211 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Hszie Si-kuang püspök út",
+    "old_name": "Hídépítő utca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 981350134,
+  "bounds": {
+    "minlat": 47.4567639,
+    "minlon": 19.0813744,
+    "maxlat": 47.4573842,
+    "maxlon": 19.0823615
+  },
+  "geometry": [
+    { "lat": 47.4573842, "lon": 19.0813744 },
+    { "lat": 47.4567639, "lon": 19.0823615 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 87763514,
+  "bounds": {
+    "minlat": 47.4576174,
+    "minlon": 19.0720667,
+    "maxlat": 47.4579154,
+    "maxlon": 19.0725267
+  },
+  "geometry": [
+    { "lat": 47.4579154, "lon": 19.0720667 },
+    { "lat": 47.4579094, "lon": 19.0721577 },
+    { "lat": 47.4579093, "lon": 19.0721873 },
+    { "lat": 47.4578985, "lon": 19.0722476 },
+    { "lat": 47.4578834, "lon": 19.0723028 },
+    { "lat": 47.4578438, "lon": 19.0723877 },
+    { "lat": 47.4578049, "lon": 19.0724460 },
+    { "lat": 47.4577655, "lon": 19.0724747 },
+    { "lat": 47.4577219, "lon": 19.0725044 },
+    { "lat": 47.4576782, "lon": 19.0725151 },
+    { "lat": 47.4576174, "lon": 19.0725267 }
+  ],
+  "tags": {
+    "access": "destination",
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "lit": "yes",
+    "maxspeed": "40",
+    "name": "Wein János út",
+    "sidewalk": "left",
+    "source:name": "http://einfoszab.budapest.hu/list/fovarosi-kozgyules-nyilvanos-ulesei;parenttype=2;parentid=6801;type=3;id=92017",
+    "surface": "asphalt",
+    "turn:lanes:backward": "through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 123530173,
+  "bounds": {
+    "minlat": 47.4537432,
+    "minlon": 19.0825686,
+    "maxlat": 47.4558406,
+    "maxlon": 19.0859854
+  },
+  "geometry": [
+    { "lat": 47.4558406, "lon": 19.0825686 },
+    { "lat": 47.4557401, "lon": 19.0827072 },
+    { "lat": 47.4556169, "lon": 19.0829029 },
+    { "lat": 47.4554987, "lon": 19.0831330 },
+    { "lat": 47.4553487, "lon": 19.0835046 },
+    { "lat": 47.4552545, "lon": 19.0837835 },
+    { "lat": 47.4551617, "lon": 19.0840201 },
+    { "lat": 47.4550874, "lon": 19.0842196 },
+    { "lat": 47.4549048, "lon": 19.0846328 },
+    { "lat": 47.4547863, "lon": 19.0848730 },
+    { "lat": 47.4547021, "lon": 19.0850492 },
+    { "lat": 47.4546564, "lon": 19.0851259 },
+    { "lat": 47.4545749, "lon": 19.0852179 },
+    { "lat": 47.4543220, "lon": 19.0854443 },
+    { "lat": 47.4538118, "lon": 19.0858328 },
+    { "lat": 47.4537432, "lon": 19.0859854 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Hídépítő utca",
+    "smoothness": "bad",
+    "surface": "cobblestone"
+  }
+},
+{
+  "type": "way",
+  "id": 265868868,
+  "bounds": {
+    "minlat": 47.4576710,
+    "minlon": 19.0817081,
+    "maxlat": 47.4611651,
+    "maxlon": 19.0846229
+  },
+  "geometry": [
+    { "lat": 47.4576710, "lon": 19.0846229 },
+    { "lat": 47.4583908, "lon": 19.0840169 },
+    { "lat": 47.4587456, "lon": 19.0837238 },
+    { "lat": 47.4590353, "lon": 19.0834845 },
+    { "lat": 47.4595145, "lon": 19.0830885 },
+    { "lat": 47.4605849, "lon": 19.0821932 },
+    { "lat": 47.4606370, "lon": 19.0821490 },
+    { "lat": 47.4607944, "lon": 19.0820207 },
+    { "lat": 47.4611651, "lon": 19.0817081 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 265868874,
+  "bounds": {
+    "minlat": 47.4563889,
+    "minlon": 19.0820833,
+    "maxlat": 47.4605428,
+    "maxlon": 19.0855520
+  },
+  "geometry": [
+    { "lat": 47.4605428, "lon": 19.0820833 },
+    { "lat": 47.4594778, "lon": 19.0829778 },
+    { "lat": 47.4584082, "lon": 19.0838683 },
+    { "lat": 47.4576181, "lon": 19.0845242 },
+    { "lat": 47.4570660, "lon": 19.0849817 },
+    { "lat": 47.4564957, "lon": 19.0854553 },
+    { "lat": 47.4563889, "lon": 19.0855520 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 329133083,
+  "bounds": {
+    "minlat": 47.4567537,
+    "minlon": 19.0775488,
+    "maxlat": 47.4600504,
+    "maxlon": 19.0814806
+  },
+  "geometry": [
+    { "lat": 47.4600504, "lon": 19.0775488 },
+    { "lat": 47.4595530, "lon": 19.0781327 },
+    { "lat": 47.4586553, "lon": 19.0792469 },
+    { "lat": 47.4584831, "lon": 19.0794491 },
+    { "lat": 47.4567537, "lon": 19.0814806 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Dalai láma út",
+    "old_name": "Hídépítő utca",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 380110447,
+  "bounds": {
+    "minlat": 47.4542906,
+    "minlon": 19.0835385,
+    "maxlat": 47.4548728,
+    "maxlon": 19.0841877
+  },
+  "geometry": [
+    { "lat": 47.4548728, "lon": 19.0837428 },
+    { "lat": 47.4543739, "lon": 19.0841877 },
+    { "lat": 47.4542906, "lon": 19.0839834 },
+    { "lat": 47.4547895, "lon": 19.0835385 },
+    { "lat": 47.4548728, "lon": 19.0837428 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "1-12",
+    "addr:postcode": "1095",
+    "addr:street": "Hídépítő utca",
+    "building": "yes",
+    "name": "Laterex Építő Zrt.",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 517466057,
+  "bounds": {
+    "minlat": 47.4562344,
+    "minlon": 19.0720634,
+    "maxlat": 47.4589581,
+    "maxlon": 19.0769058
+  },
+  "geometry": [
+    { "lat": 47.4589581, "lon": 19.0720634 },
+    { "lat": 47.4589130, "lon": 19.0721798 },
+    { "lat": 47.4589030, "lon": 19.0723246 },
+    { "lat": 47.4585225, "lon": 19.0728801 },
+    { "lat": 47.4581052, "lon": 19.0734853 },
+    { "lat": 47.4576663, "lon": 19.0741218 },
+    { "lat": 47.4571375, "lon": 19.0748888 },
+    { "lat": 47.4566043, "lon": 19.0756586 },
+    { "lat": 47.4562452, "lon": 19.0761736 },
+    { "lat": 47.4562344, "lon": 19.0763050 },
+    { "lat": 47.4566170, "lon": 19.0768871 },
+    { "lat": 47.4566823, "lon": 19.0769058 },
+    { "lat": 47.4567850, "lon": 19.0768723 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 517466070,
+  "bounds": {
+    "minlat": 47.4577668,
+    "minlon": 19.0748405,
+    "maxlat": 47.4583018,
+    "maxlon": 19.0755594
+  },
+  "geometry": [
+    { "lat": 47.4583018, "lon": 19.0748405 },
+    { "lat": 47.4577668, "lon": 19.0755594 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 633301777,
+  "bounds": {
+    "minlat": 47.4559214,
+    "minlon": 19.0822756,
+    "maxlat": 47.4606150,
+    "maxlon": 19.0862757
+  },
+  "geometry": [
+    { "lat": 47.4606150, "lon": 19.0822756 },
+    { "lat": 47.4603853, "lon": 19.0824659 },
+    { "lat": 47.4602194, "lon": 19.0826034 },
+    { "lat": 47.4590619, "lon": 19.0835623 },
+    { "lat": 47.4587724, "lon": 19.0838021 },
+    { "lat": 47.4583876, "lon": 19.0841239 },
+    { "lat": 47.4577645, "lon": 19.0846485 },
+    { "lat": 47.4568128, "lon": 19.0854783 },
+    { "lat": 47.4562181, "lon": 19.0859969 },
+    { "lat": 47.4559214, "lon": 19.0862757 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634133725,
+  "bounds": {
+    "minlat": 47.4553426,
+    "minlon": 19.0829487,
+    "maxlat": 47.4593950,
+    "maxlon": 19.0863171
+  },
+  "geometry": [
+    { "lat": 47.4553426, "lon": 19.0863171 },
+    { "lat": 47.4557886, "lon": 19.0859647 },
+    { "lat": 47.4560538, "lon": 19.0857382 },
+    { "lat": 47.4564731, "lon": 19.0853954 },
+    { "lat": 47.4570300, "lon": 19.0849149 },
+    { "lat": 47.4576175, "lon": 19.0844265 },
+    { "lat": 47.4587025, "lon": 19.0835294 },
+    { "lat": 47.4593950, "lon": 19.0829487 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 700941352,
+  "bounds": {
+    "minlat": 47.4567850,
+    "minlon": 19.0722582,
+    "maxlat": 47.4595403,
+    "maxlon": 19.0779331
+  },
+  "geometry": [
+    { "lat": 47.4591823, "lon": 19.0722582 },
+    { "lat": 47.4595403, "lon": 19.0727774 },
+    { "lat": 47.4592934, "lon": 19.0732031 },
+    { "lat": 47.4591535, "lon": 19.0734285 },
+    { "lat": 47.4589986, "lon": 19.0735910 },
+    { "lat": 47.4588612, "lon": 19.0738054 },
+    { "lat": 47.4585683, "lon": 19.0741432 },
+    { "lat": 47.4584301, "lon": 19.0743238 },
+    { "lat": 47.4581021, "lon": 19.0748080 },
+    { "lat": 47.4573910, "lon": 19.0758579 },
+    { "lat": 47.4570466, "lon": 19.0763664 },
+    { "lat": 47.4570082, "lon": 19.0764231 },
+    { "lat": 47.4568163, "lon": 19.0767469 },
+    { "lat": 47.4567850, "lon": 19.0768723 },
+    { "lat": 47.4567868, "lon": 19.0769980 },
+    { "lat": 47.4571582, "lon": 19.0775765 },
+    { "lat": 47.4573206, "lon": 19.0779331 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 736751122,
+  "bounds": {
+    "minlat": 47.4574295,
+    "minlon": 19.0840808,
+    "maxlat": 47.4577831,
+    "maxlon": 19.0843007
+  },
+  "geometry": [
+    { "lat": 47.4577831, "lon": 19.0840808 },
+    { "lat": 47.4576181, "lon": 19.0842122 },
+    { "lat": 47.4574295, "lon": 19.0843007 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 981350135,
+  "bounds": {
+    "minlat": 47.4571883,
+    "minlon": 19.0822434,
+    "maxlat": 47.4580661,
+    "maxlon": 19.0831795
+  },
+  "geometry": [
+    { "lat": 47.4571883, "lon": 19.0831795 },
+    { "lat": 47.4580661, "lon": 19.0822434 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 981350136,
+  "bounds": {
+    "minlat": 47.4556667,
+    "minlon": 19.0830186,
+    "maxlat": 47.4559805,
+    "maxlon": 19.0841800
+  },
+  "geometry": [
+    { "lat": 47.4559805, "lon": 19.0830186 },
+    { "lat": 47.4556667, "lon": 19.0841800 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 981350137,
+  "bounds": {
+    "minlat": 47.4559786,
+    "minlon": 19.0835631,
+    "maxlat": 47.4567676,
+    "maxlon": 19.0844053
+  },
+  "geometry": [
+    { "lat": 47.4567676, "lon": 19.0835631 },
+    { "lat": 47.4559786, "lon": 19.0844053 }
+  ],
+  "tags": {
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 1149254991,
+  "bounds": {
+    "minlat": 47.4576663,
+    "minlon": 19.0741218,
+    "maxlat": 47.4581021,
+    "maxlon": 19.0748080
+  },
+  "geometry": [
+    { "lat": 47.4581021, "lon": 19.0748080 },
+    { "lat": 47.4579106, "lon": 19.0745070 },
+    { "lat": 47.4576663, "lon": 19.0741218 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1149255009,
+  "bounds": {
+    "minlat": 47.4576528,
+    "minlon": 19.0755849,
+    "maxlat": 47.4579990,
+    "maxlon": 19.0762834
+  },
+  "geometry": [
+    { "lat": 47.4578866, "lon": 19.0755849 },
+    { "lat": 47.4579990, "lon": 19.0757619 },
+    { "lat": 47.4579863, "lon": 19.0758115 },
+    { "lat": 47.4576528, "lon": 19.0762834 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1149255010,
+  "bounds": {
+    "minlat": 47.4573910,
+    "minlon": 19.0758579,
+    "maxlat": 47.4580361,
+    "maxlon": 19.0769501
+  },
+  "geometry": [
+    { "lat": 47.4573910, "lon": 19.0758579 },
+    { "lat": 47.4575809, "lon": 19.0761709 },
+    { "lat": 47.4576528, "lon": 19.0762834 },
+    { "lat": 47.4578638, "lon": 19.0766135 },
+    { "lat": 47.4579701, "lon": 19.0767509 },
+    { "lat": 47.4580361, "lon": 19.0769501 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1149255011,
+  "bounds": {
+    "minlat": 47.4574023,
+    "minlon": 19.0730038,
+    "maxlat": 47.4605138,
+    "maxlon": 19.0771325
+  },
+  "geometry": [
+    { "lat": 47.4605138, "lon": 19.0730038 },
+    { "lat": 47.4604014, "lon": 19.0731514 },
+    { "lat": 47.4603081, "lon": 19.0732448 },
+    { "lat": 47.4602357, "lon": 19.0733489 },
+    { "lat": 47.4601286, "lon": 19.0735084 },
+    { "lat": 47.4599362, "lon": 19.0737952 },
+    { "lat": 47.4595952, "lon": 19.0743033 },
+    { "lat": 47.4595767, "lon": 19.0743309 },
+    { "lat": 47.4595641, "lon": 19.0743991 },
+    { "lat": 47.4595422, "lon": 19.0745173 },
+    { "lat": 47.4594307, "lon": 19.0746836 },
+    { "lat": 47.4593500, "lon": 19.0747306 },
+    { "lat": 47.4593450, "lon": 19.0747377 },
+    { "lat": 47.4592888, "lon": 19.0748182 },
+    { "lat": 47.4592104, "lon": 19.0749304 },
+    { "lat": 47.4591904, "lon": 19.0750243 },
+    { "lat": 47.4590916, "lon": 19.0751919 },
+    { "lat": 47.4590698, "lon": 19.0752603 },
+    { "lat": 47.4590535, "lon": 19.0754239 },
+    { "lat": 47.4590399, "lon": 19.0755580 },
+    { "lat": 47.4590154, "lon": 19.0756506 },
+    { "lat": 47.4589438, "lon": 19.0757257 },
+    { "lat": 47.4588087, "lon": 19.0757833 },
+    { "lat": 47.4586872, "lon": 19.0759175 },
+    { "lat": 47.4585931, "lon": 19.0760169 },
+    { "lat": 47.4584971, "lon": 19.0761183 },
+    { "lat": 47.4584396, "lon": 19.0761790 },
+    { "lat": 47.4582338, "lon": 19.0764432 },
+    { "lat": 47.4581520, "lon": 19.0765467 },
+    { "lat": 47.4580071, "lon": 19.0767302 },
+    { "lat": 47.4579701, "lon": 19.0767509 },
+    { "lat": 47.4579328, "lon": 19.0767717 },
+    { "lat": 47.4578212, "lon": 19.0767650 },
+    { "lat": 47.4576498, "lon": 19.0768374 },
+    { "lat": 47.4574957, "lon": 19.0769957 },
+    { "lat": 47.4574023, "lon": 19.0771325 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1181701802,
+  "bounds": {
+    "minlat": 47.4558045,
+    "minlon": 19.0824674,
+    "maxlat": 47.4565454,
+    "maxlon": 19.0841103
+  },
+  "geometry": [
+    { "lat": 47.4565454, "lon": 19.0824674 },
+    { "lat": 47.4560349, "lon": 19.0830266 },
+    { "lat": 47.4558064, "lon": 19.0837817 },
+    { "lat": 47.4558045, "lon": 19.0838420 },
+    { "lat": 47.4558127, "lon": 19.0838984 },
+    { "lat": 47.4559061, "lon": 19.0841103 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 1181701803,
+  "bounds": {
+    "minlat": 47.4559061,
+    "minlon": 19.0819792,
+    "maxlat": 47.4569398,
+    "maxlon": 19.0841760
+  },
+  "geometry": [
+    { "lat": 47.4563252, "lon": 19.0819792 },
+    { "lat": 47.4565454, "lon": 19.0824674 },
+    { "lat": 47.4566497, "lon": 19.0825921 },
+    { "lat": 47.4567422, "lon": 19.0826806 },
+    { "lat": 47.4568056, "lon": 19.0828201 },
+    { "lat": 47.4569308, "lon": 19.0830240 },
+    { "lat": 47.4569398, "lon": 19.0831071 },
+    { "lat": 47.4569163, "lon": 19.0832090 },
+    { "lat": 47.4568002, "lon": 19.0833726 },
+    { "lat": 47.4563595, "lon": 19.0838340 },
+    { "lat": 47.4560512, "lon": 19.0841585 },
+    { "lat": 47.4560149, "lon": 19.0841760 },
+    { "lat": 47.4559641, "lon": 19.0841652 },
+    { "lat": 47.4559061, "lon": 19.0841103 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 1548083179,
+  "bounds": {
+    "minlat": 47.4537010,
+    "minlon": 19.0829552,
+    "maxlat": 47.4578815,
+    "maxlon": 19.0863107
+  },
+  "geometry": [
+    { "lat": 47.4578815, "lon": 19.0829552 },
+    { "lat": 47.4568312, "lon": 19.0840176 },
+    { "lat": 47.4563133, "lon": 19.0845401 },
+    { "lat": 47.4557922, "lon": 19.0850721 },
+    { "lat": 47.4555536, "lon": 19.0853106 },
+    { "lat": 47.4554296, "lon": 19.0854346 },
+    { "lat": 47.4547507, "lon": 19.0859873 },
+    { "lat": 47.4546061, "lon": 19.0860493 },
+    { "lat": 47.4544693, "lon": 19.0860709 },
+    { "lat": 47.4541346, "lon": 19.0862601 },
+    { "lat": 47.4540698, "lon": 19.0862896 },
+    { "lat": 47.4540039, "lon": 19.0862976 },
+    { "lat": 47.4537010, "lon": 19.0863107 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "name": "Beöthy utca"
+  }
+},
+{
+  "type": "way",
+  "id": 1590465789,
+  "bounds": {
+    "minlat": 47.4422203,
+    "minlon": 19.0844505,
+    "maxlat": 47.4432564,
+    "maxlon": 19.0847291
+  },
+  "geometry": [
+    { "lat": 47.4422203, "lon": 19.0847291 },
+    { "lat": 47.4424966, "lon": 19.0846883 },
+    { "lat": 47.4432564, "lon": 19.0844505 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 29263031,
+  "bounds": {
+    "minlat": 47.4434070,
+    "minlon": 19.0927159,
+    "maxlat": 47.4441207,
+    "maxlon": 19.0929882
+  },
+  "geometry": [
+    { "lat": 47.4441207, "lon": 19.0927159 },
+    { "lat": 47.4439988, "lon": 19.0927789 },
+    { "lat": 47.4438682, "lon": 19.0928527 },
+    { "lat": 47.4437618, "lon": 19.0928817 },
+    { "lat": 47.4436174, "lon": 19.0929267 },
+    { "lat": 47.4434070, "lon": 19.0929882 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 224353701,
+  "bounds": {
+    "minlat": 47.4426416,
+    "minlon": 19.0930883,
+    "maxlat": 47.4430741,
+    "maxlon": 19.0933565
+  },
+  "geometry": [
+    { "lat": 47.4430741, "lon": 19.0930883 },
+    { "lat": 47.4429324, "lon": 19.0931736 },
+    { "lat": 47.4427504, "lon": 19.0932152 },
+    { "lat": 47.4426940, "lon": 19.0932507 },
+    { "lat": 47.4426663, "lon": 19.0932911 },
+    { "lat": 47.4426416, "lon": 19.0933565 }
+  ],
+  "tags": {
+    "highway": "service",
+    "lit": "yes",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353702,
+  "bounds": {
+    "minlat": 47.4420153,
+    "minlon": 19.0926323,
+    "maxlat": 47.4434839,
+    "maxlon": 19.0929451
+  },
+  "geometry": [
+    { "lat": 47.4434839, "lon": 19.0926323 },
+    { "lat": 47.4433725, "lon": 19.0926568 },
+    { "lat": 47.4420153, "lon": 19.0929451 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 224353704,
+  "bounds": {
+    "minlat": 47.4433725,
+    "minlon": 19.0926568,
+    "maxlat": 47.4434070,
+    "maxlon": 19.0929882
+  },
+  "geometry": [
+    { "lat": 47.4434070, "lon": 19.0929882 },
+    { "lat": 47.4433951, "lon": 19.0929312 },
+    { "lat": 47.4433890, "lon": 19.0928617 },
+    { "lat": 47.4433842, "lon": 19.0928131 },
+    { "lat": 47.4433802, "lon": 19.0927548 },
+    { "lat": 47.4433725, "lon": 19.0926568 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 265868875,
+  "bounds": {
+    "minlat": 47.4424988,
+    "minlon": 19.0929882,
+    "maxlat": 47.4434070,
+    "maxlon": 19.0932047
+  },
+  "geometry": [
+    { "lat": 47.4434070, "lon": 19.0929882 },
+    { "lat": 47.4430741, "lon": 19.0930883 },
+    { "lat": 47.4426857, "lon": 19.0931675 },
+    { "lat": 47.4424988, "lon": 19.0932047 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|through",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 356216076,
+  "bounds": {
+    "minlat": 47.4430762,
+    "minlon": 19.0934533,
+    "maxlat": 47.4435264,
+    "maxlon": 19.0941535
+  },
+  "geometry": [
+    { "lat": 47.4434688, "lon": 19.0934533 },
+    { "lat": 47.4434848, "lon": 19.0936397 },
+    { "lat": 47.4434544, "lon": 19.0936454 },
+    { "lat": 47.4434610, "lon": 19.0937220 },
+    { "lat": 47.4434914, "lon": 19.0937163 },
+    { "lat": 47.4435264, "lon": 19.0941250 },
+    { "lat": 47.4433742, "lon": 19.0941535 },
+    { "lat": 47.4433331, "lon": 19.0936745 },
+    { "lat": 47.4430928, "lon": 19.0937195 },
+    { "lat": 47.4430762, "lon": 19.0935269 },
+    { "lat": 47.4434688, "lon": 19.0934533 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "166/a",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "Magyar Telekom"
+  }
+},
+{
+  "type": "way",
+  "id": 356216146,
+  "bounds": {
+    "minlat": 47.4445676,
+    "minlon": 19.0910734,
+    "maxlat": 47.4447925,
+    "maxlon": 19.0916768
+  },
+  "geometry": [
+    { "lat": 47.4446509, "lon": 19.0910734 },
+    { "lat": 47.4447117, "lon": 19.0913128 },
+    { "lat": 47.4447925, "lon": 19.0916306 },
+    { "lat": 47.4447092, "lon": 19.0916768 },
+    { "lat": 47.4445676, "lon": 19.0911197 },
+    { "lat": 47.4446509, "lon": 19.0910734 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "117",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "yes",
+    "contact:email": "info@feva-alu.hu",
+    "contact:facebook": "https://www.facebook.com/fevalauszervizkft",
+    "contact:fax": "+36 1 215 4396",
+    "contact:mobile": "+36 20 958 2248",
+    "contact:phone": "+36 1 216 1234",
+    "contact:website": "https://www.feva-alu.hu/",
+    "craft": "window_construction",
+    "name": "Feva-Alu",
+    "operator": "FEVA-Aluszervíz Kft.",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 551006384,
+  "bounds": {
+    "minlat": 47.4433483,
+    "minlon": 19.0940865,
+    "maxlat": 47.4439059,
+    "maxlon": 19.0942023
+  },
+  "geometry": [
+    { "lat": 47.4439059, "lon": 19.0940865 },
+    { "lat": 47.4437899, "lon": 19.0941106 },
+    { "lat": 47.4436737, "lon": 19.0941347 },
+    { "lat": 47.4433952, "lon": 19.0941925 },
+    { "lat": 47.4433483, "lon": 19.0942023 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 551006385,
+  "bounds": {
+    "minlat": 47.4436280,
+    "minlon": 19.0935818,
+    "maxlat": 47.4436737,
+    "maxlon": 19.0941347
+  },
+  "geometry": [
+    { "lat": 47.4436280, "lon": 19.0935818 },
+    { "lat": 47.4436737, "lon": 19.0941347 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 551006386,
+  "bounds": {
+    "minlat": 47.4435087,
+    "minlon": 19.0935677,
+    "maxlat": 47.4437899,
+    "maxlon": 19.0941106
+  },
+  "geometry": [
+    { "lat": 47.4435087, "lon": 19.0936177 },
+    { "lat": 47.4436280, "lon": 19.0935818 },
+    { "lat": 47.4436721, "lon": 19.0935698 },
+    { "lat": 47.4436931, "lon": 19.0935677 },
+    { "lat": 47.4437127, "lon": 19.0935750 },
+    { "lat": 47.4437261, "lon": 19.0935874 },
+    { "lat": 47.4437383, "lon": 19.0936089 },
+    { "lat": 47.4437455, "lon": 19.0936425 },
+    { "lat": 47.4437698, "lon": 19.0938981 },
+    { "lat": 47.4437899, "lon": 19.0941106 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 551006387,
+  "bounds": {
+    "minlat": 47.4437698,
+    "minlon": 19.0936685,
+    "maxlat": 47.4439904,
+    "maxlon": 19.0938981
+  },
+  "geometry": [
+    { "lat": 47.4439904, "lon": 19.0936685 },
+    { "lat": 47.4437698, "lon": 19.0938981 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 551006388,
+  "bounds": {
+    "minlat": 47.4432051,
+    "minlon": 19.0941925,
+    "maxlat": 47.4434008,
+    "maxlon": 19.0943404
+  },
+  "geometry": [
+    { "lat": 47.4432051, "lon": 19.0943404 },
+    { "lat": 47.4434008, "lon": 19.0942860 },
+    { "lat": 47.4433952, "lon": 19.0941925 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 634150025,
+  "bounds": {
+    "minlat": 47.4441993,
+    "minlon": 19.0928065,
+    "maxlat": 47.4443391,
+    "maxlon": 19.0928835
+  },
+  "geometry": [
+    { "lat": 47.4443391, "lon": 19.0928065 },
+    { "lat": 47.4441993, "lon": 19.0928835 }
+  ],
+  "tags": {
+    "bench": "no",
+    "foot": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "shelter": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 634150026,
+  "bounds": {
+    "minlat": 47.4437357,
+    "minlon": 19.0928835,
+    "maxlat": 47.4441993,
+    "maxlon": 19.0931908
+  },
+  "geometry": [
+    { "lat": 47.4441993, "lon": 19.0928835 },
+    { "lat": 47.4439664, "lon": 19.0930117 },
+    { "lat": 47.4439094, "lon": 19.0930431 },
+    { "lat": 47.4437357, "lon": 19.0931908 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150031,
+  "bounds": {
+    "minlat": 47.4419488,
+    "minlon": 19.0932179,
+    "maxlat": 47.4436435,
+    "maxlon": 19.0937005
+  },
+  "geometry": [
+    { "lat": 47.4436435, "lon": 19.0932179 },
+    { "lat": 47.4431339, "lon": 19.0933513 },
+    { "lat": 47.4426758, "lon": 19.0935118 },
+    { "lat": 47.4423001, "lon": 19.0935970 },
+    { "lat": 47.4422243, "lon": 19.0936000 },
+    { "lat": 47.4420527, "lon": 19.0936523 },
+    { "lat": 47.4420342, "lon": 19.0936464 },
+    { "lat": 47.4420239, "lon": 19.0936391 },
+    { "lat": 47.4419807, "lon": 19.0936570 },
+    { "lat": 47.4419488, "lon": 19.0937005 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150032,
+  "bounds": {
+    "minlat": 47.4437075,
+    "minlon": 19.0927599,
+    "maxlat": 47.4438481,
+    "maxlon": 19.0928195
+  },
+  "geometry": [
+    { "lat": 47.4438481, "lon": 19.0927599 },
+    { "lat": 47.4437075, "lon": 19.0928195 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150034,
+  "bounds": {
+    "minlat": 47.4385798,
+    "minlon": 19.0928774,
+    "maxlat": 47.4435326,
+    "maxlon": 19.0938757
+  },
+  "geometry": [
+    { "lat": 47.4435326, "lon": 19.0928774 },
+    { "lat": 47.4433951, "lon": 19.0929312 },
+    { "lat": 47.4423575, "lon": 19.0931148 },
+    { "lat": 47.4420118, "lon": 19.0931875 },
+    { "lat": 47.4415471, "lon": 19.0932738 },
+    { "lat": 47.4414443, "lon": 19.0932717 },
+    { "lat": 47.4410696, "lon": 19.0933828 },
+    { "lat": 47.4401942, "lon": 19.0935763 },
+    { "lat": 47.4385972, "lon": 19.0938725 },
+    { "lat": 47.4385798, "lon": 19.0938757 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 655882420,
+  "bounds": {
+    "minlat": 47.4426416,
+    "minlon": 19.0930622,
+    "maxlat": 47.4436406,
+    "maxlon": 19.0933565
+  },
+  "geometry": [
+    { "lat": 47.4426416, "lon": 19.0933565 },
+    { "lat": 47.4436406, "lon": 19.0930622 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|through;slight_right",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 22790189,
+  "bounds": {
+    "minlat": 47.4512327,
+    "minlon": 19.0889015,
+    "maxlat": 47.4520544,
+    "maxlon": 19.0920992
+  },
+  "geometry": [
+    { "lat": 47.4512327, "lon": 19.0889015 },
+    { "lat": 47.4512561, "lon": 19.0889878 },
+    { "lat": 47.4513656, "lon": 19.0894095 },
+    { "lat": 47.4517247, "lon": 19.0908118 },
+    { "lat": 47.4520544, "lon": 19.0920992 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Timót utca",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25709935,
+  "bounds": {
+    "minlat": 47.4493301,
+    "minlon": 19.0899543,
+    "maxlat": 47.4496350,
+    "maxlon": 19.0911235
+  },
+  "geometry": [
+    { "lat": 47.4493301, "lon": 19.0899543 },
+    { "lat": 47.4493531, "lon": 19.0900425 },
+    { "lat": 47.4496350, "lon": 19.0911235 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 125067709,
+  "bounds": {
+    "minlat": 47.4441207,
+    "minlon": 19.0867074,
+    "maxlat": 47.4549706,
+    "maxlon": 19.0927159
+  },
+  "geometry": [
+    { "lat": 47.4549706, "lon": 19.0867074 },
+    { "lat": 47.4547312, "lon": 19.0868408 },
+    { "lat": 47.4546945, "lon": 19.0868613 },
+    { "lat": 47.4546765, "lon": 19.0868714 },
+    { "lat": 47.4538194, "lon": 19.0873273 },
+    { "lat": 47.4533193, "lon": 19.0875946 },
+    { "lat": 47.4520528, "lon": 19.0883050 },
+    { "lat": 47.4511227, "lon": 19.0888121 },
+    { "lat": 47.4510875, "lon": 19.0888310 },
+    { "lat": 47.4502751, "lon": 19.0892934 },
+    { "lat": 47.4498380, "lon": 19.0895352 },
+    { "lat": 47.4493124, "lon": 19.0898294 },
+    { "lat": 47.4486407, "lon": 19.0901992 },
+    { "lat": 47.4479837, "lon": 19.0905603 },
+    { "lat": 47.4471298, "lon": 19.0910414 },
+    { "lat": 47.4460611, "lon": 19.0916268 },
+    { "lat": 47.4449144, "lon": 19.0922748 },
+    { "lat": 47.4441207, "lon": 19.0927159 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 152901246,
+  "bounds": {
+    "minlat": 47.4454292,
+    "minlon": 19.0909091,
+    "maxlat": 47.4541511,
+    "maxlon": 19.0957964
+  },
+  "geometry": [
+    { "lat": 47.4541511, "lon": 19.0909091 },
+    { "lat": 47.4537139, "lon": 19.0911563 },
+    { "lat": 47.4533079, "lon": 19.0913870 },
+    { "lat": 47.4523815, "lon": 19.0919134 },
+    { "lat": 47.4523360, "lon": 19.0919387 },
+    { "lat": 47.4521374, "lon": 19.0920490 },
+    { "lat": 47.4520544, "lon": 19.0920992 },
+    { "lat": 47.4518864, "lon": 19.0921932 },
+    { "lat": 47.4515684, "lon": 19.0923711 },
+    { "lat": 47.4503742, "lon": 19.0930391 },
+    { "lat": 47.4501263, "lon": 19.0931778 },
+    { "lat": 47.4492746, "lon": 19.0936540 },
+    { "lat": 47.4492159, "lon": 19.0936868 },
+    { "lat": 47.4490323, "lon": 19.0937894 },
+    { "lat": 47.4486874, "lon": 19.0939821 },
+    { "lat": 47.4483277, "lon": 19.0941825 },
+    { "lat": 47.4480677, "lon": 19.0943273 },
+    { "lat": 47.4471175, "lon": 19.0948566 },
+    { "lat": 47.4469705, "lon": 19.0949384 },
+    { "lat": 47.4468772, "lon": 19.0949904 },
+    { "lat": 47.4467048, "lon": 19.0950847 },
+    { "lat": 47.4456931, "lon": 19.0956380 },
+    { "lat": 47.4454724, "lon": 19.0957704 },
+    { "lat": 47.4454292, "lon": 19.0957964 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lcn": "proposed",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Gubacsi út",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353706,
+  "bounds": {
+    "minlat": 47.4439513,
+    "minlon": 19.0929450,
+    "maxlat": 47.4456061,
+    "maxlon": 19.0942368
+  },
+  "geometry": [
+    { "lat": 47.4439513, "lon": 19.0929450 },
+    { "lat": 47.4439664, "lon": 19.0930117 },
+    { "lat": 47.4439975, "lon": 19.0931316 },
+    { "lat": 47.4445744, "lon": 19.0939758 },
+    { "lat": 47.4447636, "lon": 19.0941524 },
+    { "lat": 47.4448513, "lon": 19.0941959 },
+    { "lat": 47.4448941, "lon": 19.0942171 },
+    { "lat": 47.4450402, "lon": 19.0942368 },
+    { "lat": 47.4452967, "lon": 19.0941749 },
+    { "lat": 47.4456061, "lon": 19.0940174 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 265868865,
+  "bounds": {
+    "minlat": 47.4436406,
+    "minlon": 19.0874494,
+    "maxlat": 47.4538580,
+    "maxlon": 19.0930622
+  },
+  "geometry": [
+    { "lat": 47.4436406, "lon": 19.0930622 },
+    { "lat": 47.4438946, "lon": 19.0929746 },
+    { "lat": 47.4439513, "lon": 19.0929450 },
+    { "lat": 47.4441618, "lon": 19.0928219 },
+    { "lat": 47.4449374, "lon": 19.0923974 },
+    { "lat": 47.4461034, "lon": 19.0917584 },
+    { "lat": 47.4470983, "lon": 19.0912037 },
+    { "lat": 47.4474741, "lon": 19.0909903 },
+    { "lat": 47.4479237, "lon": 19.0907348 },
+    { "lat": 47.4480159, "lon": 19.0906825 },
+    { "lat": 47.4486576, "lon": 19.0903278 },
+    { "lat": 47.4493301, "lon": 19.0899543 },
+    { "lat": 47.4498587, "lon": 19.0896548 },
+    { "lat": 47.4511200, "lon": 19.0889637 },
+    { "lat": 47.4512327, "lon": 19.0889015 },
+    { "lat": 47.4514703, "lon": 19.0887689 },
+    { "lat": 47.4520861, "lon": 19.0884251 },
+    { "lat": 47.4527945, "lon": 19.0880309 },
+    { "lat": 47.4529416, "lon": 19.0879490 },
+    { "lat": 47.4533566, "lon": 19.0877180 },
+    { "lat": 47.4538580, "lon": 19.0874494 }
+  ],
+  "tags": {
+    "cycleway:right": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 317060503,
+  "bounds": {
+    "minlat": 47.4500132,
+    "minlon": 19.0894095,
+    "maxlat": 47.4513656,
+    "maxlon": 19.0930391
+  },
+  "geometry": [
+    { "lat": 47.4513656, "lon": 19.0894095 },
+    { "lat": 47.4508655, "lon": 19.0896771 },
+    { "lat": 47.4510439, "lon": 19.0903284 },
+    { "lat": 47.4511386, "lon": 19.0904782 },
+    { "lat": 47.4512884, "lon": 19.0909960 },
+    { "lat": 47.4510065, "lon": 19.0909732 },
+    { "lat": 47.4500132, "lon": 19.0915106 },
+    { "lat": 47.4503559, "lon": 19.0929616 },
+    { "lat": 47.4503742, "lon": 19.0930391 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 323408285,
+  "bounds": {
+    "minlat": 47.4482026,
+    "minlon": 19.0863107,
+    "maxlat": 47.4537081,
+    "maxlon": 19.0897509
+  },
+  "geometry": [
+    { "lat": 47.4537010, "lon": 19.0863107 },
+    { "lat": 47.4537065, "lon": 19.0865328 },
+    { "lat": 47.4537081, "lon": 19.0865975 },
+    { "lat": 47.4536986, "lon": 19.0866361 },
+    { "lat": 47.4536793, "lon": 19.0866675 },
+    { "lat": 47.4536600, "lon": 19.0866829 },
+    { "lat": 47.4532297, "lon": 19.0869089 },
+    { "lat": 47.4519935, "lon": 19.0877118 },
+    { "lat": 47.4503372, "lon": 19.0885765 },
+    { "lat": 47.4496582, "lon": 19.0889407 },
+    { "lat": 47.4489079, "lon": 19.0893896 },
+    { "lat": 47.4484204, "lon": 19.0896458 },
+    { "lat": 47.4482026, "lon": 19.0897509 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "name": "Beöthy utca"
+  }
+},
+{
+  "type": "way",
+  "id": 355080248,
+  "bounds": {
+    "minlat": 47.4506175,
+    "minlon": 19.0941074,
+    "maxlat": 47.4533290,
+    "maxlon": 19.0955093
+  },
+  "geometry": [
+    { "lat": 47.4533290, "lon": 19.0941074 },
+    { "lat": 47.4526460, "lon": 19.0943931 },
+    { "lat": 47.4506175, "lon": 19.0955093 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 356216139,
+  "bounds": {
+    "minlat": 47.4447269,
+    "minlon": 19.0926338,
+    "maxlat": 47.4450013,
+    "maxlon": 19.0928849
+  },
+  "geometry": [
+    { "lat": 47.4450013, "lon": 19.0927527 },
+    { "lat": 47.4447563, "lon": 19.0928849 },
+    { "lat": 47.4447269, "lon": 19.0927659 },
+    { "lat": 47.4449720, "lon": 19.0926338 },
+    { "lat": 47.4450013, "lon": 19.0927527 }
+  ],
+  "tags": {
+    "building": "industrial",
+    "name": "Suzuki Autószalon",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 376603742,
+  "bounds": {
+    "minlat": 47.4436406,
+    "minlon": 19.0930622,
+    "maxlat": 47.4452313,
+    "maxlon": 19.0954930
+  },
+  "geometry": [
+    { "lat": 47.4452313, "lon": 19.0954930 },
+    { "lat": 47.4439904, "lon": 19.0936685 },
+    { "lat": 47.4438177, "lon": 19.0934156 },
+    { "lat": 47.4436879, "lon": 19.0932063 },
+    { "lat": 47.4436767, "lon": 19.0931765 },
+    { "lat": 47.4436406, "lon": 19.0930622 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Szabadkai út",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634138562,
+  "bounds": {
+    "minlat": 47.4510674,
+    "minlon": 19.0873304,
+    "maxlat": 47.4536536,
+    "maxlon": 19.0887506
+  },
+  "geometry": [
+    { "lat": 47.4536536, "lon": 19.0873304 },
+    { "lat": 47.4531102, "lon": 19.0876403 },
+    { "lat": 47.4510674, "lon": 19.0887506 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150018,
+  "bounds": {
+    "minlat": 47.4443391,
+    "minlon": 19.0905017,
+    "maxlat": 47.4485279,
+    "maxlon": 19.0928065
+  },
+  "geometry": [
+    { "lat": 47.4485279, "lon": 19.0905017 },
+    { "lat": 47.4480422, "lon": 19.0907823 },
+    { "lat": 47.4474947, "lon": 19.0910741 },
+    { "lat": 47.4471192, "lon": 19.0912853 },
+    { "lat": 47.4460606, "lon": 19.0918721 },
+    { "lat": 47.4454848, "lon": 19.0921878 },
+    { "lat": 47.4446642, "lon": 19.0926365 },
+    { "lat": 47.4443391, "lon": 19.0928065 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150020,
+  "bounds": {
+    "minlat": 47.4474525,
+    "minlon": 19.0905047,
+    "maxlat": 47.4479691,
+    "maxlon": 19.0907707
+  },
+  "geometry": [
+    { "lat": 47.4479691, "lon": 19.0905047 },
+    { "lat": 47.4474525, "lon": 19.0907707 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 634150023,
+  "bounds": {
+    "minlat": 47.4438481,
+    "minlon": 19.0907707,
+    "maxlat": 47.4474525,
+    "maxlon": 19.0927599
+  },
+  "geometry": [
+    { "lat": 47.4474525, "lon": 19.0907707 },
+    { "lat": 47.4465826, "lon": 19.0912508 },
+    { "lat": 47.4457503, "lon": 19.0917178 },
+    { "lat": 47.4449785, "lon": 19.0921631 },
+    { "lat": 47.4440324, "lon": 19.0926670 },
+    { "lat": 47.4438481, "lon": 19.0927599 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1232212353,
+  "bounds": {
+    "minlat": 47.4446656,
+    "minlon": 19.0919522,
+    "maxlat": 47.4448071,
+    "maxlon": 19.0921528
+  },
+  "geometry": [
+    { "lat": 47.4448071, "lon": 19.0921041 },
+    { "lat": 47.4447191, "lon": 19.0921528 },
+    { "lat": 47.4447082, "lon": 19.0921099 },
+    { "lat": 47.4446931, "lon": 19.0921182 },
+    { "lat": 47.4446656, "lon": 19.0920093 },
+    { "lat": 47.4447686, "lon": 19.0919522 },
+    { "lat": 47.4447738, "lon": 19.0919743 },
+    { "lat": 47.4448071, "lon": 19.0921041 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "119",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "detached",
+    "building:levels": "1",
+    "roof:levels": "1",
+    "roof:shape": "hipped"
+  }
+},
+{
+  "type": "way",
+  "id": 123918363,
+  "bounds": {
+    "minlat": 47.4510108,
+    "minlon": 19.0887506,
+    "maxlat": 47.4510674,
+    "maxlon": 19.0887820
+  },
+  "geometry": [
+    { "lat": 47.4510674, "lon": 19.0887506 },
+    { "lat": 47.4510108, "lon": 19.0887820 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 131013777,
+  "bounds": {
+    "minlat": 47.4503617,
+    "minlon": 19.0860367,
+    "maxlat": 47.4508453,
+    "maxlon": 19.0866581
+  },
+  "geometry": [
+    { "lat": 47.4507746, "lon": 19.0860367 },
+    { "lat": 47.4503617, "lon": 19.0861667 },
+    { "lat": 47.4504325, "lon": 19.0866581 },
+    { "lat": 47.4508453, "lon": 19.0865281 },
+    { "lat": 47.4507746, "lon": 19.0860367 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "15",
+    "addr:postcode": "1095",
+    "addr:street": "Hídépítő utca",
+    "building": "yes",
+    "name": "Loacker Hulladékhasznosító Kft."
+  }
+},
+{
+  "type": "way",
+  "id": 224353698,
+  "bounds": {
+    "minlat": 47.4511227,
+    "minlon": 19.0888121,
+    "maxlat": 47.4512327,
+    "maxlon": 19.0889015
+  },
+  "geometry": [
+    { "lat": 47.4512327, "lon": 19.0889015 },
+    { "lat": 47.4511906, "lon": 19.0888346 },
+    { "lat": 47.4511227, "lon": 19.0888121 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Timót utca",
+    "oneway": "yes",
+    "sidewalk:both": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150013,
+  "bounds": {
+    "minlat": 47.4508212,
+    "minlon": 19.0887820,
+    "maxlat": 47.4510108,
+    "maxlon": 19.0888874
+  },
+  "geometry": [
+    { "lat": 47.4510108, "lon": 19.0887820 },
+    { "lat": 47.4508212, "lon": 19.0888874 }
+  ],
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "name": "Timót utca",
+    "shelter": "no",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 634150014,
+  "bounds": {
+    "minlat": 47.4486585,
+    "minlon": 19.0890507,
+    "maxlat": 47.4511421,
+    "maxlon": 19.0904290
+  },
+  "geometry": [
+    { "lat": 47.4511421, "lon": 19.0890507 },
+    { "lat": 47.4506915, "lon": 19.0893059 },
+    { "lat": 47.4493531, "lon": 19.0900425 },
+    { "lat": 47.4486585, "lon": 19.0904290 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150015,
+  "bounds": {
+    "minlat": 47.4485823,
+    "minlon": 19.0888874,
+    "maxlat": 47.4508212,
+    "maxlon": 19.0901575
+  },
+  "geometry": [
+    { "lat": 47.4508212, "lon": 19.0888874 },
+    { "lat": 47.4501000, "lon": 19.0892847 },
+    { "lat": 47.4492798, "lon": 19.0897479 },
+    { "lat": 47.4485823, "lon": 19.0901575 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634150016,
+  "bounds": {
+    "minlat": 47.4485279,
+    "minlon": 19.0904290,
+    "maxlat": 47.4486585,
+    "maxlon": 19.0905017
+  },
+  "geometry": [
+    { "lat": 47.4486585, "lon": 19.0904290 },
+    { "lat": 47.4485279, "lon": 19.0905017 }
+  ],
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "shelter": "no",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 25709936,
+  "bounds": {
+    "minlat": 47.4492746,
+    "minlon": 19.0936540,
+    "maxlat": 47.4498387,
+    "maxlon": 19.0964350
+  },
+  "geometry": [
+    { "lat": 47.4495808, "lon": 19.0964350 },
+    { "lat": 47.4497351, "lon": 19.0962026 },
+    { "lat": 47.4497865, "lon": 19.0961212 },
+    { "lat": 47.4498146, "lon": 19.0960592 },
+    { "lat": 47.4498255, "lon": 19.0960132 },
+    { "lat": 47.4498365, "lon": 19.0959430 },
+    { "lat": 47.4498387, "lon": 19.0958728 },
+    { "lat": 47.4498233, "lon": 19.0957762 },
+    { "lat": 47.4497900, "lon": 19.0956474 },
+    { "lat": 47.4496463, "lon": 19.0950916 },
+    { "lat": 47.4492746, "lon": 19.0936540 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "Fegyvergyár utca"
+  }
+},
+{
+  "type": "way",
+  "id": 317038492,
+  "bounds": {
+    "minlat": 47.4499032,
+    "minlon": 19.0934230,
+    "maxlat": 47.4506502,
+    "maxlon": 19.0945450
+  },
+  "geometry": [
+    { "lat": 47.4504547, "lon": 19.0934230 },
+    { "lat": 47.4506502, "lon": 19.0941874 },
+    { "lat": 47.4505043, "lon": 19.0942690 },
+    { "lat": 47.4505197, "lon": 19.0943292 },
+    { "lat": 47.4501341, "lon": 19.0945450 },
+    { "lat": 47.4499032, "lon": 19.0936423 },
+    { "lat": 47.4501079, "lon": 19.0935278 },
+    { "lat": 47.4502841, "lon": 19.0934292 },
+    { "lat": 47.4503041, "lon": 19.0935073 },
+    { "lat": 47.4504547, "lon": 19.0934230 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "building": "school",
+    "name": "Tanműhely"
+  }
+},
+{
+  "type": "way",
+  "id": 356216079,
+  "bounds": {
+    "minlat": 47.4472337,
+    "minlon": 19.0913157,
+    "maxlat": 47.4478417,
+    "maxlon": 19.0927825
+  },
+  "geometry": [
+    { "lat": 47.4475071, "lon": 19.0913157 },
+    { "lat": 47.4475741, "lon": 19.0915790 },
+    { "lat": 47.4475202, "lon": 19.0916090 },
+    { "lat": 47.4477181, "lon": 19.0923863 },
+    { "lat": 47.4477719, "lon": 19.0923563 },
+    { "lat": 47.4478417, "lon": 19.0926303 },
+    { "lat": 47.4475683, "lon": 19.0927825 },
+    { "lat": 47.4475022, "lon": 19.0925226 },
+    { "lat": 47.4475438, "lon": 19.0924994 },
+    { "lat": 47.4474799, "lon": 19.0922485 },
+    { "lat": 47.4474383, "lon": 19.0922716 },
+    { "lat": 47.4473655, "lon": 19.0919856 },
+    { "lat": 47.4474086, "lon": 19.0919617 },
+    { "lat": 47.4473450, "lon": 19.0917117 },
+    { "lat": 47.4473019, "lon": 19.0917356 },
+    { "lat": 47.4472337, "lon": 19.0914679 },
+    { "lat": 47.4475071, "lon": 19.0913157 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "158/C",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "amenity": "nightclub",
+    "building": "yes",
+    "capacity": "1580",
+    "contact:email": "info@arzenal.club",
+    "contact:facebook": "108172140579789",
+    "name": "Arzenál",
+    "operator": "Arzenal Club Kft.",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 356216131,
+  "bounds": {
+    "minlat": 47.4491359,
+    "minlon": 19.0910030,
+    "maxlat": 47.4495732,
+    "maxlon": 19.0913994
+  },
+  "geometry": [
+    { "lat": 47.4495278, "lon": 19.0910030 },
+    { "lat": 47.4495504, "lon": 19.0910918 },
+    { "lat": 47.4495732, "lon": 19.0911813 },
+    { "lat": 47.4491813, "lon": 19.0913994 },
+    { "lat": 47.4491359, "lon": 19.0912212 },
+    { "lat": 47.4495278, "lon": 19.0910030 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "158/A",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "yes",
+    "name": "Magyar Autóklub vizsgapont",
+    "phone": "+36 20 947 1102",
+    "shop": "car_repair",
+    "source": "Bing;survey"
+  }
+},
+{
+  "type": "way",
+  "id": 356216157,
+  "bounds": {
+    "minlat": 47.4456061,
+    "minlon": 19.0939849,
+    "maxlat": 47.4456650,
+    "maxlon": 19.0940174
+  },
+  "geometry": [
+    { "lat": 47.4456061, "lon": 19.0940174 },
+    { "lat": 47.4456650, "lon": 19.0939849 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "Bing",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 356216159,
+  "bounds": {
+    "minlat": 47.4456650,
+    "minlon": 19.0931930,
+    "maxlat": 47.4473489,
+    "maxlon": 19.0946535
+  },
+  "geometry": [
+    { "lat": 47.4456650, "lon": 19.0939849 },
+    { "lat": 47.4465091, "lon": 19.0935422 },
+    { "lat": 47.4468019, "lon": 19.0946535 },
+    { "lat": 47.4470741, "lon": 19.0944462 },
+    { "lat": 47.4471629, "lon": 19.0944046 },
+    { "lat": 47.4472219, "lon": 19.0945199 },
+    { "lat": 47.4473489, "lon": 19.0944274 },
+    { "lat": 47.4470435, "lon": 19.0931930 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 436904223,
+  "bounds": {
+    "minlat": 47.4470983,
+    "minlon": 19.0912037,
+    "maxlat": 47.4475312,
+    "maxlon": 19.0929073
+  },
+  "geometry": [
+    { "lat": 47.4470983, "lon": 19.0912037 },
+    { "lat": 47.4471192, "lon": 19.0912853 },
+    { "lat": 47.4471547, "lon": 19.0914236 },
+    { "lat": 47.4475312, "lon": 19.0929073 }
+  ],
+  "tags": {
+    "highway": "service",
+    "maxspeed": "5",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 874572554,
+  "bounds": {
+    "minlat": 47.4474741,
+    "minlon": 19.0909903,
+    "maxlat": 47.4484304,
+    "maxlon": 19.0919887
+  },
+  "geometry": [
+    { "lat": 47.4474741, "lon": 19.0909903 },
+    { "lat": 47.4474947, "lon": 19.0910741 },
+    { "lat": 47.4475304, "lon": 19.0912182 },
+    { "lat": 47.4475506, "lon": 19.0912997 },
+    { "lat": 47.4475705, "lon": 19.0913715 },
+    { "lat": 47.4476206, "lon": 19.0915785 },
+    { "lat": 47.4476671, "lon": 19.0917646 },
+    { "lat": 47.4477199, "lon": 19.0919887 },
+    { "lat": 47.4481724, "lon": 19.0917501 },
+    { "lat": 47.4484304, "lon": 19.0916194 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 874572555,
+  "bounds": {
+    "minlat": 47.4475705,
+    "minlon": 19.0911313,
+    "maxlat": 47.4480165,
+    "maxlon": 19.0913715
+  },
+  "geometry": [
+    { "lat": 47.4475705, "lon": 19.0913715 },
+    { "lat": 47.4480165, "lon": 19.0911313 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 916937085,
+  "bounds": {
+    "minlat": 47.4480165,
+    "minlon": 19.0911313,
+    "maxlat": 47.4481724,
+    "maxlon": 19.0917501
+  },
+  "geometry": [
+    { "lat": 47.4481724, "lon": 19.0917501 },
+    { "lat": 47.4481178, "lon": 19.0915287 },
+    { "lat": 47.4480723, "lon": 19.0913465 },
+    { "lat": 47.4480165, "lon": 19.0911313 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 916937086,
+  "bounds": {
+    "minlat": 47.4476206,
+    "minlon": 19.0913465,
+    "maxlat": 47.4480723,
+    "maxlon": 19.0915785
+  },
+  "geometry": [
+    { "lat": 47.4480723, "lon": 19.0913465 },
+    { "lat": 47.4476206, "lon": 19.0915785 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 916937087,
+  "bounds": {
+    "minlat": 47.4476671,
+    "minlon": 19.0915287,
+    "maxlat": 47.4481178,
+    "maxlon": 19.0917646
+  },
+  "geometry": [
+    { "lat": 47.4476671, "lon": 19.0917646 },
+    { "lat": 47.4481178, "lon": 19.0915287 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+},
+{
+  "type": "way",
+  "id": 916937088,
+  "bounds": {
+    "minlat": 47.4465346,
+    "minlon": 19.0910173,
+    "maxlat": 47.4480165,
+    "maxlon": 19.0932466
+  },
+  "geometry": [
+    { "lat": 47.4480165, "lon": 19.0911313 },
+    { "lat": 47.4479737, "lon": 19.0910650 },
+    { "lat": 47.4479120, "lon": 19.0910173 },
+    { "lat": 47.4475304, "lon": 19.0912182 },
+    { "lat": 47.4471547, "lon": 19.0914236 },
+    { "lat": 47.4465346, "lon": 19.0917697 },
+    { "lat": 47.4469266, "lon": 19.0932466 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 916937089,
+  "bounds": {
+    "minlat": 47.4464961,
+    "minlon": 19.0927072,
+    "maxlat": 47.4478765,
+    "maxlon": 19.0935422
+  },
+  "geometry": [
+    { "lat": 47.4478765, "lon": 19.0927072 },
+    { "lat": 47.4475312, "lon": 19.0929073 },
+    { "lat": 47.4470435, "lon": 19.0931930 },
+    { "lat": 47.4469266, "lon": 19.0932466 },
+    { "lat": 47.4464961, "lon": 19.0934886 },
+    { "lat": 47.4465091, "lon": 19.0935422 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1170350503,
+  "bounds": {
+    "minlat": 47.4448513,
+    "minlon": 19.0941959,
+    "maxlat": 47.4468019,
+    "maxlon": 19.0953407
+  },
+  "geometry": [
+    { "lat": 47.4468019, "lon": 19.0946535 },
+    { "lat": 47.4459549, "lon": 19.0952066 },
+    { "lat": 47.4457073, "lon": 19.0953313 },
+    { "lat": 47.4455349, "lon": 19.0953407 },
+    { "lat": 47.4453762, "lon": 19.0952964 },
+    { "lat": 47.4452819, "lon": 19.0952200 },
+    { "lat": 47.4450583, "lon": 19.0949403 },
+    { "lat": 47.4449354, "lon": 19.0947157 },
+    { "lat": 47.4448883, "lon": 19.0945320 },
+    { "lat": 47.4448513, "lon": 19.0941959 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1387071337,
+  "bounds": {
+    "minlat": 47.4484304,
+    "minlon": 19.0916194,
+    "maxlat": 47.4489814,
+    "maxlon": 19.0935703
+  },
+  "geometry": [
+    { "lat": 47.4484304, "lon": 19.0916194 },
+    { "lat": 47.4485170, "lon": 19.0919261 },
+    { "lat": 47.4486211, "lon": 19.0922946 },
+    { "lat": 47.4488361, "lon": 19.0930558 },
+    { "lat": 47.4489814, "lon": 19.0935703 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1387071338,
+  "bounds": {
+    "minlat": 47.4489814,
+    "minlon": 19.0930353,
+    "maxlat": 47.4499966,
+    "maxlon": 19.0935703
+  },
+  "geometry": [
+    { "lat": 47.4489814, "lon": 19.0935703 },
+    { "lat": 47.4499966, "lon": 19.0930353 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1387071339,
+  "bounds": {
+    "minlat": 47.4488361,
+    "minlon": 19.0928085,
+    "maxlat": 47.4492352,
+    "maxlon": 19.0930558
+  },
+  "geometry": [
+    { "lat": 47.4488361, "lon": 19.0930558 },
+    { "lat": 47.4492352, "lon": 19.0928085 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1387071340,
+  "bounds": {
+    "minlat": 47.4486211,
+    "minlon": 19.0918646,
+    "maxlat": 47.4494133,
+    "maxlon": 19.0922946
+  },
+  "geometry": [
+    { "lat": 47.4486211, "lon": 19.0922946 },
+    { "lat": 47.4494133, "lon": 19.0918646 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1387071341,
+  "bounds": {
+    "minlat": 47.4485170,
+    "minlon": 19.0914249,
+    "maxlat": 47.4495307,
+    "maxlon": 19.0919261
+  },
+  "geometry": [
+    { "lat": 47.4485170, "lon": 19.0919261 },
+    { "lat": 47.4490383, "lon": 19.0916462 },
+    { "lat": 47.4492352, "lon": 19.0916014 },
+    { "lat": 47.4495307, "lon": 19.0914249 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 48852709,
+  "bounds": {
+    "minlat": 47.4515834,
+    "minlon": 19.0866941,
+    "maxlat": 47.4519222,
+    "maxlon": 19.0869651
+  },
+  "geometry": [
+    { "lat": 47.4518954, "lon": 19.0866941 },
+    { "lat": 47.4515834, "lon": 19.0868226 },
+    { "lat": 47.4516102, "lon": 19.0869651 },
+    { "lat": 47.4519222, "lon": 19.0868367 },
+    { "lat": 47.4518954, "lon": 19.0866941 }
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Soroksári út rendező felvételi épület",
+    "railway": "signal_box",
+    "railway:local_operated": "yes",
+    "railway:ref": "BKR",
+    "railway:signal_box": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 51166407,
+  "bounds": {
+    "minlat": 47.4557985,
+    "minlon": 19.0862740,
+    "maxlat": 47.4567626,
+    "maxlon": 19.0893823
+  },
+  "geometry": [
+    { "lat": 47.4567626, "lon": 19.0893823 },
+    { "lat": 47.4567552, "lon": 19.0893593 },
+    { "lat": 47.4567205, "lon": 19.0892507 },
+    { "lat": 47.4567055, "lon": 19.0892036 },
+    { "lat": 47.4559700, "lon": 19.0868996 },
+    { "lat": 47.4558859, "lon": 19.0866318 },
+    { "lat": 47.4558697, "lon": 19.0865825 },
+    { "lat": 47.4558425, "lon": 19.0864956 },
+    { "lat": 47.4558153, "lon": 19.0864086 },
+    { "lat": 47.4557985, "lon": 19.0862740 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Kén utca",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 88276708,
+  "bounds": {
+    "minlat": 47.4548501,
+    "minlon": 19.0864198,
+    "maxlat": 47.4552111,
+    "maxlon": 19.0866411
+  },
+  "geometry": [
+    { "lat": 47.4548501, "lon": 19.0866411 },
+    { "lat": 47.4550736, "lon": 19.0865156 },
+    { "lat": 47.4552111, "lon": 19.0864198 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 88276758,
+  "bounds": {
+    "minlat": 47.4536536,
+    "minlon": 19.0866411,
+    "maxlat": 47.4548501,
+    "maxlon": 19.0873304
+  },
+  "geometry": [
+    { "lat": 47.4536536, "lon": 19.0873304 },
+    { "lat": 47.4546510, "lon": 19.0867590 },
+    { "lat": 47.4548501, "lon": 19.0866411 }
+  ],
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "light_rail": "yes",
+    "lit": "yes",
+    "public_transport": "platform",
+    "railway": "platform",
+    "shelter": "no",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 131013717,
+  "bounds": {
+    "minlat": 47.4537668,
+    "minlon": 19.0856962,
+    "maxlat": 47.4538118,
+    "maxlon": 19.0858328
+  },
+  "geometry": [
+    { "lat": 47.4538118, "lon": 19.0858328 },
+    { "lat": 47.4537668, "lon": 19.0856962 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 131013718,
+  "bounds": {
+    "minlat": 47.4543725,
+    "minlon": 19.0845155,
+    "maxlat": 47.4547863,
+    "maxlon": 19.0848730
+  },
+  "geometry": [
+    { "lat": 47.4543725, "lon": 19.0845155 },
+    { "lat": 47.4544173, "lon": 19.0845677 },
+    { "lat": 47.4547863, "lon": 19.0848730 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 131013720,
+  "bounds": {
+    "minlat": 47.4533251,
+    "minlon": 19.0854408,
+    "maxlat": 47.4537432,
+    "maxlon": 19.0859854
+  },
+  "geometry": [
+    { "lat": 47.4533251, "lon": 19.0854474 },
+    { "lat": 47.4533587, "lon": 19.0854408 },
+    { "lat": 47.4533930, "lon": 19.0854474 },
+    { "lat": 47.4534296, "lon": 19.0854879 },
+    { "lat": 47.4536369, "lon": 19.0858040 },
+    { "lat": 47.4537432, "lon": 19.0859854 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Hídépítő utca"
+  }
+},
+{
+  "type": "way",
+  "id": 195980041,
+  "bounds": {
+    "minlat": 47.4561016,
+    "minlon": 19.0859241,
+    "maxlat": 47.4562827,
+    "maxlon": 19.0864331
+  },
+  "geometry": [
+    { "lat": 47.4561900, "lon": 19.0859241 },
+    { "lat": 47.4562181, "lon": 19.0859969 },
+    { "lat": 47.4562827, "lon": 19.0861639 },
+    { "lat": 47.4561016, "lon": 19.0863032 },
+    { "lat": 47.4561493, "lon": 19.0864331 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 200946297,
+  "bounds": {
+    "minlat": 47.4558859,
+    "minlon": 19.0864331,
+    "maxlat": 47.4561493,
+    "maxlon": 19.0866318
+  },
+  "geometry": [
+    { "lat": 47.4561493, "lon": 19.0864331 },
+    { "lat": 47.4558859, "lon": 19.0866318 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 200946298,
+  "bounds": {
+    "minlat": 47.4568535,
+    "minlon": 19.0859630,
+    "maxlat": 47.4571517,
+    "maxlon": 19.0867443
+  },
+  "geometry": [
+    { "lat": 47.4568535, "lon": 19.0859630 },
+    { "lat": 47.4571517, "lon": 19.0867443 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 200946299,
+  "bounds": {
+    "minlat": 47.4564850,
+    "minlon": 19.0862226,
+    "maxlat": 47.4568192,
+    "maxlon": 19.0871821
+  },
+  "geometry": [
+    { "lat": 47.4564850, "lon": 19.0862226 },
+    { "lat": 47.4568192, "lon": 19.0871821 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 200946300,
+  "bounds": {
+    "minlat": 47.4562827,
+    "minlon": 19.0860764,
+    "maxlat": 47.4564453,
+    "maxlon": 19.0862157
+  },
+  "geometry": [
+    { "lat": 47.4562827, "lon": 19.0861639 },
+    { "lat": 47.4563953, "lon": 19.0860764 },
+    { "lat": 47.4564453, "lon": 19.0862157 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 200946301,
+  "bounds": {
+    "minlat": 47.4561493,
+    "minlon": 19.0858670,
+    "maxlat": 47.4569635,
+    "maxlon": 19.0864331
+  },
+  "geometry": [
+    { "lat": 47.4561493, "lon": 19.0864331 },
+    { "lat": 47.4564453, "lon": 19.0862157 },
+    { "lat": 47.4564850, "lon": 19.0862226 },
+    { "lat": 47.4565537, "lon": 19.0862184 },
+    { "lat": 47.4568535, "lon": 19.0859630 },
+    { "lat": 47.4569635, "lon": 19.0858670 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353685,
+  "bounds": {
+    "minlat": 47.4548356,
+    "minlon": 19.0868778,
+    "maxlat": 47.4549940,
+    "maxlon": 19.0871166
+  },
+  "geometry": [
+    { "lat": 47.4548356, "lon": 19.0871166 },
+    { "lat": 47.4548920, "lon": 19.0870031 },
+    { "lat": 47.4549940, "lon": 19.0868778 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "primary_link",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Illatos út",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353687,
+  "bounds": {
+    "minlat": 47.4548422,
+    "minlon": 19.0867074,
+    "maxlat": 47.4549706,
+    "maxlon": 19.0869595
+  },
+  "geometry": [
+    { "lat": 47.4549706, "lon": 19.0867074 },
+    { "lat": 47.4548770, "lon": 19.0868019 },
+    { "lat": 47.4548553, "lon": 19.0868749 },
+    { "lat": 47.4548422, "lon": 19.0869595 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Illatos út",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;slight_left"
+  }
+},
+{
+  "type": "way",
+  "id": 224353690,
+  "bounds": {
+    "minlat": 47.4557985,
+    "minlon": 19.0860618,
+    "maxlat": 47.4558314,
+    "maxlon": 19.0862740
+  },
+  "geometry": [
+    { "lat": 47.4558314, "lon": 19.0860618 },
+    { "lat": 47.4558086, "lon": 19.0861794 },
+    { "lat": 47.4557985, "lon": 19.0862740 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "name": "Kén utca",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353691,
+  "bounds": {
+    "minlat": 47.4556223,
+    "minlon": 19.0862408,
+    "maxlat": 47.4557985,
+    "maxlon": 19.0862740
+  },
+  "geometry": [
+    { "lat": 47.4557985, "lon": 19.0862740 },
+    { "lat": 47.4557018, "lon": 19.0862452 },
+    { "lat": 47.4556223, "lon": 19.0862408 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Kén utca",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "smoothness": "good",
+    "source:maxspeed": "HU:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353693,
+  "bounds": {
+    "minlat": 47.4549940,
+    "minlon": 19.0866380,
+    "maxlat": 47.4553563,
+    "maxlon": 19.0868778
+  },
+  "geometry": [
+    { "lat": 47.4549940, "lon": 19.0868778 },
+    { "lat": 47.4551213, "lon": 19.0868082 },
+    { "lat": 47.4553563, "lon": 19.0866380 }
+  ],
+  "tags": {
+    "cycleway:right": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 224353699,
+  "bounds": {
+    "minlat": 47.4557120,
+    "minlon": 19.0865825,
+    "maxlat": 47.4558697,
+    "maxlon": 19.0867026
+  },
+  "geometry": [
+    { "lat": 47.4558697, "lon": 19.0865825 },
+    { "lat": 47.4557120, "lon": 19.0867026 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 224353705,
+  "bounds": {
+    "minlat": 47.4555369,
+    "minlon": 19.0866727,
+    "maxlat": 47.4558053,
+    "maxlon": 19.0870016
+  },
+  "geometry": [
+    { "lat": 47.4555369, "lon": 19.0867358 },
+    { "lat": 47.4556251, "lon": 19.0866727 },
+    { "lat": 47.4557120, "lon": 19.0867026 },
+    { "lat": 47.4558053, "lon": 19.0870016 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 224353710,
+  "bounds": {
+    "minlat": 47.4553563,
+    "minlon": 19.0866380,
+    "maxlat": 47.4559700,
+    "maxlon": 19.0870863
+  },
+  "geometry": [
+    { "lat": 47.4553563, "lon": 19.0866380 },
+    { "lat": 47.4554916, "lon": 19.0866720 },
+    { "lat": 47.4555369, "lon": 19.0867358 },
+    { "lat": 47.4555344, "lon": 19.0868236 },
+    { "lat": 47.4556209, "lon": 19.0870810 },
+    { "lat": 47.4556871, "lon": 19.0870863 },
+    { "lat": 47.4558053, "lon": 19.0870016 },
+    { "lat": 47.4558876, "lon": 19.0869506 },
+    { "lat": 47.4559700, "lon": 19.0868996 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "highway": "service",
+    "oneway": "yes",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 356631211,
+  "bounds": {
+    "minlat": 47.4547553,
+    "minlon": 19.0869323,
+    "maxlat": 47.4553166,
+    "maxlon": 19.0883178
+  },
+  "geometry": [
+    { "lat": 47.4547553, "lon": 19.0882791 },
+    { "lat": 47.4548156, "lon": 19.0879630 },
+    { "lat": 47.4548903, "lon": 19.0879942 },
+    { "lat": 47.4549961, "lon": 19.0874395 },
+    { "lat": 47.4549214, "lon": 19.0874083 },
+    { "lat": 47.4549766, "lon": 19.0871189 },
+    { "lat": 47.4550113, "lon": 19.0870646 },
+    { "lat": 47.4552661, "lon": 19.0869323 },
+    { "lat": 47.4553166, "lon": 19.0870715 },
+    { "lat": 47.4550741, "lon": 19.0872010 },
+    { "lat": 47.4550632, "lon": 19.0872585 },
+    { "lat": 47.4551407, "lon": 19.0872909 },
+    { "lat": 47.4549719, "lon": 19.0881760 },
+    { "lat": 47.4548823, "lon": 19.0881386 },
+    { "lat": 47.4548481, "lon": 19.0883178 },
+    { "lat": 47.4547553, "lon": 19.0882791 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "2-4",
+    "addr:postcode": "1097",
+    "addr:street": "Illatos út",
+    "amenity": "school",
+    "building": "school",
+    "building:levels": "4",
+    "education": "school",
+    "email": "jaschikinfo@gmail.com",
+    "name": "Jaschik Álmos Művészeti Szakgimnázium és Technikum",
+    "phone": "+36 1 280 6388;+36 1 282 6645",
+    "ref:HU:om": "035384/001",
+    "roof:levels": "0",
+    "roof:shape": "mansard",
+    "website": "http://www.jaschikmuveszeti.hu/"
+  }
+},
+{
+  "type": "way",
+  "id": 356631213,
+  "bounds": {
+    "minlat": 47.4543415,
+    "minlon": 19.0899901,
+    "maxlat": 47.4546133,
+    "maxlon": 19.0905665
+  },
+  "geometry": [
+    { "lat": 47.4546133, "lon": 19.0904514 },
+    { "lat": 47.4544004, "lon": 19.0905665 },
+    { "lat": 47.4543415, "lon": 19.0903283 },
+    { "lat": 47.4543998, "lon": 19.0902967 },
+    { "lat": 47.4543795, "lon": 19.0902149 },
+    { "lat": 47.4544270, "lon": 19.0901892 },
+    { "lat": 47.4544092, "lon": 19.0901175 },
+    { "lat": 47.4544604, "lon": 19.0900899 },
+    { "lat": 47.4544432, "lon": 19.0900204 },
+    { "lat": 47.4544992, "lon": 19.0899901 },
+    { "lat": 47.4546133, "lon": 19.0904514 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "6",
+    "addr:postcode": "1097",
+    "addr:street": "Illatos út",
+    "building": "office",
+    "building:levels": "2",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 356631244,
+  "bounds": {
+    "minlat": 47.4531071,
+    "minlon": 19.0876615,
+    "maxlat": 47.4542909,
+    "maxlon": 19.0888295
+  },
+  "geometry": [
+    { "lat": 47.4531071, "lon": 19.0881873 },
+    { "lat": 47.4539620, "lon": 19.0877201 },
+    { "lat": 47.4539945, "lon": 19.0877044 },
+    { "lat": 47.4540671, "lon": 19.0876669 },
+    { "lat": 47.4541006, "lon": 19.0876615 },
+    { "lat": 47.4541242, "lon": 19.0876776 },
+    { "lat": 47.4541442, "lon": 19.0877058 },
+    { "lat": 47.4542909, "lon": 19.0882823 },
+    { "lat": 47.4532714, "lon": 19.0888295 },
+    { "lat": 47.4531071, "lon": 19.0881873 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "138-142",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "commercial",
+    "building:levels": "3",
+    "building:use": "retail",
+    "contact:website": "https://illacenter.hu/",
+    "name": "Illa Center bevásárlóközpont és irodaház",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 356631290,
+  "bounds": {
+    "minlat": 47.4519795,
+    "minlon": 19.0883540,
+    "maxlat": 47.4529282,
+    "maxlon": 19.0892231
+  },
+  "geometry": [
+    { "lat": 47.4520888, "lon": 19.0892231 },
+    { "lat": 47.4519795, "lon": 19.0887934 },
+    { "lat": 47.4522316, "lon": 19.0886532 },
+    { "lat": 47.4522385, "lon": 19.0886806 },
+    { "lat": 47.4528258, "lon": 19.0883540 },
+    { "lat": 47.4529282, "lon": 19.0887565 },
+    { "lat": 47.4520888, "lon": 19.0892231 }
+  ],
+  "tags": {
+    "building": "industrial",
+    "building:levels": "4",
+    "name": "Gipszkarton",
+    "roof:shape": "double_saltbox",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 378357984,
+  "bounds": {
+    "minlat": 47.4564717,
+    "minlon": 19.0856877,
+    "maxlat": 47.4568789,
+    "maxlon": 19.0861132
+  },
+  "geometry": [
+    { "lat": 47.4567955, "lon": 19.0856877 },
+    { "lat": 47.4568218, "lon": 19.0857588 },
+    { "lat": 47.4568447, "lon": 19.0857402 },
+    { "lat": 47.4568789, "lon": 19.0858326 },
+    { "lat": 47.4565322, "lon": 19.0861132 },
+    { "lat": 47.4564717, "lon": 19.0859498 },
+    { "lat": 47.4566412, "lon": 19.0858127 },
+    { "lat": 47.4567955, "lon": 19.0856877 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "132",
+    "addr:postcode": "1095",
+    "addr:street": "Soroksári út",
+    "building": "hotel",
+    "building:levels": "6",
+    "check_date": "2025-12-15",
+    "contact:email": "reception@canada-hotel.hu",
+    "contact:facebook": "https://www.facebook.com/canadahotelbudapest",
+    "contact:fax": "+36 1 920 1109",
+    "contact:mobile": "+36 30 380 9404",
+    "contact:phone": "+36 1 920 1100",
+    "contact:website": "http://www.canadahotelbudapest.hu/",
+    "name": "Canada Hotel Budapest",
+    "rooms": "80",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 511364171,
+  "bounds": {
+    "minlat": 47.4549706,
+    "minlon": 19.0862408,
+    "maxlat": 47.4556223,
+    "maxlon": 19.0867074
+  },
+  "geometry": [
+    { "lat": 47.4556223, "lon": 19.0862408 },
+    { "lat": 47.4552617, "lon": 19.0864972 },
+    { "lat": 47.4549706, "lon": 19.0867074 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;slight_left|through|through",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 634133724,
+  "bounds": {
+    "minlat": 47.4549188,
+    "minlon": 19.0864505,
+    "maxlat": 47.4557652,
+    "maxlon": 19.0870816
+  },
+  "geometry": [
+    { "lat": 47.4557652, "lon": 19.0864505 },
+    { "lat": 47.4554916, "lon": 19.0866720 },
+    { "lat": 47.4551382, "lon": 19.0869420 },
+    { "lat": 47.4549188, "lon": 19.0870816 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634133726,
+  "bounds": {
+    "minlat": 47.4552111,
+    "minlon": 19.0863171,
+    "maxlat": 47.4553426,
+    "maxlon": 19.0864198
+  },
+  "geometry": [
+    { "lat": 47.4552111, "lon": 19.0864198 },
+    { "lat": 47.4553426, "lon": 19.0863171 }
+  ],
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "shelter": "no",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 634138561,
+  "bounds": {
+    "minlat": 47.4516893,
+    "minlon": 19.0871121,
+    "maxlat": 47.4547278,
+    "maxlon": 19.0887395
+  },
+  "geometry": [
+    { "lat": 47.4547278, "lon": 19.0871121 },
+    { "lat": 47.4541198, "lon": 19.0874259 },
+    { "lat": 47.4530404, "lon": 19.0880104 },
+    { "lat": 47.4528204, "lon": 19.0881295 },
+    { "lat": 47.4520929, "lon": 19.0885235 },
+    { "lat": 47.4516893, "lon": 19.0887395 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634138563,
+  "bounds": {
+    "minlat": 47.4515557,
+    "minlon": 19.0887395,
+    "maxlat": 47.4516893,
+    "maxlon": 19.0888140
+  },
+  "geometry": [
+    { "lat": 47.4516893, "lon": 19.0887395 },
+    { "lat": 47.4515557, "lon": 19.0888140 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "shelter": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 660920210,
+  "bounds": {
+    "minlat": 47.4548422,
+    "minlon": 19.0868778,
+    "maxlat": 47.4549940,
+    "maxlon": 19.0869595
+  },
+  "geometry": [
+    { "lat": 47.4548422, "lon": 19.0869595 },
+    { "lat": 47.4549940, "lon": 19.0868778 }
+  ],
+  "tags": {
+    "cycleway:right": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 660920211,
+  "bounds": {
+    "minlat": 47.4538580,
+    "minlon": 19.0869860,
+    "maxlat": 47.4547888,
+    "maxlon": 19.0874494
+  },
+  "geometry": [
+    { "lat": 47.4538580, "lon": 19.0874494 },
+    { "lat": 47.4546600, "lon": 19.0870451 },
+    { "lat": 47.4547072, "lon": 19.0870213 },
+    { "lat": 47.4547888, "lon": 19.0869860 }
+  ],
+  "tags": {
+    "cycleway:right": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|through;right",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 667661304,
+  "bounds": {
+    "minlat": 47.4567626,
+    "minlon": 19.0893823,
+    "maxlat": 47.4568019,
+    "maxlon": 19.0895026
+  },
+  "geometry": [
+    { "lat": 47.4568019, "lon": 19.0895026 },
+    { "lat": 47.4567948, "lon": 19.0894809 },
+    { "lat": 47.4567692, "lon": 19.0894026 },
+    { "lat": 47.4567626, "lon": 19.0893823 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Kén utca",
+    "sidewalk": "left",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 736751125,
+  "bounds": {
+    "minlat": 47.4572445,
+    "minlon": 19.0852676,
+    "maxlat": 47.4574785,
+    "maxlon": 19.0854581
+  },
+  "geometry": [
+    { "lat": 47.4574785, "lon": 19.0852676 },
+    { "lat": 47.4572445, "lon": 19.0854581 }
+  ],
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree_row"
+  }
+},
+{
+  "type": "way",
+  "id": 736751127,
+  "bounds": {
+    "minlat": 47.4571089,
+    "minlon": 19.0846229,
+    "maxlat": 47.4576710,
+    "maxlon": 19.0850978
+  },
+  "geometry": [
+    { "lat": 47.4571089, "lon": 19.0850978 },
+    { "lat": 47.4576710, "lon": 19.0846229 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|through;right",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 736751128,
+  "bounds": {
+    "minlat": 47.4553563,
+    "minlon": 19.0850978,
+    "maxlat": 47.4571089,
+    "maxlon": 19.0866380
+  },
+  "geometry": [
+    { "lat": 47.4553563, "lon": 19.0866380 },
+    { "lat": 47.4556787, "lon": 19.0863714 },
+    { "lat": 47.4557985, "lon": 19.0862740 },
+    { "lat": 47.4558824, "lon": 19.0861919 },
+    { "lat": 47.4561900, "lon": 19.0859241 },
+    { "lat": 47.4567708, "lon": 19.0854018 },
+    { "lat": 47.4571089, "lon": 19.0850978 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 736751132,
+  "bounds": {
+    "minlat": 47.4548356,
+    "minlon": 19.0869595,
+    "maxlat": 47.4548422,
+    "maxlon": 19.0871166
+  },
+  "geometry": [
+    { "lat": 47.4548422, "lon": 19.0869595 },
+    { "lat": 47.4548356, "lon": 19.0871166 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Illatos út",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "turn:lanes": "slight_left"
+  }
+},
+{
+  "type": "way",
+  "id": 781898919,
+  "bounds": {
+    "minlat": 47.4542566,
+    "minlon": 19.0877653,
+    "maxlat": 47.4543995,
+    "maxlon": 19.0883434
+  },
+  "geometry": [
+    { "lat": 47.4543995, "lon": 19.0877653 },
+    { "lat": 47.4542566, "lon": 19.0878452 },
+    { "lat": 47.4543814, "lon": 19.0883434 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898920,
+  "bounds": {
+    "minlat": 47.4535365,
+    "minlon": 19.0888286,
+    "maxlat": 47.4536316,
+    "maxlon": 19.0891950
+  },
+  "geometry": [
+    { "lat": 47.4535365, "lon": 19.0888286 },
+    { "lat": 47.4536316, "lon": 19.0891950 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898921,
+  "bounds": {
+    "minlat": 47.4536882,
+    "minlon": 19.0887447,
+    "maxlat": 47.4537774,
+    "maxlon": 19.0891119
+  },
+  "geometry": [
+    { "lat": 47.4536882, "lon": 19.0887447 },
+    { "lat": 47.4537774, "lon": 19.0891119 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898922,
+  "bounds": {
+    "minlat": 47.4538312,
+    "minlon": 19.0886656,
+    "maxlat": 47.4539177,
+    "maxlon": 19.0890319
+  },
+  "geometry": [
+    { "lat": 47.4538312, "lon": 19.0886656 },
+    { "lat": 47.4539177, "lon": 19.0890319 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898923,
+  "bounds": {
+    "minlat": 47.4539725,
+    "minlon": 19.0885875,
+    "maxlat": 47.4540626,
+    "maxlon": 19.0889493
+  },
+  "geometry": [
+    { "lat": 47.4539725, "lon": 19.0885875 },
+    { "lat": 47.4540166, "lon": 19.0887647 },
+    { "lat": 47.4540626, "lon": 19.0889493 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898924,
+  "bounds": {
+    "minlat": 47.4532506,
+    "minlon": 19.0883434,
+    "maxlat": 47.4543814,
+    "maxlon": 19.0889911
+  },
+  "geometry": [
+    { "lat": 47.4543814, "lon": 19.0883434 },
+    { "lat": 47.4543236, "lon": 19.0883792 },
+    { "lat": 47.4541142, "lon": 19.0885091 },
+    { "lat": 47.4539725, "lon": 19.0885875 },
+    { "lat": 47.4538312, "lon": 19.0886656 },
+    { "lat": 47.4536882, "lon": 19.0887447 },
+    { "lat": 47.4535365, "lon": 19.0888286 },
+    { "lat": 47.4533697, "lon": 19.0889208 },
+    { "lat": 47.4532506, "lon": 19.0889911 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898925,
+  "bounds": {
+    "minlat": 47.4541142,
+    "minlon": 19.0885091,
+    "maxlat": 47.4542067,
+    "maxlon": 19.0888926
+  },
+  "geometry": [
+    { "lat": 47.4542067, "lon": 19.0888926 },
+    { "lat": 47.4541142, "lon": 19.0885091 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898926,
+  "bounds": {
+    "minlat": 47.4530714,
+    "minlon": 19.0874778,
+    "maxlat": 47.4544507,
+    "maxlon": 19.0889248
+  },
+  "geometry": [
+    { "lat": 47.4542738, "lon": 19.0889248 },
+    { "lat": 47.4543814, "lon": 19.0883434 },
+    { "lat": 47.4544507, "lon": 19.0879686 },
+    { "lat": 47.4544414, "lon": 19.0879319 },
+    { "lat": 47.4543995, "lon": 19.0877653 },
+    { "lat": 47.4543400, "lon": 19.0875287 },
+    { "lat": 47.4543156, "lon": 19.0874825 },
+    { "lat": 47.4542947, "lon": 19.0874778 },
+    { "lat": 47.4541963, "lon": 19.0874898 },
+    { "lat": 47.4541062, "lon": 19.0875383 },
+    { "lat": 47.4531847, "lon": 19.0880343 },
+    { "lat": 47.4530714, "lon": 19.0880699 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898927,
+  "bounds": {
+    "minlat": 47.4529416,
+    "minlon": 19.0879490,
+    "maxlat": 47.4530714,
+    "maxlon": 19.0880699
+  },
+  "geometry": [
+    { "lat": 47.4529416, "lon": 19.0879490 },
+    { "lat": 47.4529798, "lon": 19.0879619 },
+    { "lat": 47.4530251, "lon": 19.0879928 },
+    { "lat": 47.4530404, "lon": 19.0880104 },
+    { "lat": 47.4530587, "lon": 19.0880316 },
+    { "lat": 47.4530714, "lon": 19.0880699 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898928,
+  "bounds": {
+    "minlat": 47.4530705,
+    "minlon": 19.0880699,
+    "maxlat": 47.4545156,
+    "maxlon": 19.0893137
+  },
+  "geometry": [
+    { "lat": 47.4545156, "lon": 19.0890845 },
+    { "lat": 47.4544345, "lon": 19.0890420 },
+    { "lat": 47.4544070, "lon": 19.0890219 },
+    { "lat": 47.4542738, "lon": 19.0889248 },
+    { "lat": 47.4542067, "lon": 19.0888926 },
+    { "lat": 47.4541433, "lon": 19.0889034 },
+    { "lat": 47.4540626, "lon": 19.0889493 },
+    { "lat": 47.4539177, "lon": 19.0890319 },
+    { "lat": 47.4537774, "lon": 19.0891119 },
+    { "lat": 47.4536316, "lon": 19.0891950 },
+    { "lat": 47.4534232, "lon": 19.0893137 },
+    { "lat": 47.4533706, "lon": 19.0893057 },
+    { "lat": 47.4533235, "lon": 19.0892547 },
+    { "lat": 47.4532999, "lon": 19.0891904 },
+    { "lat": 47.4532506, "lon": 19.0889911 },
+    { "lat": 47.4530913, "lon": 19.0883481 },
+    { "lat": 47.4530705, "lon": 19.0882543 },
+    { "lat": 47.4530732, "lon": 19.0881738 },
+    { "lat": 47.4530732, "lon": 19.0881000 },
+    { "lat": 47.4530714, "lon": 19.0880699 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 788269329,
+  "bounds": {
+    "minlat": 47.4537010,
+    "minlon": 19.0859854,
+    "maxlat": 47.4537432,
+    "maxlon": 19.0863107
+  },
+  "geometry": [
+    { "lat": 47.4537432, "lon": 19.0859854 },
+    { "lat": 47.4537010, "lon": 19.0863107 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 833843083,
+  "bounds": {
+    "minlat": 47.4527859,
+    "minlon": 19.0899615,
+    "maxlat": 47.4529587,
+    "maxlon": 19.0901486
+  },
+  "geometry": [
+    { "lat": 47.4529317, "lon": 19.0899615 },
+    { "lat": 47.4529587, "lon": 19.0900668 },
+    { "lat": 47.4528129, "lon": 19.0901486 },
+    { "lat": 47.4527859, "lon": 19.0900433 },
+    { "lat": 47.4529317, "lon": 19.0899615 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "addr:housenumber": "4/A",
+    "addr:postcode": "1097",
+    "addr:street": "Timót utca",
+    "building": "retail",
+    "email": "info@polonium.hu",
+    "name": "Polonium Pólónagyker",
+    "opening_hours": "Mo-Th 08:00-16:00; Fr 08:00-15:30",
+    "operator": "POLONIUM TRADE Kft.",
+    "phone": "+36 20 912 6731",
+    "shop": "clothes",
+    "website": "https://polonium.hu/"
+  }
+},
+{
+  "type": "way",
+  "id": 902645010,
+  "bounds": {
+    "minlat": 47.4547888,
+    "minlon": 19.0869595,
+    "maxlat": 47.4548422,
+    "maxlon": 19.0869860
+  },
+  "geometry": [
+    { "lat": 47.4547888, "lon": 19.0869860 },
+    { "lat": 47.4548422, "lon": 19.0869595 }
+  ],
+  "tags": {
+    "cycleway:right": "share_busway",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 902645011,
+  "bounds": {
+    "minlat": 47.4546945,
+    "minlon": 19.0868613,
+    "maxlat": 47.4547888,
+    "maxlon": 19.0869860
+  },
+  "geometry": [
+    { "lat": 47.4547888, "lon": 19.0869860 },
+    { "lat": 47.4546945, "lon": 19.0868613 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Illatos út",
+    "oneway": "yes",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "no",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 902645012,
+  "bounds": {
+    "minlat": 47.4547888,
+    "minlon": 19.0869860,
+    "maxlat": 47.4548356,
+    "maxlon": 19.0871166
+  },
+  "geometry": [
+    { "lat": 47.4548356, "lon": 19.0871166 },
+    { "lat": 47.4547888, "lon": 19.0869860 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "HU:urban",
+    "name": "Illatos út",
+    "oneway": "no",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "no",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 958384004,
+  "bounds": {
+    "minlat": 47.4556223,
+    "minlon": 19.0855520,
+    "maxlat": 47.4563889,
+    "maxlon": 19.0862408
+  },
+  "geometry": [
+    { "lat": 47.4563889, "lon": 19.0855520 },
+    { "lat": 47.4558698, "lon": 19.0860264 },
+    { "lat": 47.4558314, "lon": 19.0860618 },
+    { "lat": 47.4556223, "lon": 19.0862408 }
+  ],
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:hgv": "50",
+    "name": "Soroksári út",
+    "oneway": "yes",
+    "priority_road": "yes",
+    "ref": "5",
+    "shoulder": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;slight_left|through|through|through",
+    "wikidata": "Q115707509"
+  }
+},
+{
+  "type": "way",
+  "id": 958384005,
+  "bounds": {
+    "minlat": 47.4563835,
+    "minlon": 19.0851584,
+    "maxlat": 47.4564957,
+    "maxlon": 19.0854553
+  },
+  "geometry": [
+    { "lat": 47.4564957, "lon": 19.0854553 },
+    { "lat": 47.4564731, "lon": 19.0853954 },
+    { "lat": 47.4564616, "lon": 19.0853650 },
+    { "lat": 47.4564461, "lon": 19.0853239 },
+    { "lat": 47.4563835, "lon": 19.0851584 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1170350491,
+  "bounds": {
+    "minlat": 47.4526977,
+    "minlon": 19.0890660,
+    "maxlat": 47.4528519,
+    "maxlon": 19.0896597
+  },
+  "geometry": [
+    { "lat": 47.4526977, "lon": 19.0890660 },
+    { "lat": 47.4528519, "lon": 19.0896597 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1170350492,
+  "bounds": {
+    "minlat": 47.4523114,
+    "minlon": 19.0892941,
+    "maxlat": 47.4524638,
+    "maxlon": 19.0898824
+  },
+  "geometry": [
+    { "lat": 47.4523114, "lon": 19.0892941 },
+    { "lat": 47.4524638, "lon": 19.0898824 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1170350493,
+  "bounds": {
+    "minlat": 47.4518988,
+    "minlon": 19.0882486,
+    "maxlat": 47.4528493,
+    "maxlon": 19.0889463
+  },
+  "geometry": [
+    { "lat": 47.4528493, "lon": 19.0882486 },
+    { "lat": 47.4518988, "lon": 19.0887726 },
+    { "lat": 47.4519369, "lon": 19.0889463 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1170350494,
+  "bounds": {
+    "minlat": 47.4514703,
+    "minlon": 19.0880309,
+    "maxlat": 47.4530038,
+    "maxlon": 19.0894049
+  },
+  "geometry": [
+    { "lat": 47.4527945, "lon": 19.0880309 },
+    { "lat": 47.4528204, "lon": 19.0881295 },
+    { "lat": 47.4528493, "lon": 19.0882486 },
+    { "lat": 47.4530038, "lon": 19.0888853 },
+    { "lat": 47.4526977, "lon": 19.0890660 },
+    { "lat": 47.4523114, "lon": 19.0892941 },
+    { "lat": 47.4521237, "lon": 19.0894049 },
+    { "lat": 47.4520557, "lon": 19.0893111 },
+    { "lat": 47.4519986, "lon": 19.0891327 },
+    { "lat": 47.4519369, "lon": 19.0889463 },
+    { "lat": 47.4515642, "lon": 19.0891521 },
+    { "lat": 47.4514906, "lon": 19.0888517 },
+    { "lat": 47.4514703, "lon": 19.0887689 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1181727852,
+  "bounds": {
+    "minlat": 47.4567708,
+    "minlon": 19.0853414,
+    "maxlat": 47.4575057,
+    "maxlon": 19.0857414
+  },
+  "geometry": [
+    { "lat": 47.4567708, "lon": 19.0854018 },
+    { "lat": 47.4568128, "lon": 19.0854783 },
+    { "lat": 47.4568648, "lon": 19.0855613 },
+    { "lat": 47.4568717, "lon": 19.0855642 },
+    { "lat": 47.4568795, "lon": 19.0855660 },
+    { "lat": 47.4569086, "lon": 19.0855828 },
+    { "lat": 47.4569235, "lon": 19.0856130 },
+    { "lat": 47.4569707, "lon": 19.0857317 },
+    { "lat": 47.4569918, "lon": 19.0857414 },
+    { "lat": 47.4570142, "lon": 19.0857370 },
+    { "lat": 47.4575057, "lon": 19.0853414 }
+  ],
+  "tags": {
+    "highway": "service",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1481223658,
+  "bounds": {
+    "minlat": 47.4537432,
+    "minlon": 19.0859854,
+    "maxlat": 47.4540039,
+    "maxlon": 19.0862976
+  },
+  "geometry": [
+    { "lat": 47.4540039, "lon": 19.0862976 },
+    { "lat": 47.4539478, "lon": 19.0862734 },
+    { "lat": 47.4538916, "lon": 19.0862215 },
+    { "lat": 47.4538397, "lon": 19.0861609 },
+    { "lat": 47.4537432, "lon": 19.0859854 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966888,
+  "bounds": {
+    "minlat": 47.4549660,
+    "minlon": 19.0903314,
+    "maxlat": 47.4549916,
+    "maxlon": 19.0903463
+  },
+  "geometry": [
+    { "lat": 47.4549660, "lon": 19.0903463 },
+    { "lat": 47.4549916, "lon": 19.0903314 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966889,
+  "bounds": {
+    "minlat": 47.4549481,
+    "minlon": 19.0901674,
+    "maxlat": 47.4549620,
+    "maxlon": 19.0902200
+  },
+  "geometry": [
+    { "lat": 47.4549620, "lon": 19.0902200 },
+    { "lat": 47.4549481, "lon": 19.0901674 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966890,
+  "bounds": {
+    "minlat": 47.4549620,
+    "minlon": 19.0902200,
+    "maxlat": 47.4550090,
+    "maxlon": 19.0903967
+  },
+  "geometry": [
+    { "lat": 47.4550090, "lon": 19.0903967 },
+    { "lat": 47.4549916, "lon": 19.0903314 },
+    { "lat": 47.4549684, "lon": 19.0902439 },
+    { "lat": 47.4549620, "lon": 19.0902200 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966891,
+  "bounds": {
+    "minlat": 47.4544942,
+    "minlon": 19.0898193,
+    "maxlat": 47.4546420,
+    "maxlon": 19.0904085
+  },
+  "geometry": [
+    { "lat": 47.4546420, "lon": 19.0904085 },
+    { "lat": 47.4544942, "lon": 19.0898193 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966892,
+  "bounds": {
+    "minlat": 47.4546420,
+    "minlon": 19.0904085,
+    "maxlat": 47.4546877,
+    "maxlon": 19.0905886
+  },
+  "geometry": [
+    { "lat": 47.4546877, "lon": 19.0905886 },
+    { "lat": 47.4546668, "lon": 19.0905066 },
+    { "lat": 47.4546493, "lon": 19.0904376 },
+    { "lat": 47.4546420, "lon": 19.0904085 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966893,
+  "bounds": {
+    "minlat": 47.4552423,
+    "minlon": 19.0898441,
+    "maxlat": 47.4554967,
+    "maxlon": 19.0902299
+  },
+  "geometry": [
+    { "lat": 47.4554967, "lon": 19.0898441 },
+    { "lat": 47.4552523, "lon": 19.0899843 },
+    { "lat": 47.4552423, "lon": 19.0900245 },
+    { "lat": 47.4552489, "lon": 19.0900736 },
+    { "lat": 47.4552883, "lon": 19.0902299 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1540966894,
+  "bounds": {
+    "minlat": 47.4547563,
+    "minlon": 19.0885037,
+    "maxlat": 47.4557973,
+    "maxlon": 19.0900709
+  },
+  "geometry": [
+    { "lat": 47.4555545, "lon": 19.0900709 },
+    { "lat": 47.4555171, "lon": 19.0899239 },
+    { "lat": 47.4554967, "lon": 19.0898441 },
+    { "lat": 47.4554364, "lon": 19.0896088 },
+    { "lat": 47.4550072, "lon": 19.0898510 },
+    { "lat": 47.4549721, "lon": 19.0898475 },
+    { "lat": 47.4549462, "lon": 19.0898166 },
+    { "lat": 47.4547563, "lon": 19.0890536 },
+    { "lat": 47.4547998, "lon": 19.0889516 },
+    { "lat": 47.4555797, "lon": 19.0885037 },
+    { "lat": 47.4557973, "lon": 19.0893379 },
+    { "lat": 47.4557719, "lon": 19.0893942 },
+    { "lat": 47.4557338, "lon": 19.0894371 },
+    { "lat": 47.4554364, "lon": 19.0896088 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 25809760,
+  "bounds": {
+    "minlat": 47.4520544,
+    "minlon": 19.0920992,
+    "maxlat": 47.4526460,
+    "maxlon": 19.0943931
+  },
+  "geometry": [
+    { "lat": 47.4520544, "lon": 19.0920992 },
+    { "lat": 47.4523476, "lon": 19.0932360 },
+    { "lat": 47.4526460, "lon": 19.0943931 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Timót utca",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 131174293,
+  "bounds": {
+    "minlat": 47.4540444,
+    "minlon": 19.0937020,
+    "maxlat": 47.4549920,
+    "maxlon": 19.0965635
+  },
+  "geometry": [
+    { "lat": 47.4540444, "lon": 19.0950366 },
+    { "lat": 47.4543716, "lon": 19.0949416 },
+    { "lat": 47.4544490, "lon": 19.0950598 },
+    { "lat": 47.4546539, "lon": 19.0964905 },
+    { "lat": 47.4547600, "lon": 19.0965635 },
+    { "lat": 47.4548908, "lon": 19.0965416 },
+    { "lat": 47.4549920, "lon": 19.0963919 },
+    { "lat": 47.4548143, "lon": 19.0951474 },
+    { "lat": 47.4547995, "lon": 19.0945999 },
+    { "lat": 47.4546934, "lon": 19.0937969 },
+    { "lat": 47.4546193, "lon": 19.0937020 },
+    { "lat": 47.4545181, "lon": 19.0937203 },
+    { "lat": 47.4542689, "lon": 19.0938006 },
+    { "lat": 47.4542368, "lon": 19.0938809 },
+    { "lat": 47.4543716, "lon": 19.0949416 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 152901257,
+  "bounds": {
+    "minlat": 47.4537139,
+    "minlon": 19.0911563,
+    "maxlat": 47.4540207,
+    "maxlon": 19.0915768
+  },
+  "geometry": [
+    { "lat": 47.4537139, "lon": 19.0911563 },
+    { "lat": 47.4537231, "lon": 19.0911846 },
+    { "lat": 47.4537356, "lon": 19.0912232 },
+    { "lat": 47.4537584, "lon": 19.0912883 },
+    { "lat": 47.4538175, "lon": 19.0913959 },
+    { "lat": 47.4539129, "lon": 19.0915012 },
+    { "lat": 47.4540207, "lon": 19.0915768 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Illatos út",
+    "sidewalk": "right",
+    "smoothness": "intermediate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 245899947,
+  "bounds": {
+    "minlat": 47.4540207,
+    "minlon": 19.0909091,
+    "maxlat": 47.4541511,
+    "maxlon": 19.0915768
+  },
+  "geometry": [
+    { "lat": 47.4540207, "lon": 19.0915768 },
+    { "lat": 47.4541261, "lon": 19.0910369 },
+    { "lat": 47.4541448, "lon": 19.0909413 },
+    { "lat": 47.4541511, "lon": 19.0909091 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Illatos út",
+    "sidewalk": "left",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 317078734,
+  "bounds": {
+    "minlat": 47.4515502,
+    "minlon": 19.0925362,
+    "maxlat": 47.4523369,
+    "maxlon": 19.0938259
+  },
+  "geometry": [
+    { "lat": 47.4519355, "lon": 19.0925362 },
+    { "lat": 47.4520325, "lon": 19.0929036 },
+    { "lat": 47.4520906, "lon": 19.0928701 },
+    { "lat": 47.4521872, "lon": 19.0932359 },
+    { "lat": 47.4522347, "lon": 19.0932085 },
+    { "lat": 47.4523369, "lon": 19.0935954 },
+    { "lat": 47.4522580, "lon": 19.0936410 },
+    { "lat": 47.4522729, "lon": 19.0936974 },
+    { "lat": 47.4521934, "lon": 19.0937433 },
+    { "lat": 47.4521151, "lon": 19.0934470 },
+    { "lat": 47.4521029, "lon": 19.0934541 },
+    { "lat": 47.4520906, "lon": 19.0934075 },
+    { "lat": 47.4518932, "lon": 19.0935215 },
+    { "lat": 47.4519588, "lon": 19.0937698 },
+    { "lat": 47.4518617, "lon": 19.0938259 },
+    { "lat": 47.4517935, "lon": 19.0935678 },
+    { "lat": 47.4517350, "lon": 19.0936016 },
+    { "lat": 47.4517029, "lon": 19.0934800 },
+    { "lat": 47.4516689, "lon": 19.0934997 },
+    { "lat": 47.4515502, "lon": 19.0930500 },
+    { "lat": 47.4516911, "lon": 19.0929686 },
+    { "lat": 47.4518114, "lon": 19.0934242 },
+    { "lat": 47.4520308, "lon": 19.0932975 },
+    { "lat": 47.4519661, "lon": 19.0930525 },
+    { "lat": 47.4519235, "lon": 19.0930771 },
+    { "lat": 47.4518143, "lon": 19.0926635 },
+    { "lat": 47.4518915, "lon": 19.0926189 },
+    { "lat": 47.4518784, "lon": 19.0925692 },
+    { "lat": 47.4519355, "lon": 19.0925362 }
+  ],
+  "tags": {
+    "addr:city": "Budapest",
+    "building": "school",
+    "name": "Szily Kálmán Műszaki Szakközépiskola, Szakiskola és Kollégium"
+  }
+},
+{
+  "type": "way",
+  "id": 354679707,
+  "bounds": {
+    "minlat": 47.4540665,
+    "minlon": 19.0926472,
+    "maxlat": 47.4545626,
+    "maxlon": 19.0938079
+  },
+  "geometry": [
+    { "lat": 47.4542689, "lon": 19.0938006 },
+    { "lat": 47.4541652, "lon": 19.0938079 },
+    { "lat": 47.4540665, "lon": 19.0929903 },
+    { "lat": 47.4541479, "lon": 19.0926983 },
+    { "lat": 47.4543602, "lon": 19.0926472 },
+    { "lat": 47.4544614, "lon": 19.0928480 },
+    { "lat": 47.4545626, "lon": 19.0935633 },
+    { "lat": 47.4545181, "lon": 19.0937203 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 355080231,
+  "bounds": {
+    "minlat": 47.4528729,
+    "minlon": 19.0913547,
+    "maxlat": 47.4536347,
+    "maxlon": 19.0920139
+  },
+  "geometry": [
+    { "lat": 47.4535807, "lon": 19.0913547 },
+    { "lat": 47.4536347, "lon": 19.0915565 },
+    { "lat": 47.4533414, "lon": 19.0917281 },
+    { "lat": 47.4533526, "lon": 19.0917699 },
+    { "lat": 47.4529355, "lon": 19.0920139 },
+    { "lat": 47.4528729, "lon": 19.0917688 },
+    { "lat": 47.4535807, "lon": 19.0913547 }
+  ],
+  "tags": {
+    "building": "industrial",
+    "building:levels": "3",
+    "roof:shape": "gabled",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 749122438,
+  "bounds": {
+    "minlat": 47.4523476,
+    "minlon": 19.0928978,
+    "maxlat": 47.4529954,
+    "maxlon": 19.0932360
+  },
+  "geometry": [
+    { "lat": 47.4523476, "lon": 19.0932360 },
+    { "lat": 47.4527377, "lon": 19.0930481 },
+    { "lat": 47.4528321, "lon": 19.0929784 },
+    { "lat": 47.4529954, "lon": 19.0928978 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "source": "digitalglobe"
+  }
+},
+{
+  "type": "way",
+  "id": 1064044204,
+  "bounds": {
+    "minlat": 47.4529954,
+    "minlon": 19.0928978,
+    "maxlat": 47.4535709,
+    "maxlon": 19.0951239
+  },
+  "geometry": [
+    { "lat": 47.4535709, "lon": 19.0951239 },
+    { "lat": 47.4535531, "lon": 19.0949849 },
+    { "lat": 47.4535201, "lon": 19.0947269 },
+    { "lat": 47.4533290, "lon": 19.0941074 },
+    { "lat": 47.4530702, "lon": 19.0930963 },
+    { "lat": 47.4529954, "lon": 19.0928978 }
+  ],
+  "tags": {
+    "highway": "service",
+    "source": "maxar"
+  }
+},
+{
+  "type": "way",
+  "id": 22790216,
+  "bounds": {
+    "minlat": 47.4567626,
+    "minlon": 19.0861795,
+    "maxlat": 47.4614752,
+    "maxlon": 19.0893823
+  },
+  "geometry": [
+    { "lat": 47.4567626, "lon": 19.0893823 },
+    { "lat": 47.4568366, "lon": 19.0893105 },
+    { "lat": 47.4569999, "lon": 19.0891354 },
+    { "lat": 47.4582899, "lon": 19.0884442 },
+    { "lat": 47.4588952, "lon": 19.0881149 },
+    { "lat": 47.4596359, "lon": 19.0877161 },
+    { "lat": 47.4597233, "lon": 19.0876585 },
+    { "lat": 47.4597986, "lon": 19.0876002 },
+    { "lat": 47.4599316, "lon": 19.0874924 },
+    { "lat": 47.4608688, "lon": 19.0867055 },
+    { "lat": 47.4614752, "lon": 19.0861795 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lcn": "proposed",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Gubacsi út",
+    "sidewalk": "left",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 25709934,
+  "bounds": {
+    "minlat": 47.4568019,
+    "minlon": 19.0895026,
+    "maxlat": 47.4584157,
+    "maxlon": 19.0944816
+  },
+  "geometry": [
+    { "lat": 47.4584157, "lon": 19.0944816 },
+    { "lat": 47.4583264, "lon": 19.0941929 },
+    { "lat": 47.4582320, "lon": 19.0938987 },
+    { "lat": 47.4575895, "lon": 19.0919330 },
+    { "lat": 47.4572593, "lon": 19.0909154 },
+    { "lat": 47.4570989, "lon": 19.0904599 },
+    { "lat": 47.4568019, "lon": 19.0895026 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "name": "Kén utca",
+    "sidewalk": "both",
+    "surface": "cobblestone"
+  }
+},
+{
+  "type": "way",
+  "id": 124972258,
+  "bounds": {
+    "minlat": 47.4542838,
+    "minlon": 19.0890893,
+    "maxlat": 47.4569878,
+    "maxlon": 19.0906569
+  },
+  "geometry": [
+    { "lat": 47.4542838, "lon": 19.0906569 },
+    { "lat": 47.4543827, "lon": 19.0905999 },
+    { "lat": 47.4546184, "lon": 19.0904684 },
+    { "lat": 47.4546493, "lon": 19.0904376 },
+    { "lat": 47.4549684, "lon": 19.0902439 },
+    { "lat": 47.4552489, "lon": 19.0900736 },
+    { "lat": 47.4555171, "lon": 19.0899239 },
+    { "lat": 47.4564312, "lon": 19.0894348 },
+    { "lat": 47.4567205, "lon": 19.0892507 },
+    { "lat": 47.4569878, "lon": 19.0890893 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224353707,
+  "bounds": {
+    "minlat": 47.4576710,
+    "minlon": 19.0846229,
+    "maxlat": 47.4579432,
+    "maxlon": 19.0847024
+  },
+  "geometry": [
+    { "lat": 47.4576710, "lon": 19.0846229 },
+    { "lat": 47.4577645, "lon": 19.0846485 },
+    { "lat": 47.4578818, "lon": 19.0847024 },
+    { "lat": 47.4579432, "lon": 19.0846514 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 245899946,
+  "bounds": {
+    "minlat": 47.4541511,
+    "minlon": 19.0871166,
+    "maxlat": 47.4548356,
+    "maxlon": 19.0909091
+  },
+  "geometry": [
+    { "lat": 47.4541511, "lon": 19.0909091 },
+    { "lat": 47.4541573, "lon": 19.0908797 },
+    { "lat": 47.4541814, "lon": 19.0907615 },
+    { "lat": 47.4544040, "lon": 19.0896862 },
+    { "lat": 47.4545156, "lon": 19.0890845 },
+    { "lat": 47.4548238, "lon": 19.0871891 },
+    { "lat": 47.4548356, "lon": 19.0871166 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Illatos út",
+    "sidewalk": "separate",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 314538295,
+  "bounds": {
+    "minlat": 47.4537510,
+    "minlon": 19.0915768,
+    "maxlat": 47.4545619,
+    "maxlon": 19.0983335
+  },
+  "geometry": [
+    { "lat": 47.4545619, "lon": 19.0983335 },
+    { "lat": 47.4542891, "lon": 19.0965958 },
+    { "lat": 47.4540444, "lon": 19.0950366 },
+    { "lat": 47.4540208, "lon": 19.0948825 },
+    { "lat": 47.4537569, "lon": 19.0931560 },
+    { "lat": 47.4537510, "lon": 19.0930301 },
+    { "lat": 47.4537635, "lon": 19.0928945 },
+    { "lat": 47.4540207, "lon": 19.0915768 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Illatos út",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "asphalt",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 354260672,
+  "bounds": {
+    "minlat": 47.4575895,
+    "minlon": 19.0901056,
+    "maxlat": 47.4603045,
+    "maxlon": 19.0928034
+  },
+  "geometry": [
+    { "lat": 47.4575895, "lon": 19.0919330 },
+    { "lat": 47.4582172, "lon": 19.0915247 },
+    { "lat": 47.4597855, "lon": 19.0901056 },
+    { "lat": 47.4600835, "lon": 19.0908779 },
+    { "lat": 47.4603045, "lon": 19.0914678 },
+    { "lat": 47.4589722, "lon": 19.0927596 },
+    { "lat": 47.4588478, "lon": 19.0928034 },
+    { "lat": 47.4587264, "lon": 19.0927026 },
+    { "lat": 47.4585613, "lon": 19.0923208 },
+    { "lat": 47.4582172, "lon": 19.0915247 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 354260673,
+  "bounds": {
+    "minlat": 47.4572593,
+    "minlon": 19.0884449,
+    "maxlat": 47.4598245,
+    "maxlon": 19.0909154
+  },
+  "geometry": [
+    { "lat": 47.4572593, "lon": 19.0909154 },
+    { "lat": 47.4578893, "lon": 19.0904969 },
+    { "lat": 47.4580026, "lon": 19.0908153 },
+    { "lat": 47.4582865, "lon": 19.0905894 },
+    { "lat": 47.4585553, "lon": 19.0903757 },
+    { "lat": 47.4588546, "lon": 19.0901397 },
+    { "lat": 47.4592823, "lon": 19.0898043 },
+    { "lat": 47.4598245, "lon": 19.0894203 },
+    { "lat": 47.4594602, "lon": 19.0884449 },
+    { "lat": 47.4589209, "lon": 19.0888624 },
+    { "lat": 47.4584986, "lon": 19.0891892 },
+    { "lat": 47.4582116, "lon": 19.0894113 },
+    { "lat": 47.4579352, "lon": 19.0896252 },
+    { "lat": 47.4576662, "lon": 19.0898334 },
+    { "lat": 47.4578893, "lon": 19.0904969 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 354679702,
+  "bounds": {
+    "minlat": 47.4551635,
+    "minlon": 19.0904599,
+    "maxlat": 47.4570989,
+    "maxlon": 19.0928245
+  },
+  "geometry": [
+    { "lat": 47.4570989, "lon": 19.0904599 },
+    { "lat": 47.4568766, "lon": 19.0906377 },
+    { "lat": 47.4568173, "lon": 19.0909216 },
+    { "lat": 47.4569010, "lon": 19.0911745 },
+    { "lat": 47.4568037, "lon": 19.0913575 },
+    { "lat": 47.4562859, "lon": 19.0916767 },
+    { "lat": 47.4562802, "lon": 19.0919869 },
+    { "lat": 47.4555731, "lon": 19.0924559 },
+    { "lat": 47.4554571, "lon": 19.0925946 },
+    { "lat": 47.4551635, "lon": 19.0928245 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 511364172,
+  "bounds": {
+    "minlat": 47.4541511,
+    "minlon": 19.0893823,
+    "maxlat": 47.4567626,
+    "maxlon": 19.0909091
+  },
+  "geometry": [
+    { "lat": 47.4541511, "lon": 19.0909091 },
+    { "lat": 47.4542861, "lon": 19.0908285 },
+    { "lat": 47.4546877, "lon": 19.0905886 },
+    { "lat": 47.4550090, "lon": 19.0903967 },
+    { "lat": 47.4552883, "lon": 19.0902299 },
+    { "lat": 47.4555545, "lon": 19.0900709 },
+    { "lat": 47.4556244, "lon": 19.0900291 },
+    { "lat": 47.4567626, "lon": 19.0893823 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lcn": "proposed",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Gubacsi út",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 634133727,
+  "bounds": {
+    "minlat": 47.4540979,
+    "minlon": 19.0871230,
+    "maxlat": 47.4547537,
+    "maxlon": 19.0907970
+  },
+  "geometry": [
+    { "lat": 47.4547537, "lon": 19.0871230 },
+    { "lat": 47.4546076, "lon": 19.0880012 },
+    { "lat": 47.4544345, "lon": 19.0890420 },
+    { "lat": 47.4540979, "lon": 19.0907970 },
+    { "lat": 47.4541814, "lon": 19.0907615 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 781898929,
+  "bounds": {
+    "minlat": 47.4542838,
+    "minlon": 19.0870816,
+    "maxlat": 47.4549422,
+    "maxlon": 19.0907147
+  },
+  "geometry": [
+    { "lat": 47.4549188, "lon": 19.0870816 },
+    { "lat": 47.4549422, "lon": 19.0871344 },
+    { "lat": 47.4546284, "lon": 19.0887760 },
+    { "lat": 47.4542965, "lon": 19.0905442 },
+    { "lat": 47.4542838, "lon": 19.0906569 },
+    { "lat": 47.4542953, "lon": 19.0907147 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 833843077,
+  "bounds": {
+    "minlat": 47.4519035,
+    "minlon": 19.0902310,
+    "maxlat": 47.4529490,
+    "maxlon": 19.0914448
+  },
+  "geometry": [
+    { "lat": 47.4527341, "lon": 19.0902310 },
+    { "lat": 47.4529490, "lon": 19.0910035 },
+    { "lat": 47.4521056, "lon": 19.0914448 },
+    { "lat": 47.4519035, "lon": 19.0907089 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 833843078,
+  "bounds": {
+    "minlat": 47.4517247,
+    "minlon": 19.0900688,
+    "maxlat": 47.4530161,
+    "maxlon": 19.0908118
+  },
+  "geometry": [
+    { "lat": 47.4517247, "lon": 19.0908118 },
+    { "lat": 47.4519035, "lon": 19.0907089 },
+    { "lat": 47.4527341, "lon": 19.0902310 },
+    { "lat": 47.4530161, "lon": 19.0900688 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+}
+
+  ]
+}
