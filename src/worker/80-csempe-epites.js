@@ -534,12 +534,16 @@ async function build(tx,ty,g,rebuild){
    quad(BR,[a[0]+nx*(w+.6),a[3]+Hc+.6,a[1]+nz*(w+.6)],[b[0]+nx*(w+.6),b[3]+Hc+.6,b[1]+nz*(w+.6)],[b[0]-nx*(w+.6),b[3]+Hc+.6,b[1]-nz*(w+.6)],[a[0]-nx*(w+.6),a[3]+Hc+.6,a[1]-nz*(w+.6)],[0,1,0]);
    for(const sd of [1,-1]){const ax=a[0]+nx*sd*(w+.6),az=a[1]+nz*sd*(w+.6),bx=b[0]+nx*sd*(w+.6),bz=b[1]+nz*sd*(w+.6);quad(BR,[ax,a[3]-.4,az],[bx,b[3]-.4,bz],[bx,b[3]+Hc+.6,bz],[ax,a[3]+Hc+.6,az],[nx*sd,0,nz*sd]);}}}
  const onOtherRoad=(x,z)=>{const L2=wgrid.get(Math.floor(x/16)*100003+Math.floor(z/16));if(!L2)return false;for(const q of L2)if(segD(x,z,q[0],q[1],q[2],q[3])<q[4]-.6)return true;return false;};
- function rampSides(run,hw,off){off=off||.14;for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k],ra=a[3]-(HS(a[0],a[1])+off),rb=b[3]-(HS(b[0],b[1])+off);if(ra<.6&&rb<.6)continue;const ga=Math.max(H(a[0],a[1]),a[3]-ra-.8),gb=Math.max(H(b[0],b[1]),b[3]-rb-.8);let ux=b[0]-a[0],uz=b[1]-a[1];const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;const nx=-uz,nz=ux;
-   for(const sd of [1,-1]){const ax=a[0]+nx*sd*hw,az=a[1]+nz*sd*hw,bx=b[0]+nx*sd*hw,bz=b[1]+nz*sd*hw;if(onOtherRoad(ax,az)||onOtherRoad(bx,bz)||onOtherRoad((ax+bx)/2,(az+bz)/2))continue;quad(BR,[ax,Math.min(ga,a[3])-.6,az],[bx,Math.min(gb,b[3])-.6,bz],[bx,b[3]+.9,bz],[ax,a[3]+.9,az],[nx*sd,0,nz*sd]);
+ function rampSides(run,hw,off,isTram){off=off||.14;for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k],ra=a[3]-(HS(a[0],a[1])+off),rb=b[3]-(HS(b[0],b[1])+off);if(ra<.6&&rb<.6)continue;const ga=Math.max(H(a[0],a[1]),a[3]-ra-.8),gb=Math.max(H(b[0],b[1]),b[3]-rb-.8);let ux=b[0]-a[0],uz=b[1]-a[1];const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;const nx=-uz,nz=ux;
+   for(const sd of [1,-1]){const ax=a[0]+nx*sd*hw,az=a[1]+nz*sd*hw,bx=b[0]+nx*sd*hw,bz=b[1]+nz*sd*hw;if(onOtherRoad(ax,az)||onOtherRoad(bx,bz)||onOtherRoad((ax+bx)/2,(az+bz)/2))continue;{const mx=(ax+bx)/2+nx*sd*1.5,mz=(az+bz)/2+nz*sd*1.5,my=(a[3]+b[3])/2;if(isTram){const nb=nearRYa(mx,mz,5,my);if(nb&&Math.abs(nb.y-my)<1.5)continue;}else if(nearTramBr(mx,mz,ux,uz))continue;}quad(BR,[ax,Math.min(ga,a[3])-.6,az],[bx,Math.min(gb,b[3])-.6,bz],[bx,b[3]+.9,bz],[ax,a[3]+.9,az],[nx*sd,0,nz*sd]);
     if(ra>1.2||rb>1.2)csAdd(3,ax,az,bx,bz,Math.min(a[3],b[3])-.3,Math.max(a[3],b[3])+1);}}}
  const EMB=[];
  const lineOrder=[...lines.filter(l=>!isRailC(l.pr.class)&&l.pr.class!=='path'),...lines.filter(l=>l.pr.class==='path'),...lines.filter(l=>isRailC(l.pr.class))];// a gyalogutak az utak után: az útkereszteződésben az út szintjére simulnak
  const nearRYd=(x,z,r)=>{let best=null,bd=r;const cx=Math.floor(x/16),cz=Math.floor(z/16),fx=x-cx*16,fz=z-cz*16;for(let ax=fx<r?-1:0;ax<=(fx>16-r?1:0);ax++)for(let az=fz<r?-1:0;az<=(fz>16-r?1:0);az++){const l=rgrid.get((cx+ax)*100003+cz+az);if(!l)continue;for(const k of l){if(rseg[k+9]>1||rseg[k+7])continue;const ax=rseg[k],az=rseg[k+1],ddx=rseg[k+3]-ax,ddz=rseg[k+4]-az,l2=ddx*ddx+ddz*ddz||1,t=Math.max(0,Math.min(1,((x-ax)*ddx+(z-az)*ddz)/l2)),d=Math.hypot(x-ax-ddx*t,z-az-ddz*t)-rseg[k+6];if(d<bd){bd=d;best={y:rseg[k+2]+(rseg[k+5]-rseg[k+2])*t,d};}}}return best;};
+ const nearRYa=(x,z,r,y0)=>{let best=null,bd=r;const cx=Math.floor(x/16),cz=Math.floor(z/16),fx=x-cx*16,fz=z-cz*16;for(let ax=fx<r?-1:0;ax<=(fx>16-r?1:0);ax++)for(let az=fz<r?-1:0;az<=(fz>16-r?1:0);az++){const l=rgrid.get((cx+ax)*100003+cz+az);if(!l)continue;for(const k of l){if(rseg[k+9]>1)continue;const ax2=rseg[k],az2=rseg[k+1],ddx=rseg[k+3]-ax2,ddz=rseg[k+4]-az2,l2=ddx*ddx+ddz*ddz||1,t=Math.max(0,Math.min(1,((x-ax2)*ddx+(z-az2)*ddz)/l2)),d=Math.max(0,Math.hypot(x-ax2-ddx*t,z-az2-ddz*t)-rseg[k+6]),y=rseg[k+2]+(rseg[k+5]-rseg[k+2])*t;if(Math.abs(y-y0)>6)continue;if(d<bd){bd=d;best={y,d};}}}return best;};
+ /* közös hídpálya: az úttest és a mellette futó villamospálya közé nem kerül mellvéd (a Margit hídon egy széles pálya) */
+ const TBG=new Map();for(const l of lines){if(!(isRailC(l.pr.class)&&l.pr.subclass==='tram'&&l.pr.brunnel!=='tunnel'))continue;const P=l.L;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];for(let gx=Math.floor((Math.min(a[0],b[0])-8)/16);gx<=Math.floor((Math.max(a[0],b[0])+8)/16);gx++)for(let gz=Math.floor((Math.min(a[1],b[1])-8)/16);gz<=Math.floor((Math.max(a[1],b[1])+8)/16);gz++){const kk=gx*100003+gz;let L2=TBG.get(kk);if(!L2)TBG.set(kk,L2=[]);L2.push([a[0],a[1],b[0],b[1]]);}}}
+ const nearTramBr=(x,z,ux,uz)=>{const L2=TBG.get(Math.floor(x/16)*100003+Math.floor(z/16));if(!L2)return false;for(const q of L2){const dx=q[2]-q[0],dz=q[3]-q[1],dl=Math.hypot(dx,dz)||1;if(Math.abs((dx*ux+dz*uz)/dl)<.85)continue;if(segD(x,z,q[0],q[1],q[2],q[3])<4.5)return true;}return false;};
  // rámpák előszámítása, majd a rámpába torkolló mellékutak is felemelkednek a csomópontig (egy szintben csatlakoznak)
  const roadL=lines.filter(l=>!isRailC(l.pr.class)&&!bridgeOK(l.pr)&&roadW(l.pr)>0&&l.pr.brunnel!=='tunnel'&&!/_construction$/.test(l.pr.class));
  const offR=pr=>[.16,.14,.07][pr.class==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(pr.class)?0:1];
@@ -559,7 +563,7 @@ async function build(tx,ty,g,rebuild){
    const P0=ln.L;if(P0.length<2)continue;const D0=ln.D||cum(P0);ln.D=D0;const P=[],D=[];for(let i=0;i<P0.length;i++){if(i>0){const sl=D0[i]-D0[i-1],nn=Math.floor(sl/6);for(let k=1;k<nn;k++){const f=k/nn;P.push([P0[i-1][0]+(P0[i][0]-P0[i-1][0])*f,P0[i-1][1]+(P0[i][1]-P0[i-1][1])*f]);D.push(D0[i-1]+sl*f);}}P.push(P0[i]);D.push(D0[i]);}const bridge=pr.brunnel==='bridge',cls=c==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(c)?0:1,off=[.16,.14,.07][cls];
    let prof=null;if(bridge&&ln.R){try{prof=await bridgeProfileC(ln.tx,ln.ty,ln.E,ln.R,pr,off);}catch(e){}}if(ln.tp)prof=ln.tp;
    const rf=bridge||ln.tp?null:ln.rf,base=P.map((q,i)=>prof?prof.at(prof.s0+ln.o0+D[i]):rf?Math.max(HS(q[0],q[1])+off,rf(D[i])):HS(q[0],q[1])+off);
-   const ids=P.map(q=>cid(q[0],q[1])),w=bridge||ln.tp?8:rf?3:cls===2?.5:1,g=/motorway|trunk/.test(c)?.06:cls===0?.12:cls===2?.35:.18;NL.push({ln,P,D,base,ids,w,g,hw:roadW(pr)/2,ly:+pr.layer||0,br:bridge||!!ln.tp,tun:!!ln.tp,pa:c==='path'});}
+   const ids=P.map(q=>cid(q[0],q[1])),w=ln.tp?8:bridge?(/^(motorway|trunk)$/.test(c)?8:8*Math.pow(2,Math.max(-2,Math.min(3,bRank(c)-4)))):rf?3:cls===2?.5:1,g=/motorway|trunk/.test(c)?.06:cls===0?.12:cls===2?.35:.18;NL.push({ln,P,D,base,ids,w,g,hw:roadW(pr)/2,ly:+pr.layer||0,br:bridge||!!ln.tp,tun:!!ln.tp,pa:c==='path'});}
   const H0=new Float64Array(nid),W0=new Float64Array(nid);for(const L of NL)for(let i=0;i<L.ids.length;i++){H0[L.ids[i]]+=L.base[i]*L.w;W0[L.ids[i]]+=L.w;}
   const Hh=new Float64Array(nid);for(let i=0;i<nid;i++)Hh[i]=H0[i]/(W0[i]||1);
   const E=[];for(const L of NL)for(let i=1;i<L.ids.length;i++){const a=L.ids[i-1],b=L.ids[i];if(a===b)continue;E.push(a,b,L.D[i]-L.D[i-1],L.g);}
@@ -627,11 +631,13 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
   const cF=ln.corr||null,deck0=p=>prof?prof.at(prof.s0+ln.o0+p[2]):HS(p[0],p[1])+offB+.3,deck=cF?p=>deck0(p)+cF(p[2]):deck0;
   if(c==='rail'||c==='transit'){const tram=sub==='tram';if(!tram&&/subway|monorail/.test(sub||''))continue;
    const rfR=bridge?null:rampFor(P,D,true,2);
-   const yAt=p=>{if(tram){const ry=roadYAt(p[0],p[1]);if(ry!=null)return ry+.03;}if(bridge)return deck(p);const b0=HS(p[0],p[1])+(tram?.12:.1);return rfR?Math.max(b0,rfR(p[2])):b0;};
+   const yOwn=p=>{if(bridge)return deck(p);const b0=HS(p[0],p[1])+(tram?.12:.1);return rfR?Math.max(b0,rfR(p[2])):b0;};
+   /* villamos: az úttestben a burkolat szintjén; ha az út mellett fut (hídon a két úttest között, hídfőn, felhajtón), a szomszéd úttest szintjét követi – keresztező felüljárót nem vesz át */
+   const yAt=p=>{const own=yOwn(p);if(!tram)return own;const ry=roadYAt(p[0],p[1]);if(ry!=null&&Math.abs(ry-own)<6)return ry+.03;const nb=nearRYa(p[0],p[1],10,own);if(!nb)return own;const w=Math.max(0,Math.min(1,1-(nb.d-4)/6));return own*(1-w)+(nb.y+.03)*w;};
    runs(P,D,8,6,run=>{const mid=run[Math.floor(run.length/2)],onRd=tram&&roadYAt(mid[0],mid[1])!=null;ribbon(BED,run,tram?1.5:1.9,yAt);if(!bridge&&!onRd){for(const q of run)RFP.push(q[0],q[1],q[3],1.9);SHQ.push([run.map(q=>q.slice()),1.9]);}
     for(const s2 of [-.72,.72])ribbon(RAIL,run,.07,p=>p[3]+.07,s2,10,true);
     for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k];if(tram)tseg.push(a[0],a[1],a[3],b[0],b[1],b[3]);thAdd(a[0],a[1],b[0],b[1],1.8);}
-    if(bridge&&!onRd)bridgeSides(run,1.9);else if(rfR&&!onRd)rampSides(run,1.9,tram?.12:.1);});continue;}
+    if(bridge&&!onRd)bridgeSides(run,1.9,null,tram);else if(rfR&&!onRd)rampSides(run,1.9,tram?.12:.1,tram);});continue;}
   let wd=roadW(pr);if(!wd)continue;
   const cls=c==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(c)?0:1;
   const tg=ln.tg!==undefined?ln.tg:(cls<2&&dHw.length?matchOSM(P):null),lanes=tg?lanesOf(tg.t):0,spd=tg?spdOf(tg.t):0;
@@ -660,7 +666,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
      if(Math.floor(a[2]/32)!==Math.floor(b[2]/32)){let sd=Math.floor(b[2]/32)%2?1:-1;if(!sw[sd>0?1:0])sd=-sd;const lx=b[0]+nx*sd*(hw+2),lz=b[1]+nz*sd*(hw+2);
       if(!inBld(lx,lz)&&!onRoad(lx,lz,.6))lamps.push(lx,H(lx,lz),lz,Math.atan2(-nx*sd,-nz*sd));}
      if(Math.floor(a[2]/13)!==Math.floor(b[2]/13))for(const sd of [-1,1]){if(!sw[sd>0?1:0]||rnd()>.72)continue;const x=b[0]+nx*sd*(hw+1.4),z=b[1]+nz*sd*(hw+1.4);if(!nearTree(x,z,14))sTrees.push(x,z);}}}
-   if(bridge)bridgeSides(run,hw,Ed);});
+   if(bridge)bridgeSides(run,hw,Ed,c==='path'?'path':0);});
   // csomópontnál visszavágott látható burkolat, felfestés és járda; a csomópontot közös felület fedi
   if(trimJ){const tot2=D[D.length-1];for(const [s0,s1] of keepIv(tot2,ln.jt,0)){const [P2,D2]=cutLine(P,D,s0,s1);if(P2.length<2)continue;runs(P2,D2,8,6,run=>{ribbon(R[cls],run,hw,yAt);markings(run,hw,cls,ow,lanes);});}
    if(walk)for(const [s0,s1] of keepIv(tot2,ln.jt,2.8)){const [P2,D2]=cutLine(P,D,s0,s1);if(P2.length<2)continue;runs(P2,D2,8,6,run=>{for(const q of run)q[3]=yAt(q);const sw=swOf(run);if(sw[0])ribbon(SW,run,1.3,swY,-(hw+1.3),10,true);if(sw[1])ribbon(SW,run,1.3,swY,hw+1.3,10,true);});}}
@@ -729,9 +735,10 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    const reach=Math.min(L*(pys.length>1?.22:.45),H*2.6);for(const dir of [-1,1])for(let d=10;d<reach;d+=9){const q=bAt(prof,sv+dir*d),yq=prof.at(sv+dir*d);
     for(const sd of [-1,1]){const tx=p.x+v[0]*sd*(hw+1.2),tz=p.z+v[1]*sd*(hw+1.2),ty=y+H-6-d/reach*12,bx=q.x+v[0]*sd*(hw+.6),bz=q.z+v[1]*sd*(hw+.6);
      quad(BX,[tx,ty,tz],[bx,yq+.5,bz],[bx,yq+.75,bz],[tx,ty+.25,tz],[v[0]*sd,0,v[1]*sd],cab);}}}}
- function bridgeSides(run,hw,Ed){const E=Ed||null;
+ function bridgeSides(run,hw,Ed,isTram){const E=Ed||null;
   for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k],y0=a[3],y1=b[3];let ux=b[0]-a[0],uz=b[1]-a[1];const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;const nx=-uz,nz=ux;
    for(const sd of [1,-1]){const ax=a[0]+nx*sd*hw,az=a[1]+nz*sd*hw,bx=b[0]+nx*sd*hw,bz=b[1]+nz*sd*hw;if(onOtherRoad(ax,az)||onOtherRoad(bx,bz)||onOtherRoad((ax+bx)/2,(az+bz)/2))continue;
+    {const mx=(ax+bx)/2+nx*sd*1.5,mz=(az+bz)/2+nz*sd*1.5;if(isTram===true){const nb=nearRYa(mx,mz,5,(y0+y1)/2);if(nb&&Math.abs(nb.y-(y0+y1)/2)<1.5)continue;}else{if(nearTramBr(mx,mz,ux,uz))continue;if(isTram==='path'){const nb=nearRYa(mx,mz,3,(y0+y1)/2);if(nb&&Math.abs(nb.y-(y0+y1)/2)<1.5)continue;}}}
     quad(BR,[ax,y0-1.3,az],[bx,y1-1.3,bz],[bx,y1+1,bz],[ax,y0+1,az],[nx*sd,0,nz*sd]);csAdd(10,ax,az,bx,bz,Math.min(y0,y1)-1.6,Math.max(y0,y1)+1.2);}
    quad(BR,[a[0]+nx*hw,y0-1.3,a[1]+nz*hw],[a[0]-nx*hw,y0-1.3,a[1]-nz*hw],[b[0]-nx*hw,y1-1.3,b[1]-nz*hw],[b[0]+nx*hw,y1-1.3,b[1]+nz*hw],[0,-1,0]);
    if(Math.floor(a[2]/48)!==Math.floor(b[2]/48)&&inC(b[0],b[1])){const gy=H(b[0],b[1])-3,top=y1-1.3;

@@ -1,19 +1,36 @@
 /* ---------- hidak: a szomszéd csempékből összefűzött teljes híd, egyenletes pályaprofil ---------- */
 const isEdge=(q,E)=>q[0]<=1||q[0]>=E-1||q[1]<=1||q[1]>=E-1;
 const bpCache=new Map();
+/* hídvonalak rangja (a rangosabb adja a közös pálya szintjét) és pályavastagsága; a csempeépítő offOf-jával egyezik */
+const bRank=c=>{c=(c||'').replace('_construction','');return({motorway:9,trunk:8,primary:7,secondary:6,tertiary:5,minor:4,service:3,busway:3,raceway:3,track:2,rail:2,transit:2,path:1})[c]||2;};
+const bOff=pr=>{const c=pr.class;if(c==='rail'||c==='transit')return pr.subclass==='tram'?.12:.1;return[.16,.14,.07][c==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(c)?0:1];};
 function clipChain(full,pre,nOwn,M,dm){const S=[0];for(let k=1;k<full.length;k++)S.push(S[k-1]+dm(full[k],full[k-1]));const last=full.length-1,a=S[pre]-M,b=S[Math.min(last,pre+nOwn-1)]+M;if(a<=0&&b>=S[last])return{full,pre};
  const lerp=(i,v)=>{const f=(v-S[i])/((S[i+1]-S[i])||1);return[full[i][0]+(full[i+1][0]-full[i][0])*f,full[i][1]+(full[i+1][1]-full[i][1])*f];};const out=[];let start=0,np=0;
  if(a>0){let i=0;while(i<last-1&&S[i+1]<=a)i++;out.push(lerp(i,a));start=i+1;}
  for(let k=start;k<=last&&S[k]<=b;k++){if(k===pre)np=out.length;out.push(full[k]);}
  if(b<S[last]){let j=0;while(j<last-1&&S[j+1]<=b)j++;out.push(lerp(j,b));}
  return{full:out,pre:np};}
-function bridgeProfileC(tx,ty,E,R,pr,off){const k=tx+','+ty+':'+R[0][0]+','+R[0][1]+':'+R[R.length-1][0]+','+R[R.length-1][1]+':'+pr.class+':'+off;let p=bpCache.get(k);if(!p){p=bridgeProfile(tx,ty,E,R,pr,off);bpCache.set(k,p);p.catch(()=>bpCache.delete(k));if(bpCache.size>400)bpCache.delete(bpCache.keys().next().value);}return p;}
-async function bridgeProfile(tx,ty,E,R,pr,off){
+function bridgeProfileC(tx,ty,E,R,pr,off,noHost){const k=tx+','+ty+':'+R[0][0]+','+R[0][1]+':'+R[R.length-1][0]+','+R[R.length-1][1]+':'+pr.class+':'+off+(noHost?':b':'');let p=bpCache.get(k);if(!p){p=bridgeProfile(tx,ty,E,R,pr,off,noHost);bpCache.set(k,p);p.catch(()=>bpCache.delete(k));if(bpCache.size>400)bpCache.delete(bpCache.keys().next().value);}return p;}
+async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
  const toLL=(x,y,E2)=>q=>[fx2lon(x+q[0]/E2),fy2lat(y+q[1]/E2)];
  const own=R.map(toLL(tx,ty,E));let full=own.slice(),pre=0;
  const ky=110574,kx=111320*Math.cos(own[0][1]*Math.PI/180),dm=(a,b)=>Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*ky);
  const sd=(p,a,b)=>{const ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?-(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+dx*t,ay+dy*t);};
- for(const side of [0,1]){let tile=[tx,ty],px=side?R[R.length-1]:R[0],Ec=E;
+ /* a térkép a hidat gyakran sok rövid darabra vágja (sávszám-, sebességváltás). Folyami hídnál (víz fölött, 2,5 km alatt, nem gyorsforgalmi út) a csempén belüli darabokat is összefűzzük, így az egész híd egy profilt kap.
+    Csak egyértelmű folytatás: a következő darab a végpontban kezdődik, egyenesen megy tovább, és csak egy darab megy tovább egyenesen (leágazásnál is a főpálya folytatódik). */
+ const pxS=[R[0],R[R.length-1]];
+ if(!/^(motorway|trunk)$/.test(pr.class)&&!pr.ramp){let L2;try{L2=await layersOf(tx,ty);}catch(e){L2=null;}const T2=L2&&L2.transportation;
+  if(T2){let f2=own.slice(),pr2=0;const px2=[R[0],R[R.length-1]];
+   for(const side of [0,1])for(let hop=0;hop<12;hop++){const end=side?f2[f2.length-1]:f2[0],nb=side?f2[f2.length-2]:f2[1];let nMatch=0,nEnd=0,mF=null;
+    for(const F of T2.feats){if(F.type!==2)continue;const p2=F._pr||(F._pr=props(T2,F));if(p2.brunnel!=='bridge'||p2.class!==pr.class||!!p2.ramp)continue;
+     for(const Q of rings(F.geom)){if(Q.length<2)continue;const ql=Q.map(toLL(tx,ty,E));const e0=dm(ql[0],end),e1=dm(ql[ql.length-1],end);if(Math.min(e0,e1)>1.5)continue;nEnd++;const sq=e0<=e1?ql:ql.slice().reverse();
+      const ux=(end[0]-nb[0])*kx,uy=(end[1]-nb[1])*ky,vx=(sq[1][0]-sq[0][0])*kx,vy=(sq[1][1]-sq[0][1])*ky,c=(ux*vx+uy*vy)/((Math.hypot(ux,uy)*Math.hypot(vx,vy))||1);if(c<.95)continue;nMatch++;mF={ext:sq.slice(1),px:e0<=e1?Q[Q.length-1]:Q[0]};}}
+    if(nMatch!==1||!mF.ext.length)break;if(side)f2=f2.concat(mF.ext);else{f2=mF.ext.slice().reverse().concat(f2);pr2+=mF.ext.length;}px2[side]=mF.px;}
+   if(f2.length>own.length){let Lc=0;for(let q=1;q<f2.length;q++)Lc+=dm(f2[q],f2[q-1]);let wetC=false;
+    if(Lc<2500)for(let q=0;q<f2.length-1&&!wetC;q++){const a=f2[q],b=f2[q+1],n=Math.max(1,Math.ceil(dm(a,b)/20));for(let m=1;m<n&&!wetC;m++){const lon=a[0]+(b[0]-a[0])*m/n,lat=a[1]+(b[1]-a[1])*m/n,fx=lon2fx(lon),fy=lat2fy(lat),t2=[Math.floor(fx),Math.floor(fy)];let ct=null;try{ct=await waterMaskTile(t2[0],t2[1]);}catch(e){}
+      if(ct&&ct.wm){const cc=Math.round((fx-t2[0])*G),rr=Math.round((fy-t2[1])*G);if(ct.wm[rr*(G+1)+cc])wetC=true;}}}
+    if(wetC){full=f2;pre=pr2;pxS[0]=px2[0];pxS[1]=px2[1];}}}}
+ for(const side of [0,1]){let tile=[tx,ty],px=pxS[side],Ec=E;
   for(let hop=0;hop<3&&isEdge(px,Ec);hop++){
    const end=side?full[full.length-1]:full[0],nb=side?full[full.length-2]:full[1],dE=dm(end,nb);
    const dx=px[0]<=1?-1:px[0]>=Ec-1?1:0,dy=px[1]<=1?-1:px[1]>=Ec-1?1:0;let found=null;
@@ -62,7 +79,28 @@ async function bridgeProfile(tx,ty,E,R,pr,off){
  const eG=Math.abs((ter[N]+ter[Math.max(0,N-1)])/2-(ter[0]+ter[Math.min(N,1)])/2)/L,gr=Math.min(1,Math.max(grade,eG*1.15+.01));
  const env=()=>{for(let i=1;i<=N;i++)ys[i]=Math.max(ys[i],ys[i-1]-gr*ds);for(let i=N-1;i>=0;i--)ys[i]=Math.max(ys[i],ys[i+1]-gr*ds);};env();
  for(let it=0;it<2;it++){const c=ys.slice();const w=Math.max(1,Math.round(12/ds));for(let i=0;i<=N;i++){let a=0,n=0;for(let j=Math.max(0,i-w);j<=Math.min(N,i+w);j++){a+=c[j];n++;}ys[i]=Math.max(req[i]+off,a/n);}env();}
- const grd=gr;return{s0,full,S,L,grade:grd,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};}
+ /* közös hídpálya: az ugyanazon a hídon párhuzamosan futó vonalak (két úttest, villamos, járda) egy szintre kerülnek.
+    Csempefüggetlen szabály: azonos rangúaknál a magasabb alapprofil (szimmetrikus, így minden csempében ugyanaz jön ki), rangosabb mellett annak a szintje. */
+ let hG=0;if(!noHost&&!pr.ramp){const rk=bRank(pr.class),cand=[];
+  for(const tk of tiles){const [ax,ay]=tk.split(',').map(Number);let L3;try{L3=await layersOf(ax,ay);}catch(e){continue;}const T3=L3.transportation;if(!T3)continue;
+   for(const F of T3.feats){if(F.type!==2)continue;const p3=F._pr||(F._pr=props(T3,F));if(p3.brunnel!=='bridge'||/_construction|ferry|aerialway|pier/.test(p3.class||''))continue;const r3=bRank(p3.class);if(r3<rk||p3.ramp)continue;{const l1=+pr.layer||0,l2=+p3.layer||0;if(l1&&l2&&l1!==l2)continue;}// egymás fölötti pályák (Tokió) nem vonódnak össze
+    if(!F._ll)F._ll=rings(F.geom).map(Q=>Q.map(toLL(ax,ay,T3.extent)));const RG=rings(F.geom);
+    for(let qi=0;qi<F._ll.length;qi++){const ql=F._ll[qi];if(ql.length<2)continue;let nin=0,dsum=0;
+     for(let i=0;i<=N;i+=2){const i2=Math.min(N,i+1),i1=i2===i?i-1:i,ex=(P[i2][0]-P[i1][0])*kx,ez=(P[i2][1]-P[i1][1])*ky,el=Math.hypot(ex,ez)||1;let bd=1e9,bj=0;for(let j=0;j<ql.length-1;j++){const d=sd(P[i],ql[j],ql[j+1]);if(d<bd){bd=d;bj=j;}}
+      if(bd>=14)continue;const hx=(ql[bj+1][0]-ql[bj][0])*kx,hz=(ql[bj+1][1]-ql[bj][1])*ky,hl=Math.hypot(hx,hz)||1;if(Math.abs((ex*hx+ez*hz)/(el*hl))>.9){nin++;dsum+=bd;}}
+     const fr=nin/(Math.floor(N/2)+1);if(fr<.5||dsum/nin<1.2)continue;// önmaga (vagy a szomszéd csempében lévő darabja) kimarad
+     cand.push({ax,ay,E:T3.extent,Q:RG[qi],p:p3,r:r3});}}}
+  if(cand.length){const higher=cand.some(c=>c.r>rk),M=new Float32Array(N+1).fill(-1e9);let any=false;
+   for(const c of cand){if(higher&&c.r===rk)continue;let hp=null;try{hp=await bridgeProfileC(c.ax,c.ay,c.E,c.Q,c.p,bOff(c.p),true);}catch(e){}if(!hp||!hp.at||!hp.full)continue;const HS=hp.S,HF=hp.full,oc=bOff(c.p);
+    const pj=i=>{let bd=1e9,bs=0;for(let j=0;j<HF.length-1;j++){const a=HF[j],b=HF[j+1],ax2=(a[0]-P[i][0])*kx,ay2=(a[1]-P[i][1])*ky,dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*ky,l=dx*dx+dy*dy;let t=l?-(ax2*dx+ay2*dy)/l:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax2+dx*t,ay2+dy*t);if(d<bd){bd=d;bs=HS[j]+(HS[j+1]-HS[j])*t;}}return[bd,bs];};
+    /* ha az átfedő szakaszon az alapmagasságok átlagosan 5 m-nél jobban eltérnek, egymás fölötti pálya: nem vonjuk össze */
+    {let sm=0,nn=0;for(let i=0;i<=N;i+=2){const [bd,bs]=pj(i);if(bd<14){sm+=Math.abs(hp.at(bs)-oc+off-ys[i]);nn++;}}if(!nn||sm/nn>5)continue;}
+    hG=Math.max(hG,hp.grade||0);
+    for(let i=0;i<=N;i++){let bd=1e9,bs=0;for(let j=0;j<HF.length-1;j++){const a=HF[j],b=HF[j+1],ax2=(a[0]-P[i][0])*kx,ay2=(a[1]-P[i][1])*ky,dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*ky,l=dx*dx+dy*dy;let t=l?-(ax2*dx+ay2*dy)/l:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax2+dx*t,ay2+dy*t);if(d<bd){bd=d;bs=HS[j]+(HS[j+1]-HS[j])*t;}}
+     const w=Math.max(0,Math.min(1,1-(bd-14)/25));if(w<=0)continue;const v=ys[i]*(1-w)+(hp.at(bs)-oc+off)*w;if(v>M[i]){M[i]=v;any=true;}}}
+   if(any){for(let i=0;i<=N;i++)if(M[i]>-1e8)ys[i]=higher?M[i]:Math.max(ys[i],M[i]);if(higher){const c=ys.slice();for(let i=1;i<N;i++)ys[i]=(c[i-1]+2*c[i]+c[i+1])/4;}}
+   if(!higher)hG=0;}}
+ const grd=hG||gr;return{s0,full,S,L,grade:grd,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};}
 /* ---------- alagutak: a szomszéd csempékből összefűzött teljes alagút; a pálya a fedés (terep, keresztező út, víz) alatt halad, egyenletes emelkedővel ---------- */
 const tpCache=new Map();
 function tunnelProfileC(tx,ty,E,R,pr){const k=tx+','+ty+':'+R[0][0]+','+R[0][1]+':'+R[R.length-1][0]+','+R[R.length-1][1]+':'+pr.class;let p=tpCache.get(k);if(!p){p=tunnelProfile(tx,ty,E,R,pr);tpCache.set(k,p);p.catch(()=>tpCache.delete(k));if(tpCache.size>300)tpCache.delete(tpCache.keys().next().value);}return p;}
