@@ -23,7 +23,7 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  if(ch.state==='loading')inflight--;else if(ch.state==='ready'&&ch.rebuilding&&m.rebuild){swap=true;ch.rebuilding=false;}else return;
  const oldGrp=ch.grp;
  const grp=new THREE.Group(),rise=new THREE.Group();grp.add(rise);
- const Gd=m.ground;ch.col=buildCol([[Gd.p,Gd.i],...m.roads.map(r=>[r.p,r.i]),[m.walk.p,m.walk.i],[m.bed.p,m.bed.i]]);// a sínágy is szilárd felület (különálló villamospályán ez az egyetlen burkolat)
+ const Gd=m.ground;ch.col=buildCol([[Gd.p,Gd.i],...m.roads.map((r,k)=>[r.p,r.i,m.dfl&&m.dfl.r[k]]),[m.walk.p,m.walk.i,m.dfl&&m.dfl.w],[m.bed.p,m.bed.i,m.dfl&&m.dfl.b]]);// a sínágy is szilárd felület (különálló villamospályán ez az egyetlen burkolat)
  const snap=(x,y,z)=>{const v=colTop(ch.col,x,z,y+2.6);return v==null?y:v;};// fák, lámpák, táblák pontosan a látható felületen
  const gm=mesh(geo({position:[Gd.p,3],color:[Gd.c,3],uv:[Gd.u,2]},Gd.i),MAT.ground);gm.geometry.computeVertexNormals();{const nn=gm.geometry.attributes.normal.array;for(let q=Gd.nV*3;q<nn.length;q+=3){nn[q]=0;nn[q+1]=1;nn[q+2]=0;}}grp.add(gm);
  const rib=(b,mat,ro,uv=true)=>{if(!b.p.length)return;const at={position:[b.p,3],normal:[upN(b.p),3]};if(uv&&b.u)at.uv=[b.u,2];grp.add(mesh(geo(at,b.i),mat,{ro}));};
@@ -63,7 +63,7 @@ function onChunk(m){if(m.gen!==gen)return;const key=m.tx+','+m.ty,ch=chunks.get(
  if(swap&&oldGrp){scene.remove(oldGrp);oldGrp.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();});}
  if(route)routeDirty=true;
  if(swap)spDropChunk(key);
- Object.assign(ch,{demdec:m.demdec,baseCol:null,bunk:m.bunk,shs:m.shs,shn:m.shn,fdbg:m.fdbg,state:'ready',grp,rise,trees,fac:m.fac,bver:(ch.bver||0)+1,marks:m.marks,sigN:m.sigN,style:m.style,bidx:m.bidx,wallM,mly:0,h:m.h,rseg:m.rseg,tseg:m.tseg,cseg:m.cseg,csrc:m.csrc,names:m.names,wm:m.wm,baseY:m.baseY,t0:swap?-1e9:performance.now(),
+ Object.assign(ch,{demdec:m.demdec,baseCol:null,bunk:m.bunk,shs:m.shs,shn:m.shn,fdbg:m.fdbg,state:'ready',grp,rise,trees,fac:m.fac,bver:(ch.bver||0)+1,marks:m.marks,sigN:m.sigN,style:m.style,bidx:m.bidx,wallM,mly:0,h:m.h,hd:m.hd||null,rseg:m.rseg,tseg:m.tseg,cseg:m.cseg,csrc:m.csrc,names:m.names,wm:m.wm,baseY:m.baseY,t0:swap?-1e9:performance.now(),
   rh:mkHash(m.rseg,RS,3,-1),chh:mkHash(m.cseg,6,2,0),th:mkHash(m.tseg,6,3,2),rst:new Uint32Array(m.rseg.length/RS),cst:new Uint32Array(m.cseg.length/6),tst:new Uint32Array(m.tseg.length/6)});
  if(swap)resnap(ch);mlyApply(ch);phDropChunk(ch.key);}
 function resnap(ch){for(let i=traffic.length-1;i>=0;i--){const c=traffic[i];if(c.ch!==ch)continue;const a=ch.rseg;let best=-1,bd=4;
