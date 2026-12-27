@@ -13,6 +13,9 @@ def _frozen(route):
     os.makedirs(FROZEN,exist_ok=True);fb=os.path.join(FROZEN,key+'.bin');fj=os.path.join(FROZEN,key+'.json')
     if os.path.exists(fj):
         m=json.load(open(fj));route.fulfill(status=m['status'],headers=m['headers'],body=open(fb,'rb').read());return
+    if os.environ.get('VJ_STRICT')=='1':
+        # szigorú mód: csak a rögzített adat, élő letöltés nincs (a mérés így mindig ugyanaz)
+        open('/tmp/vj_miss.log','a').write(rq.url[:160]+'\n');route.fulfill(status=404,body=b'');return
     try:
         r=route.fetch(timeout=60000);body=r.body();st=r.status;hd={k:v for k,v in r.headers.items() if k.lower() in ('content-type','content-encoding')}
         if 'content-encoding' in hd: hd.pop('content-encoding')

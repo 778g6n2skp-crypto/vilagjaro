@@ -1,0 +1,122 @@
+# Világjáró – fejlesztési terv (kötelező munkarend)
+
+Ez a terv minden fejlesztési kör alapja. Minden kör elején innen dolgozom, a végén itt frissítem az állapotot. A célokat nem kell újra elmondani.
+
+## Végcél
+
+A valós világ bármely pontján vezethetsz, és az a valóságra nagyon hasonlít. Felismerhető helyek, valós úthálózat sávokkal, hidakkal, alagutakkal és emeletes csomópontokkal. Valósághű vezetés, forgalom, látvány és gyors betöltés, böngészőben.
+
+## Állandó célok (a felhasználó rögzítette)
+
+1. Egy általános algoritmus mindenhova. Nincs helyenkénti javítgatás, a tesztpontok csak mérőhelyek.
+2. Előbb az alap: terep, utak, csomópontok, hidak, alagutak. Utána a forgalom, a fizika, végül a látvány.
+3. Egy összefüggő felület: nincsenek elcsúszó rétegek és értelmetlen szintkülönbségek, nem lehet beesni semmibe.
+4. Az út a valós terepet követi, nincs mesterséges lapítás.
+5. Ingyenes források, amíg azok javítanak. Böngészős játék.
+6. Minden jelentés rangsorolt, teljes hibalistával zárul.
+
+## Szigorú szabályok
+
+1. Egyszerre egy mérföldkő. Amíg nincs kész, nem nyúlok másik terület kódjához.
+2. Minden változtatás előtt rögzítem: mit javítok, melyik mérőszámon, mekkora célra.
+3. Feltöltés csak romlás nélkül: egyik mérőszám sem romolhat a küszöbnél jobban a 13 helyszínen, és a képsoron sem lehet látható romlás. Ha romlik, ugyanabban a körben visszavonom.
+4. Két sikertelen próba után megállok: leírom, mi nem működik és miért, és más megközelítést választok, nem próbálgatok vakon.
+5. A tesztek mindig a rögzített tesztadaton futnak (`tesztadat` ág).
+6. Egy körben legfeljebb egy szerkezeti változtatás.
+7. Jelentés formája: mi változott, mérés előtte és utána, rangsorolt hibalista, következő lépés.
+8. Minden mérföldkő végén frissítem ezt a fájlt (állapot, tanulságok).
+
+## Mérőrendszer és küszöbök (M0 rögzíti)
+
+- **13 helyszín** (`tests/places.txt`), a `vworld.py` mérésével:
+  - lépcsők, csempehatár, csomóponti eltérés;
+  - szakadék, süllyedés, lebegés;
+  - betöltési idő.
+- **Hidak** (`vbridge.py`): csomóponti eltérés hídvégen és rámpán.
+- **Képsor:** 20 rögzített kameraállás, automatikus kép-összevetéssel régi és új között.
+- **Küszöbök:**
+  - csempehatár-lépcső = 0;
+  - csomóponti eltérés = 0;
+  - a többi mérőszám egyik helyen sem romolhat 10%-nál vagy az abszolút tűrésnél többet;
+  - betöltési idő legfeljebb +10%.
+
+## Mérföldkövek
+
+### M0 – Stabil mérési alap
+1. A lefagyasztott tesztadat tartós tárolása a repó `tesztadat` ágán, visszatöltő parancs.
+2. Képsor: 20 kameraállás (város, domb, híd, alagút, csomópont, falu), összevető script.
+3. Egy parancs, ami mindent lefuttat és egy összesítést ad: `tests/mind.sh`.
+4. A v31 alapszámainak rögzítése (`tests/alap_v31.json`).
+
+Kész, ha két egymás utáni futás azonos eredményt ad.
+
+### M1 – Saját úthálózat-adat (a nyers OSM-ből)
+1. Felmérés: OSM-kivonatok (Geofabrik) mérete és feldolgozási ideje a GitHub-gépen. Indulás: Magyarország és a 13 tesztterület.
+2. Feldolgozó (GitHub Actions, Python, osmium). Kimenet: csempénkénti úthálózat-gráf.
+   - csomópontok azonosítóval;
+   - élek osztállyal, sávszámmal, szélességgel, egyirányúsággal, szinttel (layer), híd- és alagútjelöléssel, sebességkorláttal;
+   - villamos- és vasútvonalak;
+   - a csempehatáron átnyúló élek mindkét csempében, közös azonosítóval.
+3. Feltöltés a Hugging Face-re (a meglévő `Olcsikaaaa/vilagjaro-terkep` adatkészletbe), verziózva.
+4. Betöltő a játékban: ha van gráfcsomag, abból épül az úthálózat; ha nincs, marad a mostani forrás.
+5. A kereszteződés, a lógó vég és a hídhoz tartozás az adatból jön, nem találgatásból.
+
+Kész, ha a tesztterületeken a gráfból épül az út, és a „szakadás” és a „T-csomópont” hibák nullára mennek.
+
+### M2 – Egyetlen magasságmodell
+1. Az úthálózat magassága régiónként egyszer számolódik, egyetlen optimalizálással. Ez csempefüggetlen, így a határon nem lehet eltérés.
+   - Ismeretlenek: a csomópontok és az élek belső pontjainak magassága.
+   - Feltételek: a terep (talajszinti utaknál erős), az emelkedési korlát, a simaság, a csomópont-azonosság, a szintek (layer, híd, alagút) és a minimális szabad magasság.
+2. A hídprofil, az alagútprofil, a rámpa és a kiegyenlítés mind ebből jön. A mostani 5–6 egymást felülíró lépés megszűnik.
+3. A terep ehhez az egy modellhez igazodik (egy felület, rásimítás a v31 szerint).
+
+Kész, ha mind a 13 helyszínen, Hongkongot és Tokiót is beleértve:
+- csempehatár = 0;
+- csomópont = 0;
+- hídvég = 0;
+- nagyobb törés < 1/km;
+- szakadék a v31-nél nem rosszabb.
+
+### M3 – Geometria a gráfból
+1. Sávpontos útfelület a sávszámból és szélességből, felfestés sávonként.
+2. Kereszteződési felület a csomópont geometriájából, kanyarív-lekerekítéssel.
+3. Járda, szegély, gyalogátkelő, villamospálya az úttestben vagy külön.
+4. Szerkezet általános szabállyal:
+   - 0,35–3 m szintkülönbségnél támfal fedlappal;
+   - 3 m fölött viadukt, pillérekkel;
+   - hídtípus a címkék szerint.
+
+Kész, ha a képsoron nincs látható hiba, és a mérőszámok nem romlanak.
+
+### M4 – Vezetés
+1. A fizika ezen az egy felületen fut: kerék-talaj kapcsolat, gumimodell, súlyáthelyeződés.
+2. Kalibrálás valós adatokhoz: gyorsulás, fékút, kanyarsebesség járműtípusonként.
+
+Kész, ha a mérőpályán a valós értékektől legfeljebb 10%-kal tér el, és sehol nem lehet beesni vagy elakadni.
+
+### M5 – Forgalom
+1. A forgalom a gráf valódi sávjain fut: sávválasztás, kereszteződési szabályok, lámpák, sebességkorlát.
+2. Villamosok a sínen, menetrendszerű sűrűséggel.
+
+Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabálytalan áthaladás.
+
+### M6 – Betöltés és teljesítmény
+1. A csempeépítés előre feldolgozott adatból, gyorsítótárazva, prioritással a játékos körül.
+2. Célértékek:
+   - első vezethető kép 10 mp alatt;
+   - egy csempe 1 mp alatt;
+   - 30 FPS integrált videókártyán közepes beállítással.
+
+### M7 – Látvány
+1. Anyagok, fény, felhasználási terület szerinti díszítés: park, parkoló, iskola, pihenő.
+2. Felismerhető épületek: OSM-forma, magasság, tetőtípus, homlokzati stílus régiónként; nevezetességek.
+3. Minden változtatás képsoros összevetéssel kerül be. Ami a v27-nél rosszabbul néz ki vagy lassít, nem kerül be.
+
+### M8 – Kiterjesztés
+1. Az M1-es feldolgozó országonként fut, Európa, majd a világ.
+2. A játékmenet: küldetések, garázs, rendőrség (kikapcsolható), vonatok, buszok.
+
+## Állapot
+
+- **Élő:** v31.
+- **Folyamatban:** M0.
