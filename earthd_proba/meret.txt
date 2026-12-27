@@ -1,2 +1,0 @@
-315M	/tmp/bng
-1.5G	/tmp/bcache
