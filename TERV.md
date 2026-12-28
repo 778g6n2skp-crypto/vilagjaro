@@ -140,5 +140,14 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
     - **Fő lelet:** a v31-es hídvég/alagútkapu-lánc (csempénként számolt, támfalas) a gráffal már árt. Kikapcsolva gráf módban az alaphoz képest: lépcső5 Tokió 18,1 → 5,5, Dubai 6,7 → 0,9, Mumbai 2,6 → 0,9, Hongkong 58,4 → 39,4; Hongkong csomópont-eltérés 6,7 → 1,9%; Dubai csomópont-eltérés 0. Viszont a hídvég-eltérés 19 → 57, mert a hídvégi bekötést eddig ez a lánc végezte (pl. Rákóczi híd: az út 5 m-rel a pálya alatt végződik).
       - Kipróbálva, nem segített: minden gráfos hídvégre rámpa (57 → 56). Az ok: a rámpa a „simított terephez” méri a szintkülönbséget, de a rakparton a végleges terep mélyebben van.
       - **Következő (M2/5):** a hídvégi bekötés a végleges felülethez mérve, topológiából (a lánc kiváltása), utána a lánc gráf módban kikapcsolható.
+    - **M2/5 (folyamatban), mérve lánc nélkül, gráffal:**
+      - Kész: az alagútkapu a ráfutó út szintjén van, a pálya befelé ereszkedik a takarás alá. Tokió lépcső5 5,5 → 4,5, Hongkong max 14,9 → 12 m; a Rákóczi hídnál a kapu 5 m → 0,9 m.
+      - Kipróbálva és elvetve (mért romlás):
+        - minden hídvégre rámpa (hídvég 57 → 56, hatástalan);
+        - hídvég a javított rácsterephez mérve (hatástalan, betöltés kb. kétszeres);
+        - a terep fölött 1 m-nél magasabb rámparész saját szinten (Rákóczi lépcsők 4,6 → 1,2 m, de Mumbai csomópont 0 → 16%, Hongkong 1,9 → 11%);
+        - csomópontonkénti rámpaterjesztés minden irányba (Mumbai csomópont 16,7%, lassú).
+      - Tanulság: a hídvég mellett a 6,5 m-es terepcellában nem fér el a töltés és az alatta átmenő utca. A ráfutó útnak saját felület kell, de ezt csomópontonként, egységesen kell eldönteni: egy csomópont minden útja vagy a terepen fut, vagy saját szinten. Ez közös csomóponti megoldást kíván (egy optimalizálás a csomópontmagasságokra, a saját szint mint döntési változó), nem utólagos foltozást. Ez lesz a következő kör.
+      - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.

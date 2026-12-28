@@ -154,6 +154,10 @@ async function tunnelProfile(tx,ty,E,R,pr){
  // kapuk: a domboldal (simított DEM) a kapunál a valóságosnál magasabb; a kapu előtti 15–45 m terepe (ahonnan a bevezető út jön) adja a pálya szintjét
  for(const e of [0,N]){const o=e?N-1:1,ex=(P[e][0]-P[o][0])*kx,ez=(P[e][1]-P[o][1])*ky,el=Math.hypot(ex,ez)||1;let tm=1e9;for(let m=15;m<=45;m+=10){const lon=P[e][0]+ex/el*m/kx,lat=P[e][1]+ez/el*m/ky;tm=Math.min(tm,sAt(lat,lon));}
   if(tm<1e8)U[e]=Math.max(U[e]-20,Math.min(U[e],tm+.2));}
+ /* gráfból (egy magasságmodell): a kapu a ráfutó út szintjén van, a pálya befelé a megengedett lejtéssel ereszkedik a takarás alá –
+    a kapu közelében a takarást a kapuszerkezet adja, így a ráfutó utat nem kell utólag bevágni */
+ if(gF)for(const e of [0,N]){const o=e?N-1:1,ex=(P[e][0]-P[o][0])*kx,ez=(P[e][1]-P[o][1])*ky,el=Math.hypot(ex,ez)||1;let tm=1e9;for(let m=15;m<=45;m+=10){const lon=P[e][0]+ex/el*m/kx,lat=P[e][1]+ez/el*m/ky;tm=Math.min(tm,sAt(lat,lon));}
+  if(tm>1e8)continue;const pe=Math.min(tm,ter[e])+.2;for(let i=0;i<=N;i++){const d=Math.abs(i-e)*ds;U[i]=Math.max(U[i],pe-gr*d);}}
  const ys=new Float32Array(N+1);for(let i=0;i<=N;i++)ys[i]=Math.min(U[i],U[0]+(U[N]-U[0])*i/N);
  for(let i=1;i<=N;i++)ys[i]=Math.min(ys[i],ys[i-1]+gr*ds);for(let i=N-1;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]+gr*ds);
  for(let it=0;it<2;it++){const c=ys.slice();const w=Math.max(1,Math.round(16/ds));for(let i=0;i<=N;i++){let a=0,n=0;for(let j=Math.max(0,i-w);j<=Math.min(N,i+w);j++){a+=c[j];n++;}ys[i]=Math.min(U[i],a/n);}
