@@ -19,7 +19,9 @@ async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
  /* a térkép a hidat gyakran sok rövid darabra vágja (sávszám-, sebességváltás). Folyami hídnál (víz fölött, 2,5 km alatt, nem gyorsforgalmi út) a csempén belüli darabokat is összefűzzük, így az egész híd egy profilt kap.
     Csak egyértelmű folytatás: a következő darab a végpontban kezdődik, egyenesen megy tovább, és csak egy darab megy tovább egyenesen (leágazásnál is a főpálya folytatódik). */
  const pxS=[R[0],R[R.length-1]];
- if(!/^(motorway|trunk)$/.test(pr.class)&&!pr.ramp){let L2;try{L2=await layersOf(tx,ty);}catch(e){L2=null;}const T2=L2&&L2.transportation;
+ /* gráfból: a teljes híd csomópontok mentén, csempefüggetlenül (a csempeszél-alapú fűzés alább ilyenkor kimarad) */
+ let gF=null;try{gF=await gStructFull(tx,ty,R,pr,'bridge');}catch(e){gF=null;}if(gF){full=gF.full;pre=gF.pre;}
+ if(!gF&&!/^(motorway|trunk)$/.test(pr.class)&&!pr.ramp){let L2;try{L2=await layersOf(tx,ty);}catch(e){L2=null;}const T2=L2&&L2.transportation;
   if(T2){let f2=own.slice(),pr2=0;const px2=[R[0],R[R.length-1]];
    for(const side of [0,1])for(let hop=0;hop<12;hop++){const end=side?f2[f2.length-1]:f2[0],nb=side?f2[f2.length-2]:f2[1];let nMatch=0,nEnd=0,mF=null;
     for(const F of T2.feats){if(F.type!==2)continue;const p2=F._pr||(F._pr=props(T2,F));if(p2.brunnel!=='bridge'||p2.class!==pr.class||!!p2.ramp)continue;
@@ -30,7 +32,7 @@ async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
     if(Lc<2500)for(let q=0;q<f2.length-1&&!wetC;q++){const a=f2[q],b=f2[q+1],n=Math.max(1,Math.ceil(dm(a,b)/20));for(let m=1;m<n&&!wetC;m++){const lon=a[0]+(b[0]-a[0])*m/n,lat=a[1]+(b[1]-a[1])*m/n,fx=lon2fx(lon),fy=lat2fy(lat),t2=[Math.floor(fx),Math.floor(fy)];let ct=null;try{ct=await waterMaskTile(t2[0],t2[1]);}catch(e){}
       if(ct&&ct.wm){const cc=Math.round((fx-t2[0])*G),rr=Math.round((fy-t2[1])*G);if(ct.wm[rr*(G+1)+cc])wetC=true;}}}
     if(wetC){full=f2;pre=pr2;pxS[0]=px2[0];pxS[1]=px2[1];}}}}
- for(const side of [0,1]){let tile=[tx,ty],px=pxS[side],Ec=E;
+ if(!gF)for(const side of [0,1]){let tile=[tx,ty],px=pxS[side],Ec=E;
   for(let hop=0;hop<3&&isEdge(px,Ec);hop++){
    const end=side?full[full.length-1]:full[0],nb=side?full[full.length-2]:full[1],dE=dm(end,nb);
    const dx=px[0]<=1?-1:px[0]>=Ec-1?1:0,dy=px[1]<=1?-1:px[1]>=Ec-1?1:0;let found=null;
@@ -43,10 +45,11 @@ async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
    if(side)full=full.concat(found.ext);else{full=found.ext.slice().reverse().concat(full);pre+=found.ext.length;}
    tile=found.tile;px=found.px;Ec=found.E;}}
  // hosszú viadukt: a profil csak a saját szakasz körüli ±1,5 km-en készül (a 18 km-es metróviadukt teljes domborzata nem kell minden csempéhez)
- {const cc=clipChain(full,pre,own.length,1500,dm);full=cc.full;pre=cc.pre;}
+ /* gráfnál csak 6 km fölött vágunk (a vágás a saját darabtól függ, így csempénként eltérne) */
+ if(!gF||full.length>1500){const cc=clipChain(full,pre,own.length,gF?3000:1500,dm);full=cc.full;pre=cc.pre;}
  let la0=90,la1=-90,lo0=180,lo1=-180;for(const q of full){la0=Math.min(la0,q[1]);la1=Math.max(la1,q[1]);lo0=Math.min(lo0,q[0]);lo1=Math.max(lo1,q[0]);}
  await demBox(la0-.003,la1+.003,lo0-.004,lo1+.004);
- const S=[0];for(let k=1;k<full.length;k++)S.push(S[k-1]+dm(full[k],full[k-1]));const L=Math.max(S[S.length-1],.1),s0=S[pre];
+ const S=[0];for(let k=1;k<full.length;k++)S.push(S[k-1]+dm(full[k],full[k-1]));const L=Math.max(S[S.length-1],.1),s0=gF&&pre<S.length-1?S[pre]+(gF.fr||0)*(S[pre+1]-S[pre]):S[pre];
  /* általános hídprofil: a pálya annyira emelkedik, amennyit az alatta lévő víz, út, vasút megkövetel, és nem meredekebb a megengedettnél; a végek lehetnek a terep fölött */
  const cl0=pr.class,grade=/rail|transit/.test(cl0)?.035:/^(motorway|trunk|primary|secondary)$/.test(cl0)?.045:cl0==='path'?.3:.06;
  const N=Math.max(2,Math.ceil(L/4)),ds=L/N,P=[],req=new Float32Array(N+1),ter=new Float32Array(N+1),wat=new Uint8Array(N+1),wl=new Float32Array(N+1);
@@ -121,7 +124,7 @@ async function tunnelProfile(tx,ty,E,R,pr){
    if(!found)break;
    if(side)full=full.concat(found.ext);else{full=found.ext.slice().reverse().concat(full);pre+=found.ext.length;}
    tile=found.tile;px=found.px;Ec=found.E;}}
- const S=[0];for(let k=1;k<full.length;k++)S.push(S[k-1]+dm(full[k],full[k-1]));const L=Math.max(S[S.length-1],.1),s0=S[pre];
+ const S=[0];for(let k=1;k<full.length;k++)S.push(S[k-1]+dm(full[k],full[k-1]));const L=Math.max(S[S.length-1],.1),s0=gF&&pre<S.length-1?S[pre]+(gF.fr||0)*(S[pre+1]-S[pre]):S[pre];
  const N=Math.max(2,Math.ceil(L/4)),ds=L/N,P=[],ter=new Float32Array(N+1),U=new Float32Array(N+1);let wet=false;
  let k=0;for(let i=0;i<=N;i++){const s=i*ds;while(k<S.length-2&&S[k+1]<s)k++;const f=Math.min(1,(s-S[k])/((S[k+1]-S[k])||1));P.push([full[k][0]+(full[k+1][0]-full[k][0])*f,full[k][1]+(full[k+1][1]-full[k][1])*f]);}
  const crossScan=async()=>{let cross=false;{const LB=[1e9,-1e9,1e9,-1e9];for(const q of P){LB[0]=Math.min(LB[0],q[0]);LB[1]=Math.max(LB[1],q[0]);LB[2]=Math.min(LB[2],q[1]);LB[3]=Math.max(LB[3],q[1]);}LB[0]-=.0002;LB[1]+=.0002;LB[2]-=.0002;LB[3]+=.0002;const o0=P[0],xm=q=>[(q[0]-o0[0])*kx,(q[1]-o0[1])*ky],BP=P.map(xm),tiles=new Set();for(const q of P)tiles.add(Math.floor(lon2fx(q[0]))+','+Math.floor(lat2fy(q[1])));

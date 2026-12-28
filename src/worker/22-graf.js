@@ -40,3 +40,36 @@ async function graphLayer(x,y){const k=x+','+y;if(gcache.has(k))return gcache.ge
   mergeChains(feats);
   for(const b of j.b||[]){const P=b[1].map(q=>[(lon2fx(q[0]/1e7)-x)*E,(lat2fy(q[1]/1e7)-y)*E]);if(P.length>2)feats.push({type:3,geom:{R:[P]},P:{class:'bridge'},wid:b[0]});}
   return{extent:E,feats,keys:[],vals:[],graph:true};})();gcache.set(k,p);p.catch(()=>gcache.delete(k));if(gcache.size>(LOWMEM?20:48))gcache.delete(gcache.keys().next().value);return p;}
+/* M2/1: a teljes híd (vagy alagút) a gráfból, csomópont-azonosítók mentén – csempefüggetlen.
+   A csempékben ugyanannak az útnak átfedő darabjai vannak (80 m ráhagyás): ezek mentén haladunk tovább; ahol a darab véget ér, ott
+   egyértelmű, egyenes folytatást keresünk ugyanabból a fajtából. Kimenet: lon/lat pontsor a saját darab irányában, és a saját darab kezdőindexe. */
+async function gStructFull(tx,ty,R,pr,brunnel){const gl=await graphLayer(tx,ty);if(!gl)return null;const E=gl.extent;
+ const same=P=>P.brunnel===brunnel&&P.class===pr.class&&!!P.ramp===!!pr.ramp;
+ const dseg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t);};
+ const mid=R[Math.floor(R.length/2)],mid2=R.length>2?mid:[(R[0][0]+R[1][0])/2,(R[0][1]+R[1][1])/2];let F0=null,bd=.6,bj=0;
+ for(const F of gl.feats){if(F.type!==2||!F.nid||!same(F.P))continue;const Q=F.geom.R[0];for(let j=0;j<Q.length-1;j++){const d=dseg(mid2,Q[j],Q[j+1]);if(d<bd){bd=d;F0=F;bj=j;}}}
+ if(!F0)return null;
+ const llOf=(F,x,y)=>F._gll||(F._gll=F.geom.R[0].map(q=>[fx2lon(x+q[0]/E),fy2lat(y+q[1]/E)]));
+ let ids=F0.nid.slice(),dg=(F0.deg||[]).slice(),ll=llOf(F0,tx,ty).slice();
+ /* a saját darabot tartalmazó szakasz a két szomszédos elágazás között */
+ {let a=bj,b=bj+1;while(a>0&&!(dg[a]>2))a--;while(b<ids.length-1&&!(dg[b]>2))b++;ids=ids.slice(a,b+1);dg=dg.slice(a,b+1);ll=ll.slice(a,b+1);}const seen=new Set(ids);
+ const ky=110574,kx=111320*Math.cos(ll[0][1]*Math.PI/180),dm=(a,b)=>Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*ky);
+ let Lt=0;for(let i=1;i<ll.length;i++)Lt+=dm(ll[i],ll[i-1]);
+ for(const side of [0,1])for(let hop=0;hop<400&&Lt<6000;hop++){const n=ids.length;/* elágazásnál (3+ irány) a szerkezet itt véget ér: a szakasz így minden csempéből nézve ugyanaz */if((side?dg[n-1]:dg[0])>2)break;const e=side?ids[n-1]:ids[0],nb=side?ids[n-2]:ids[1],eL=side?ll[n-1]:ll[0],nL=side?ll[n-2]:ll[1];
+  const t2=[Math.floor(lon2fx(eL[0])),Math.floor(lat2fy(eL[1]))];let g2;try{g2=await graphLayer(t2[0],t2[1]);}catch(x){g2=null;}if(!g2)break;
+  let ext=null,sameEnd=false;const cand=[];
+  for(const F of g2.feats){if(F.type!==2||!F.nid||!same(F.P))continue;const N2=F.nid,ix=N2.indexOf(e);if(ix<0)continue;const L2=llOf(F,t2[0],t2[1]);
+   if(N2[ix-1]===nb||N2[ix+1]===nb){const fw=N2[ix-1]===nb;const D2=F.deg||[],xi=fw?N2.slice(ix+1):N2.slice(0,ix).reverse(),xl=fw?L2.slice(ix+1):L2.slice(0,ix).reverse(),xd=fw?D2.slice(ix+1):D2.slice(0,ix).reverse();if(xi.length&&(!ext||xi.length>ext.i.length))ext={i:xi,l:xl,d:xd};sameEnd=true;continue;}
+   if(ix===0||ix===N2.length-1){const fw=ix===0;const D2=F.deg||[];cand.push({i:fw?N2.slice(1):N2.slice(0,-1).reverse(),l:fw?L2.slice(1):L2.slice(0,-1).reverse(),d:fw?D2.slice(1):D2.slice(0,-1).reverse()});}}
+  if(!ext&&cand.length===1){const c=cand[0],ux=(eL[0]-nL[0])*kx,uy=(eL[1]-nL[1])*ky,vx=(c.l[0][0]-eL[0])*kx,vy=(c.l[0][1]-eL[1])*ky,cs=(ux*vx+uy*vy)/((Math.hypot(ux,uy)*Math.hypot(vx,vy))||1);if(cs>.9)ext=c;}
+  if(!ext||seen.has(ext.i[0]))break;
+  let k=0;while(k<ext.i.length&&!seen.has(ext.i[k]))k++;/* a következő elágazásig */{let m=0;while(m<k&&!((ext.d||[])[m]>2))m++;k=Math.min(k,m+1);}const xi=ext.i.slice(0,k),xl=ext.l.slice(0,k),xd=(ext.d||[]).slice(0,k);if(!xi.length)break;xi.forEach(q=>seen.add(q));
+  {let p=eL;for(const q of xl){Lt+=dm(q,p);p=q;}}
+  if(side){ids=ids.concat(xi);ll=ll.concat(xl);dg=dg.concat(xd);}else{ids=xi.slice().reverse().concat(ids);ll=xl.slice().reverse().concat(ll);dg=xd.slice().reverse().concat(dg);}}
+ PROF.gf_n=(PROF.gf_n||0)+1;PROF.gf_L=(PROF.gf_L||0)+Lt;PROF.gf_max=Math.max(PROF.gf_max||0,Lt);PROF.gf_pts=(PROF.gf_pts||0)+ll.length;
+ /* kanonikus irány (kisebb végazonosító elöl), majd a saját darab irányába fordítva – így minden csempe ugyanazt a pontsort kapja */
+ if(ids[0]>ids[ids.length-1]){ids.reverse();ll.reverse();dg.reverse();}
+ const toL=q=>[fx2lon(tx+q[0]/E),fy2lat(ty+q[1]/E)],r0=toL(R[0]),r1=toL(R[R.length-1]);
+ const near=p=>{let b=1e9,bi=0;for(let i=0;i<ll.length-1;i++){const a=ll[i],c=ll[i+1],ax=(p[0]-a[0])*kx,ay=(p[1]-a[1])*ky,dx=(c[0]-a[0])*kx,dy=(c[1]-a[1])*ky,l=dx*dx+dy*dy;let t=l?(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax-dx*t,ay-dy*t);if(d<b){b=d;bi=i+t;}}return bi;};
+ let a0=near(r0),a1=near(r1);if(a0>a1){ll.reverse();ids.reverse();a0=ll.length-1-a0;}
+ const pi=Math.max(0,Math.min(ll.length-1,Math.floor(a0+1e-6)));return{full:ll,pre:pi,fr:Math.max(0,a0-pi),key:ids[0]+'-'+ids[ids.length-1]+':'+ids.length};}
