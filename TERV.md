@@ -148,6 +148,12 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
         - a terep fölött 1 m-nél magasabb rámparész saját szinten (Rákóczi lépcsők 4,6 → 1,2 m, de Mumbai csomópont 0 → 16%, Hongkong 1,9 → 11%);
         - csomópontonkénti rámpaterjesztés minden irányba (Mumbai csomópont 16,7%, lassú).
       - Tanulság: a hídvég mellett a 6,5 m-es terepcellában nem fér el a töltés és az alatta átmenő utca. A ráfutó útnak saját felület kell, de ezt csomópontonként, egységesen kell eldönteni: egy csomópont minden útja vagy a terepen fut, vagy saját szinten. Ez közös csomóponti megoldást kíván (egy optimalizálás a csomópontmagasságokra, a saját szint mint döntési változó), nem utólagos foltozást. Ez lesz a következő kör.
+      - **Irányváltás (mérés alapján):** a régi lánc gráf móddal és az új alagútkapuval együtt már jó. A dubai 1,64 m-es csomóponti hibát a régi kapuszint okozta, nem a lánc. Gráf + lánc (`m25c`) az élő alaphoz képest:
+        - hídvég-eltérés 19 → 16, T-csomópont 13 → 9;
+        - Dubai lépcső5 6,7 → 1,7, csomópont-eltérés 1,5% → 0; Tokió lépcső5 18,1 → 11,4; szakadás 34 → 4.
+        - Romlás: Tokió lépcső15 3,6 → 6,6, max 1,15 → 2,41, csomópont-eltérés 0 → 0,8%; Mumbai lépcső5 2,6 → 6,4, csomópont-eltérés 0 → 0,7% (lánc nélkül Mumbai 0,9: a hídvégi lánc okozza); Hongkong max 5,3 → 12 m.
+        - Kipróbálva és elvetve: lánc csak hídvégnél, alagútkapunál nem. Tokió javult, de hídvég 16 → 31 (a budapesti aluljárókapukhoz kell).
+      - Következő: a lánc hibái Mumbaiban és Tokióban (lépcső a hídvégi láncnál), Hongkong 12 m-es törése.
       - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
