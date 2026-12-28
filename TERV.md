@@ -125,3 +125,13 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
 - **Folyamatban: M1.** Kész: gráfkonverter (`tools/grafcsomag.py`), Magyarország gráfcsomag a HF-en (141 MB, 2 perc a GitHub-gépen, `graf.yml`), tesztcsomag 13 helyszínre, betöltő láncolással (`22-graf.js`). Élesben kikapcsolva (`localStorage vj_graf=1`), amíg át nem megy.
   - Gráffal mért eredmény (graf2 vs alap_m0): szakadás 39 → 23, sok helyen 0 (Iowa, Nairobi, Buda, Tabán, Dubai). Romlás: Dubai csempehatár 0 → 1,8%, Rio 0 → 1%, Tokió lépcső15 3,6 → 6,9, Hongkong max 5,3 → 14,6 m.
   - Ok (Dubai, bemérve): a csempehatáron 0,8 m lépcső két párhuzamos úton; a magasság csempénként külön számolódik (rámpalánc csempehatáron kihagyva). Ez M2 feladata. Ezért **M1 és M2 együtt megy élesbe**: a gráf az M2 magasságmodellel kapcsolódik be.
+- **Folyamatban: M2.**
+  - **M2/1 kész (élesben még ki, a gráffal együtt kapcsol):** a híd a gráfból, csomópont-azonosítók mentén, a két szomszédos elágazás között áll össze, minden csempében ugyanúgy (`gStructFull`). Dubai csempehatár 1,5% → 0, csomópont-eltérés 1,5% → 0. Hidak: eltérés 18 → 12, T-csomópont 11 → 9. Betöltés nem lassult (Tokió hídszámítás 10,8 s, mint előtte).
+  - Mérési javítások: szakadásnál a saját vonal folytatása nem számít (hamis találat volt); a hiányzó domborzati csempék pótolva (a gráfos útvonal más csempéket érint – a korábbi gráfos Tokió-, Mumbai-, SF-, Rio-számok emiatt torzak voltak). Gráffal a szakadás 34 → 11.
+  - Gráfcsempe-letöltési hiba: újrapróbálás (különben a csempe csendben a régi forrásra vált, és nem illeszkedik a szomszédhoz).
+  - Kipróbálva és elvetve: a 0,5 m-es süllyesztési korlát feloldása. Plató, lépcső javult, de szakadék 3,6 → 22% (Zermatt 62%). Az ok: a 6,5 m-es terepcella nem tud két, eltérő szinten futó utat egyszerre kiszolgálni. Ez **M3** feladata (a terep az út széléhez igazodó háló).
+  - **Következő lépések:**
+    - M2/2: rámpa a topológiából: csak a híd/alagút végcsomópontjához ténylegesen csatlakozó út emelkedik, ne a közelben futó gyalogút. Tabán lebeg 2 → 9 gráffal.
+    - M2/3: alagút a gráfból (mint a híd).
+    - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
+    - M2/5: a csomópontok magassága egy közös megoldásból.

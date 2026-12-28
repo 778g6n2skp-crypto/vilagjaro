@@ -34,7 +34,8 @@ function mergeChains(feats){const key=P=>[P.class,P.subclass||'',P.brunnel||'',P
   if(!merged)break;}
  for(let i=feats.length-1;i>=0;i--)if(feats[i].dead)feats.splice(i,1);}
 async function graphLayer(x,y){const k=x+','+y;if(gcache.has(k))return gcache.get(k);const p=(async()=>{const url=await packFor(x,y,'graph');if(!url)return null;
-  let raw;try{raw=await pmGet(url,TZ,x,y);}catch(e){return null;}if(!raw)return{extent:GRAPH_E,feats:[],keys:[],vals:[],graph:true};
+  /* átmeneti hálózati hiba: újrapróbálás – különben ez a csempe a régi forrásra váltana, és a szomszédjával nem illeszkedne */
+  let raw,ok=false;for(let a=0;a<5&&!ok;a++){try{raw=await pmGet(url,TZ,x,y);ok=true;}catch(e){await new Promise(r=>setTimeout(r,500<<a));}}if(!ok){PROF.x_grafhiba=(PROF.x_grafhiba||0)+1;setTimeout(()=>gcache.delete(k),0);return null;}if(!raw)return{extent:GRAPH_E,feats:[],keys:[],vals:[],graph:true};
   const j=JSON.parse(new TextDecoder().decode(raw)),E=GRAPH_E,N=j.n,tc=q=>[(lon2fx(q[1]/1e7)-x)*E,(lat2fy(q[2]/1e7)-y)*E],feats=[];
   for(const w of j.w){const P=w[2].map(i=>tc(N[i]));if(P.length<2)continue;feats.push({type:2,geom:{R:[P]},P:osm2omt(j.t[w[1]]),nid:w[2].map(i=>N[i][0]),wid:w[0],i0:w[5],deg:w[2].map(i=>N[i][3])});}
   mergeChains(feats);
