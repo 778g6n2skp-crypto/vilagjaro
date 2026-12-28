@@ -9,7 +9,7 @@ for(let i=0;i<NWK;i++){const w=new Worker(WSRC);w.onerror=e=>{console.error('wor
 const PACKS=(()=>{try{const o=JSON.parse(localStorage.getItem('vj_packs')||'null');if(Array.isArray(o))return o;}catch(e){}return(window.VJ_PACKS||[]).map(u=>new URL(u,location.href).href);})();
 // a saját részletcsomagok jegyzéke (Hugging Face); teszthez localStorage 'vj_pidx' felülírja, üres = kikapcsolva
 const PACK_INDEX=localStorage.getItem('vj_pidx')??(window.VJ_PACK_INDEX||'');
-wk.postMessage({t:'init',lat0,lon0,packs:PACKS,packIndex:PACK_INDEX,ver:VERSION,bcache:localStorage.getItem('vj_nobc')?0:1});
+wk.postMessage({t:'init',lat0,lon0,packs:PACKS,packIndex:PACK_INDEX,ver:VERSION,bcache:localStorage.getItem('vj_nobc')?0:1,graf:localStorage.getItem('vj_graf')==='1'});
 function wkMsg(e){const m=e.data;
  if(m.t==='status'){status(m.msg,5);return;}
  if(m.t==='fail'){if(m.gen!==gen)return;const ch=chunks.get(m.tx+','+m.ty);if(ch&&ch.state==='loading'){inflight--;ch.state='failed';ch.retry=performance.now()+6000;status('Egy térképrész nem töltött be, újrapróbálom.',4);}return;}

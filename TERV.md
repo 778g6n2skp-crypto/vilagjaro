@@ -46,7 +46,7 @@ A valós világ bármely pontján vezethetsz, és az a valóságra nagyon hasonl
 1. A lefagyasztott tesztadat tartós tárolása a repó `tesztadat` ágán, visszatöltő parancs.
 2. Képsor: 20 kameraállás (város, domb, híd, alagút, csomópont, falu), összevető script.
 3. Egy parancs, ami mindent lefuttat és egy összesítést ad: `tests/mind.sh`.
-4. A v31 alapszámainak rögzítése (`tests/alap_v31.json`).
+4. Az alapszámok rögzítése: `tests/eredmeny/alap_m0_*` (v31 + determinisztikus képsor).
 
 Kész, ha két egymás utáni futás azonos eredményt ad.
 
@@ -118,5 +118,10 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
 
 ## Állapot
 
-- **Élő:** v31.
-- **Folyamatban:** M0.
+- **Élő:** v32 (2026-12-28).
+- **M0 kész.** Két azonos futás: minőségi számok egyeznek, képsor 0,0–0,1% eltérés (rögzített kamera, befagyasztott világ, fa-változat a pozícióból, VJ_SEED). Tesztadat a `tesztadat` ágon pótolva.
+  - Zaj: a „lebeg” párhuzamos futásnál ±5-öt ugrálhat (Tokió 6→11, külön futtatva 6). Szabály: küszöb fölötti romlást egyedül újrafuttatva kell megerősíteni; ami nem jön elő újra, zaj.
+  - Betöltési időt csak üres gépen mérünk.
+- **Folyamatban: M1.** Kész: gráfkonverter (`tools/grafcsomag.py`), Magyarország gráfcsomag a HF-en (141 MB, 2 perc a GitHub-gépen, `graf.yml`), tesztcsomag 13 helyszínre, betöltő láncolással (`22-graf.js`). Élesben kikapcsolva (`localStorage vj_graf=1`), amíg át nem megy.
+  - Gráffal mért eredmény (graf2 vs alap_m0): szakadás 39 → 23, sok helyen 0 (Iowa, Nairobi, Buda, Tabán, Dubai). Romlás: Dubai csempehatár 0 → 1,8%, Rio 0 → 1%, Tokió lépcső15 3,6 → 6,9, Hongkong max 5,3 → 14,6 m.
+  - Ok (Dubai, bemérve): a csempehatáron 0,8 m lépcső két párhuzamos úton; a magasság csempénként külön számolódik (rámpalánc csempehatáron kihagyva). Ez M2 feladata. Ezért **M1 és M2 együtt megy élesbe**: a gráf az M2 magasságmodellel kapcsolódik be.

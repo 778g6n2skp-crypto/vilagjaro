@@ -12,7 +12,7 @@ async function getTile(x,y){const pk=await packFor(x,y);if(pk){try{const t=await
  return getTile0(x,y);}
 async function getTile0(x,y){const url=(await tilejson()).replace('{z}',TZ).replace('{x}',x).replace('{y}',y);
  const c=await idbGet(url);if(c)return c;
- for(let a=0;a<6;a++){try{const r=await fetch(url);if(r.status===204||r.status===404)return new ArrayBuffer(0);if(!r.ok)throw new Error('HTTP '+r.status);
+ for(let a=0;a<6;a++){try{const r=await fetch(url);/* végleges hiba (4xx, kivéve 408/429): üres csempe azonnal – különben a 6 újrapróbálás ~50 s-ig feltartja a szomszédokat is */if(r.status===204||(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429))return new ArrayBuffer(0);if(!r.ok)throw new Error('HTTP '+r.status);
   const b=await r.arrayBuffer();idbPut(url,b);return b;}catch(e){say('Térképrész újrapróbálása… ('+(e.message||e)+')');await sleep(800*2**a);}}
  throw new Error('A térképrész nem töltődött be');}
 const td=new TextDecoder();

@@ -6,7 +6,7 @@ from v2 import cdn,osrm,nomi,sync_playwright
 # így két futás ugyanazt az adatot látja; VJ_LIVE=1 kikapcsolja. Hálózati hiba is rögzül (502), hogy az is ismétlődjön.
 import hashlib
 FROZEN=os.environ.get('VJ_CACHE','/home/claude/vjcache')
-_FH=('tiles.openfreemap.org','s3.amazonaws.com/elevation-tiles-prod','overpass','tiles.mapillary.com','graph.mapillary.com')
+_FH=('tiles.openfreemap.org','nominatim.openstreetmap.org','s3.amazonaws.com/elevation-tiles-prod','overpass','tiles.mapillary.com','graph.mapillary.com')
 def _frozen_match(url): return any(h in url for h in _FH)
 def _frozen(route):
     rq=route.request;key=hashlib.sha1((rq.method+' '+rq.url+' '+(rq.post_data or '')).encode()).hexdigest()

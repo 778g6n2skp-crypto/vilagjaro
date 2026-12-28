@@ -50,7 +50,9 @@ function packIndex(){if(!PACK_INDEX)return Promise.resolve([]);if(!PIDX)PIDX=(as
   return(j.packs||[]).map(p=>({url:new URL(p.path,PACK_INDEX).href,kind:p.kind||'base',bbox:p.bbox}));}
  catch(e){setTimeout(()=>{PIDX=null;},60e3);return[];}})();return PIDX;}
 let PACK_INDEX='';
-async function packFor(x,y,kind){const ix=await packIndex();if(ix.length){const lon=fx2lon(x+.5),lat=fy2lat(y+.5),k0=kind||'base';for(const p of ix)if(p.kind===k0&&lon>=p.bbox[0]&&lon<=p.bbox[2]&&lat>=p.bbox[1]&&lat<=p.bbox[3])return p.url;}
+/* saját úthálózat-gráf a csomagjegyzékből csak bekapcsolva (M1 átvételéig): localStorage vj_graf=1. Tesztcsomag (vj_packs) mindig. */
+let GRAF_ON=false;
+async function packFor(x,y,kind){const ix=await packIndex();if(ix.length){const lon=fx2lon(x+.5),lat=fy2lat(y+.5),k0=kind||'base';for(const p of ix)if(p.kind===k0&&(k0!=='graph'||GRAF_ON)&&lon>=p.bbox[0]&&lon<=p.bbox[2]&&lat>=p.bbox[1]&&lat<=p.bbox[3])return p.url;}
  if(!PACKS.length)return null;const lon=fx2lon(x+.5),lat=fy2lat(y+.5);kind=kind||'base';
  for(const p of PACKS){const u=typeof p==='string'?p:p.url,k=typeof p==='string'?'base':(p.kind||'base');if(k!==kind)continue;
   try{const h=await pmHeader(u);if(lon>=h.minLon&&lon<=h.maxLon&&lat>=h.minLat&&lat<=h.maxLat)return u;}catch(e){}}return null;}
