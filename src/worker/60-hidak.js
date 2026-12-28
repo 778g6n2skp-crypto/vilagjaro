@@ -112,7 +112,9 @@ async function tunnelProfile(tx,ty,E,R,pr){
  const own=R.map(toLL(tx,ty,E));let full=own.slice(),pre=0;
  const ky=110574,kx=111320*Math.cos(own[0][1]*Math.PI/180),dm=(a,b)=>Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*ky);
  const sd=(p,a,b)=>{const ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?-(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+dx*t,ay+dy*t);};
- for(const side of [0,1]){let tile=[tx,ty],px=side?R[R.length-1]:R[0],Ec=E;
+ /* gráfból: a teljes alagút csomópontok mentén, elágazásig – csempefüggetlen */
+ let gF=null;try{gF=await gStructFull(tx,ty,R,pr,'tunnel');}catch(e){gF=null;}if(gF){full=gF.full;pre=gF.pre;}
+ if(!gF)for(const side of [0,1]){let tile=[tx,ty],px=side?R[R.length-1]:R[0],Ec=E;
   for(let hop=0;hop<8&&isEdge(px,Ec);hop++){
    const end=side?full[full.length-1]:full[0],nb=side?full[full.length-2]:full[1],dE=dm(end,nb);
    const dx=px[0]<=1?-1:px[0]>=Ec-1?1:0,dy=px[1]<=1?-1:px[1]>=Ec-1?1:0;let found=null;

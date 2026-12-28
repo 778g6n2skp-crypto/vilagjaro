@@ -136,6 +136,9 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
       - Hongkong lépcső5 48,8 → 38,5, csomópont-eltérés 6,8 → 5%.
       - Romlás: Mumbai lépcső5 2,2 → 6,4. Egy mellékút 12 m-re a hídvégtől indul, nem a végcsomóponthoz csatlakozik; a régi közelség alapú szabály véletlenül megemelte. Két köztes szabályt kipróbáltam, egyik sem jó (Hongkong romlott). Megoldás: M2/5, a rámpa a csatlakozó hálózaton topológia szerint terjed.
       - Tabán „lebeg” nem ettől van (9 maradt); a fa egy ütközési listán kívüli felület fölött áll – nyitott.
-    - M2/3: alagút a gráfból (mint a híd).
+    - **M2/3 kész:** az alagút is a gráfból áll össze. Közben javítva egy saját hibám: az M2/1 csere az alagútprofilban nem létező változóra hivatkozott, így ott gráf módban minden alagút hibával leállt (az élő v32-t nem érintette). Az M2/2-es tokiói számok ezért túl jók voltak: alagutakkal Tokió lépcső5 9,4.
+    - **Fő lelet:** a v31-es hídvég/alagútkapu-lánc (csempénként számolt, támfalas) a gráffal már árt. Kikapcsolva gráf módban az alaphoz képest: lépcső5 Tokió 18,1 → 5,5, Dubai 6,7 → 0,9, Mumbai 2,6 → 0,9, Hongkong 58,4 → 39,4; Hongkong csomópont-eltérés 6,7 → 1,9%; Dubai csomópont-eltérés 0. Viszont a hídvég-eltérés 19 → 57, mert a hídvégi bekötést eddig ez a lánc végezte (pl. Rákóczi híd: az út 5 m-rel a pálya alatt végződik).
+      - Kipróbálva, nem segített: minden gráfos hídvégre rámpa (57 → 56). Az ok: a rámpa a „simított terephez” méri a szintkülönbséget, de a rakparton a végleges terep mélyebben van.
+      - **Következő (M2/5):** a hídvégi bekötés a végleges felülethez mérve, topológiából (a lánc kiváltása), utána a lánc gráf módban kikapcsolható.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
