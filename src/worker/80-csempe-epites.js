@@ -8,7 +8,7 @@ async function build(tx,ty,g,rebuild){
  const X=lon=>(lon-LO)*ML,Zf=lat=>-(lat-LA)*MLAT;
  const lonW=fx2lon(tx),lonE=fx2lon(tx+1),latN=fy2lat(ty),latS=fy2lat(ty+1);
  const ST=STY[styleAt((latN+latS)/2,(lonW+lonE)/2)];WALL=ST.W;
- const ct=await correctTile(tx,ty),Ls=await layersOf(tx,ty);
+ const ct=await correctTile(tx,ty),Ls=await layersOf(tx,ty);const GMODE=!!(Ls.transportation&&Ls.transportation.graph);
  const cx0=X(lonW),cx1=X(lonE),cz0=Zf(latN),cz1=Zf(latS);
  const inC=(x,z)=>x>=cx0&&x<cx1&&z>=cz0&&z<cz1,inE=(x,z,m)=>x>=cx0-m&&x<cx1+m&&z>=cz0-m&&z<cz1+m;
  const H=(x,z)=>hAt(LA-z/MLAT,LO+x/ML);
@@ -523,6 +523,8 @@ async function build(tx,ty,g,rebuild){
   let lx0=1e9,lx1=-1e9,lz0=1e9,lz1=-1e9;for(const q of P0){if(q[0]<lx0)lx0=q[0];if(q[0]>lx1)lx1=q[0];if(q[1]<lz0)lz0=q[1];if(q[1]>lz1)lz1=q[1];}const mg=hw+4;
   for(const e of ENDS){if(e.rail!==rail||(!rail&&!!e.path!==isP))continue;if(e.x<lx0-mg||e.x>lx1+mg||e.z<lz0-mg||e.z>lz1+mg)continue;let bi=-1,bd=hw+4;
    for(let i=0;i<n;i++){const d=Math.hypot(P[i][0]-e.x,P[i][1]-e.z);if(d>=bd)continue;const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let tx2=b[0]-a[0],tz2=b[1]-a[1];const tl=Math.hypot(tx2,tz2)||1;if(Math.abs((tx2*e.dx+tz2*e.dz)/tl)<.8)continue;bd=d;bi=i;}
+   /* gráfból: csak az az út kap rámpát, amelyik a szerkezet végcsomópontján átmegy vagy ott kezdődik – a mellette/alatta elhaladó út nem */
+   if(GMODE&&!DBG.noGm&&bi>=0&&bd>.5)continue;
    if(bi<0)continue;for(let i=0;i<n;i++){const sv=Math.abs(D[i]-D[bi]);if(sv>e.len)continue;const v=e.h-e.g*sv;if(v>r[i]){r[i]=v;any=true;g=e.g;}}}
   if(!any)return null;for(let i=1;i<n;i++)r[i]=Math.max(r[i],r[i-1]-g*(D[i]-D[i-1]));for(let i=n-2;i>=0;i--)r[i]=Math.max(r[i],r[i+1]-g*(D[i+1]-D[i]));
   return d=>{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(D[m]<=d)lo=m;else hi=m;}const i=lo;const f=Math.max(0,Math.min(1,(d-D[i])/((D[i+1]-D[i])||1)));return r[i]*(1-f)+r[i+1]*f;};}
@@ -570,6 +572,7 @@ async function build(tx,ty,g,rebuild){
       const ix=A[0]+r1[0]*t,iz=A[1]+r1[1]*t,hR=l.rf(l.D[i]+(l.D[i+1]-l.D[i])*Math.max(0,Math.min(1,t)));if(hR-(HS(ix,iz)+offR(o.pr))<.45)continue;
       const ol=Math.hypot(...r2)||1;const oP=o.pr.class==='path';if(l.pr.class==='path'&&!oP)continue;const gg=oP?.35:.06;for(const sg of [1,-1])add.push({x:ix,z:iz,dx:r2[0]/ol*sg,dz:r2[1]/ol*sg,h:hR,g:gg,rail:false,path:oP,len:(hR-HS(ix,iz))/gg+12});}}}}
   if(add.length){ENDS.push(...add);for(const l of roadL)l.rf=rampFor(l.L,l.D,false,roadW(l.pr)/2,l.pr.class==='path');}}
+ if(DBG.ends){const ll=(x,z)=>[+(LA-z/MLAT).toFixed(6),+(LO+x/ML).toFixed(6)];PROF['ends_'+tx+','+ty]={ends:ENDS.map(e=>[...ll(e.x,e.z),+e.h.toFixed(1),e.path?1:0,e.rail?1:0]),rf:roadL.filter(l=>l.rf).map(l=>[...ll(l.L[0][0],l.L[0][1]),...ll(l.L[l.L.length-1][0],l.L[l.L.length-1][1]),l.pr.class])};}
  tm('hidak_alagutak');
  // ---- úthálózat-magasság megoldó: csomópontban egy magasság, és nincs a valóságban lehetetlen meredekség ----
  {const NL=[],cl=new Map();let nid=0;const cid=(x,z)=>{const k=Math.round(x*2)*1000003+Math.round(z*2);let id=cl.get(k);if(id===undefined){id=nid++;cl.set(k,id);}return id;};

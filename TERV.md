@@ -131,7 +131,11 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
   - Gráfcsempe-letöltési hiba: újrapróbálás (különben a csempe csendben a régi forrásra vált, és nem illeszkedik a szomszédhoz).
   - Kipróbálva és elvetve: a 0,5 m-es süllyesztési korlát feloldása. Plató, lépcső javult, de szakadék 3,6 → 22% (Zermatt 62%). Az ok: a 6,5 m-es terepcella nem tud két, eltérő szinten futó utat egyszerre kiszolgálni. Ez **M3** feladata (a terep az út széléhez igazodó háló).
   - **Következő lépések:**
-    - M2/2: rámpa a topológiából: csak a híd/alagút végcsomópontjához ténylegesen csatlakozó út emelkedik, ne a közelben futó gyalogút. Tabán lebeg 2 → 9 gráffal.
+    - **M2/2 kész:** gráf módban rámpát csak az az út kap, amelyik a szerkezet végcsomópontján átmegy vagy ott kezdődik. Az alatta vagy mellette elhaladó út nem.
+      - Tokió lépcső5 26,1 → 7,3 (az alap 18,1!), lépcső15 6 → 4,7, csempehatár 0,3 → 0.
+      - Hongkong lépcső5 48,8 → 38,5, csomópont-eltérés 6,8 → 5%.
+      - Romlás: Mumbai lépcső5 2,2 → 6,4. Egy mellékút 12 m-re a hídvégtől indul, nem a végcsomóponthoz csatlakozik; a régi közelség alapú szabály véletlenül megemelte. Két köztes szabályt kipróbáltam, egyik sem jó (Hongkong romlott). Megoldás: M2/5, a rámpa a csatlakozó hálózaton topológia szerint terjed.
+      - Tabán „lebeg” nem ettől van (9 maradt); a fa egy ütközési listán kívüli felület fölött áll – nyitott.
     - M2/3: alagút a gráfból (mint a híd).
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.

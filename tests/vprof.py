@@ -11,6 +11,8 @@ with sync_playwright() as p:
     r=pg.evaluate("()=>window.__memdbgs.map(s=>s.prof)")
     tot={}
     for d in r:
-        for k,v in d.items(): tot[k]=round(tot.get(k,0)+v,1)
+        for k,v in d.items():
+            if isinstance(v,(int,float)): tot[k]=round(tot.get(k,0)+v,1)
+            else: print('DBG',k,json.dumps(v))
     print(json.dumps(dict(sorted(tot.items(),key=lambda kv:-kv[1]))))
     br.close()
