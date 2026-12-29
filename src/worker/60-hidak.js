@@ -10,6 +10,7 @@ function clipChain(full,pre,nOwn,M,dm){const S=[0];for(let k=1;k<full.length;k++
  for(let k=start;k<=last&&S[k]<=b;k++){if(k===pre)np=out.length;out.push(full[k]);}
  if(b<S[last]){let j=0;while(j<last-1&&S[j+1]<=b)j++;out.push(lerp(j,b));}
  return{full:out,pre:np};}
+const PCACHE=new Map();
 function bridgeProfileC(tx,ty,E,R,pr,off,noHost){const k=tx+','+ty+':'+R[0][0]+','+R[0][1]+':'+R[R.length-1][0]+','+R[R.length-1][1]+':'+pr.class+':'+off+(noHost?':b':'');let p=bpCache.get(k);if(!p){p=bridgeProfile(tx,ty,E,R,pr,off,noHost);bpCache.set(k,p);p.catch(()=>bpCache.delete(k));if(bpCache.size>400)bpCache.delete(bpCache.keys().next().value);}return p;}
 async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
  const toLL=(x,y,E2)=>q=>[fx2lon(x+q[0]/E2),fy2lat(y+q[1]/E2)];
@@ -21,6 +22,9 @@ async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
  const pxS=[R[0],R[R.length-1]];
  /* gráfból: a teljes híd csomópontok mentén, csempefüggetlenül (a csempeszél-alapú fűzés alább ilyenkor kimarad) */
  let gF=null;try{gF=await gStructFull(tx,ty,R,pr,'bridge');}catch(e){gF=null;}if(gF){full=gF.full;pre=gF.pre;}
+ /* a teljes szerkezet profilja csak a pontsortól függ: szerkezetenként egyszer számoljuk, a darab csak a saját kezdőpontját kapja */
+ const ck=gF&&full.length<=1500?('b|'+gF.key+'|'+full[0][0].toFixed(7)+','+full[0][1].toFixed(7)+'|'+off+'|'+!!noHost+'|'+pr.class):null;
+ if(ck&&PCACHE.has(ck)){const c=PCACHE.get(ck),S=c.S;return Object.assign({},c,{s0:pre<S.length-1?S[pre]+(gF.fr||0)*(S[pre+1]-S[pre]):S[pre]});}
  if(!gF&&!/^(motorway|trunk)$/.test(pr.class)&&!pr.ramp){let L2;try{L2=await layersOf(tx,ty);}catch(e){L2=null;}const T2=L2&&L2.transportation;
   if(T2){let f2=own.slice(),pr2=0;const px2=[R[0],R[R.length-1]];
    for(const side of [0,1])for(let hop=0;hop<12;hop++){const end=side?f2[f2.length-1]:f2[0],nb=side?f2[f2.length-2]:f2[1];let nMatch=0,nEnd=0,mF=null;
@@ -103,7 +107,7 @@ async function bridgeProfile(tx,ty,E,R,pr,off,noHost){
      const w=Math.max(0,Math.min(1,1-(bd-14)/25));if(w<=0)continue;const v=ys[i]*(1-w)+(hp.at(bs)-oc+off)*w;if(v>M[i]){M[i]=v;any=true;}}}
    if(any){for(let i=0;i<=N;i++)if(M[i]>-1e8)ys[i]=higher?M[i]:Math.max(ys[i],M[i]);if(higher){const c=ys.slice();for(let i=1;i<N;i++)ys[i]=(c[i-1]+2*c[i]+c[i+1])/4;}}
    if(!higher)hG=0;}}
- const grd=hG||gr;return{s0,full,S,L,grade:grd,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};}
+ const grd=hG||gr;const res={s0,full,S,L,grade:grd,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};if(ck){PCACHE.set(ck,res);if(PCACHE.size>4000)PCACHE.clear();}return res;}
 /* ---------- alagutak: a szomszéd csempékből összefűzött teljes alagút; a pálya a fedés (terep, keresztező út, víz) alatt halad, egyenletes emelkedővel ---------- */
 const tpCache=new Map();
 function tunnelProfileC(tx,ty,E,R,pr){const k=tx+','+ty+':'+R[0][0]+','+R[0][1]+':'+R[R.length-1][0]+','+R[R.length-1][1]+':'+pr.class;let p=tpCache.get(k);if(!p){p=tunnelProfile(tx,ty,E,R,pr);tpCache.set(k,p);p.catch(()=>tpCache.delete(k));if(tpCache.size>300)tpCache.delete(tpCache.keys().next().value);}return p;}
@@ -114,6 +118,8 @@ async function tunnelProfile(tx,ty,E,R,pr){
  const sd=(p,a,b)=>{const ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?-(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+dx*t,ay+dy*t);};
  /* gráfból: a teljes alagút csomópontok mentén, elágazásig – csempefüggetlen */
  let gF=null;try{gF=await gStructFull(tx,ty,R,pr,'tunnel');}catch(e){gF=null;}if(gF){full=gF.full;pre=gF.pre;}
+ const ck=gF&&full.length<=1500?('t|'+gF.key+'|'+full[0][0].toFixed(7)+','+full[0][1].toFixed(7)+'|'+pr.class):null;
+ if(ck&&PCACHE.has(ck)){const c=PCACHE.get(ck),S=c.S;return S?Object.assign({},c,{s0:pre<S.length-1?S[pre]+(gF.fr||0)*(S[pre+1]-S[pre]):S[pre]}):c;}
  if(!gF)for(const side of [0,1]){let tile=[tx,ty],px=side?R[R.length-1]:R[0],Ec=E;
   for(let hop=0;hop<8&&isEdge(px,Ec);hop++){
    const end=side?full[full.length-1]:full[0],nb=side?full[full.length-2]:full[1],dE=dm(end,nb);
@@ -162,4 +168,4 @@ async function tunnelProfile(tx,ty,E,R,pr){
  for(let i=1;i<=N;i++)ys[i]=Math.min(ys[i],ys[i-1]+gr*ds);for(let i=N-1;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]+gr*ds);
  for(let it=0;it<2;it++){const c=ys.slice();const w=Math.max(1,Math.round(16/ds));for(let i=0;i<=N;i++){let a=0,n=0;for(let j=Math.max(0,i-w);j<=Math.min(N,i+w);j++){a+=c[j];n++;}ys[i]=Math.min(U[i],a/n);}
   for(let i=1;i<=N;i++)ys[i]=Math.min(ys[i],ys[i-1]+gr*ds);for(let i=N-1;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]+gr*ds);}
- return{flat:false,s0,full,S,L,grade:gr,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};}
+ const res={flat:false,s0,full,S,L,grade:gr,ter0:ter[0],ter1:ter[N],cls:pr.class,at:s=>{const x=Math.max(0,Math.min(N,s/L*N)),i=Math.min(N-1,Math.floor(x)),f=x-i;return ys[i]*(1-f)+ys[i+1]*f;}};if(ck){PCACHE.set(ck,res);if(PCACHE.size>4000)PCACHE.clear();}return res;}

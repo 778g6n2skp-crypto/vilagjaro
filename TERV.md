@@ -158,7 +158,10 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
         - csomópont-eltérés mindenhol 0, kivéve Hongkong (6,7 → 2,5%);
         - lépcső5: Tokió 18,1 → 11,7, Dubai 6,7 → 2,4, Hongkong 58,4 → 44,5; szakadás 34 → 4.
         - Még romlás: Mumbai lépcső5 2,6 → 6,4; Tokió lépcső15 3,6 → 6,8, max 1,15 → 2,41; Hongkong max 5,3 → 12 m; Rio villamos-szakadás 3, határ 1%; Tabán lebeg 2 → 9; Lisszabon max 0,37 → 0,97.
-      - Következő: Mumbai/Tokió lépcső a hídvégi láncnál, Hongkong 12 m-es törése.
+      - **Kész (m33):** a gráfos szerkezetprofil szerkezetenként egyszer számolódik (eddig minden darab és minden szomszéd csempe újraszámolta). Minőség változatlan, betöltés: Dubai 79 → 57 s, Hongkong 50 → 36 s, Rio 42 → 31 s (a híd/alagút lépés Dubaiban 18,9 → 10 s).
+      - Kipróbálva, elvetve: a csomóponti szalagemelés irány nélkül (Mumbai nem javult, Hongkong romlott); a bejárás tárolása (nem az a drága).
+      - Hongkong 12 m-es törése: egy hegyoldali gyalogút alagútkapu fölött; a terep ott 16 m-t esik 14 m-en, az alagút bevágása alá ásva. Nyitott.
+      - Következő: Mumbai/Tokió lépcső a hídvégi láncnál (egy csomópontban több, eltérő magasságú útszalag fedi egymást), Hongkong törése.
       - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
