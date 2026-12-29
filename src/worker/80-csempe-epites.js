@@ -572,6 +572,8 @@ async function build(tx,ty,g,rebuild){
       const ix=A[0]+r1[0]*t,iz=A[1]+r1[1]*t,hR=l.rf(l.D[i]+(l.D[i+1]-l.D[i])*Math.max(0,Math.min(1,t)));if(hR-(HS(ix,iz)+offR(o.pr))<.45)continue;
       const ol=Math.hypot(...r2)||1;const oP=o.pr.class==='path';if(l.pr.class==='path'&&!oP)continue;const gg=oP?.35:.06;for(const sg of [1,-1])add.push({x:ix,z:iz,dx:r2[0]/ol*sg,dz:r2[1]/ol*sg,h:hR,g:gg,rail:false,path:oP,len:(hR-HS(ix,iz))/gg+12});}}}}
   if(add.length){ENDS.push(...add);for(const l of roadL)l.rf=rampFor(l.L,l.D,false,roadW(l.pr)/2,l.pr.class==='path');}}
+ if(DBG.lnAt){const [la0,lo0]=DBG.lnAt,px=(lo0-LO)*ML,pz=(LA-la0)*MLAT;PROF['ln_'+tx+','+ty]=lines.filter(l=>l.L.some(q=>Math.hypot(q[0]-px,q[1]-pz)<15)).map(l=>[l.pr.class,l.pr.subclass||'',l.pr.service||'',l.L.length,...l.L.map(q=>[+(q[0]-px).toFixed(1),+(q[1]-pz).toFixed(1)])]);}
+ if(DBG.lnAt){const [la0,lo0]=DBG.lnAt,px=(lo0-LO)*ML,pz=(LA-la0)*MLAT;PROF['ln_'+tx+','+ty]=lines.filter(l=>l.L.some(q=>Math.hypot(q[0]-px,q[1]-pz)<15)).map(l=>[l.pr.class,l.pr.subclass||'',l.pr.service||'',l.L.length,...l.L.map(q=>[+(q[0]-px).toFixed(1),+(q[1]-pz).toFixed(1)])]);}
  if(DBG.ends){const ll=(x,z)=>[+(LA-z/MLAT).toFixed(6),+(LO+x/ML).toFixed(6)];PROF['ends_'+tx+','+ty]={ends:ENDS.map(e=>[...ll(e.x,e.z),+e.h.toFixed(1),e.path?1:0,e.rail?1:0]),rf:roadL.filter(l=>l.rf).map(l=>[...ll(l.L[0][0],l.L[0][1]),...ll(l.L[l.L.length-1][0],l.L[l.L.length-1][1]),l.pr.class])};}
  tm('hidak_alagutak');
  // ---- úthálózat-magasság megoldó: csomópontban egy magasság, és nincs a valóságban lehetetlen meredekség ----

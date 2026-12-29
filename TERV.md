@@ -162,6 +162,11 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
       - Kipróbálva, elvetve: a csomóponti szalagemelés irány nélkül (Mumbai nem javult, Hongkong romlott); a bejárás tárolása (nem az a drága).
       - Hongkong 12 m-es törése: egy hegyoldali gyalogút alagútkapu fölött; a terep ott 16 m-t esik 14 m-en, az alagút bevágása alá ásva. Nyitott.
       - Következő: Mumbai/Tokió lépcső a hídvégi láncnál (egy csomópontban több, eltérő magasságú útszalag fedi egymást), Hongkong törése.
+      - Kipróbálva, elvetve (2 próba, a szabály szerint megállás és felmérés):
+        - csomóponti szalagemelés irány nélkül;
+        - csúcsonkénti emelés (Mumbai 6,4 → 7,8, Tokió 11,4 → 14,3, Dubai 2,4 → 3,4).
+        Következő lépésnek nem újabb próbálkozás jön, hanem pontos felmérés: melyik felület melyik lépésből jön abban a csomópontban.
+      - Rio villamos-szakadás: kocsiszíni csonkvágányok (OSM-ben csatlakoznak). A gráfcsempében és a munkaszál vonallistájában megvannak, a kirajzolásnál esnek ki – megkeresni (mérőeszköz: vj_dbg lnAt).
       - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
