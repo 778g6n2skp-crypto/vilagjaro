@@ -25,6 +25,7 @@ A valós világ bármely pontján vezethetsz, és az a valóságra nagyon hasonl
 6. Egy körben legfeljebb egy szerkezeti változtatás.
 7. Jelentés formája: mi változott, mérés előtte és utána, rangsorolt hibalista, következő lépés.
 8. Minden mérföldkő végén frissítem ezt a fájlt (állapot, tanulságok).
+9. **Nincs foltozás a terv helyett.** Minden kör elején leírom, melyik mérföldkő melyik lépésén dolgozom. Csak olyan változtatás mehet be, ami a mérföldkő leírásában szerepel. A régi lépések javítása csak kifejezetten átmenetiként fér bele, és a kör elején megnevezem, mi váltja ki később. Egy mérési romlás nem téríthet el: felírom a hibalistára, de nem követem. A 3. szabály az átvételre vonatkozik, nem ad okot a nagy átírás halogatására: a fejlesztés közbeni mérés lehet rosszabb, csak élesbe nem mehet így.
 
 ## Mérőrendszer és küszöbök (M0 rögzíti)
 
@@ -125,7 +126,11 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
 - **Folyamatban: M1.** Kész: gráfkonverter (`tools/grafcsomag.py`), Magyarország gráfcsomag a HF-en (141 MB, 2 perc a GitHub-gépen, `graf.yml`), tesztcsomag 13 helyszínre, betöltő láncolással (`22-graf.js`). Élesben kikapcsolva (`localStorage vj_graf=1`), amíg át nem megy.
   - Gráffal mért eredmény (graf2 vs alap_m0): szakadás 39 → 23, sok helyen 0 (Iowa, Nairobi, Buda, Tabán, Dubai). Romlás: Dubai csempehatár 0 → 1,8%, Rio 0 → 1%, Tokió lépcső15 3,6 → 6,9, Hongkong max 5,3 → 14,6 m.
   - Ok (Dubai, bemérve): a csempehatáron 0,8 m lépcső két párhuzamos úton; a magasság csempénként külön számolódik (rámpalánc csempehatáron kihagyva). Ez M2 feladata. Ezért **M1 és M2 együtt megy élesbe**: a gráf az M2 magasságmodellel kapcsolódik be.
-- **Folyamatban: M2.**
+- **Folyamatban: M2.** 2026-12-30-tól a régi lánc foltozása leállítva (9. szabály). A hátralévő M2 a mag:
+  - M2/6: közös magasságmodell a gráf csomópontjain. Ismeretlenek: a csomópontok és a köztes pontok magassága. Feltételek: terephez kötés (talajszinti út), lejtéskorlát, szerkezeten (híd/alagút) a profil, rétegek közti szabad magasság. Megoldás: ritka legkisebb négyzetes optimalizálás, csomópontonként közös érték, csempefüggetlen (helyi hatótáv, 3×3 ablak).
+  - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
+  - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
+  - Átvétel: teljes mérés az élő v32-höz képest romlás nélkül; csempehatár, csomópont, hídvég = 0.
   - **M2/1 kész (élesben még ki, a gráffal együtt kapcsol):** a híd a gráfból, csomópont-azonosítók mentén, a két szomszédos elágazás között áll össze, minden csempében ugyanúgy (`gStructFull`). Dubai csempehatár 1,5% → 0, csomópont-eltérés 1,5% → 0. Hidak: eltérés 18 → 12, T-csomópont 11 → 9. Betöltés nem lassult (Tokió hídszámítás 10,8 s, mint előtte).
   - Mérési javítások: szakadásnál a saját vonal folytatása nem számít (hamis találat volt); a hiányzó domborzati csempék pótolva (a gráfos útvonal más csempéket érint – a korábbi gráfos Tokió-, Mumbai-, SF-, Rio-számok emiatt torzak voltak). Gráffal a szakadás 34 → 11.
   - Gráfcsempe-letöltési hiba: újrapróbálás (különben a csempe csendben a régi forrásra vált, és nem illeszkedik a szomszédhoz).
