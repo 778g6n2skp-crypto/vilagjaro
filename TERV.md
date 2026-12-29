@@ -25,7 +25,7 @@ A valós világ bármely pontján vezethetsz, és az a valóságra nagyon hasonl
 6. Egy körben legfeljebb egy szerkezeti változtatás.
 7. Jelentés formája: mi változott, mérés előtte és utána, rangsorolt hibalista, következő lépés.
 8. Minden mérföldkő végén frissítem ezt a fájlt (állapot, tanulságok).
-9. **Nincs foltozás a terv helyett.** Minden kör elején leírom, melyik mérföldkő melyik lépésén dolgozom. Csak olyan változtatás mehet be, ami a mérföldkő leírásában szerepel. A régi lépések javítása csak kifejezetten átmenetiként fér bele, és a kör elején megnevezem, mi váltja ki később. Egy mérési romlás nem téríthet el: felírom a hibalistára, de nem követem. A 3. szabály az átvételre vonatkozik, nem ad okot a nagy átírás halogatására: a fejlesztés közbeni mérés lehet rosszabb, csak élesbe nem mehet így.
+9. **Terv → hiba → javítás → terv.** A tervet követjük. Ha hiba jön elő (valami rosszul működik: adat elveszik, felület hiányzik, szám rossz), azt kijavítom, utána folytatom a tervet. Amit nem csinálok: a terv következő lépése helyett a régi lépések foltozása, mert az gyorsabban mutat jobb számot. Ha egy hibát a terv egy későbbi lépése úgyis kivált (pl. a régi lánc ütközései az M2 magban), azt nem foltozom, hanem odaírom a lépéshez. A 3. szabály az élesbe adásra vonatkozik, nem ad okot a nagy átírás halogatására.
 
 ## Mérőrendszer és küszöbök (M0 rögzíti)
 
