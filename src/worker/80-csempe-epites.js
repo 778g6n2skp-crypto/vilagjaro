@@ -833,25 +833,28 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    const nb1=(M,x,z)=>{const out=[],cx=Math.round(x),cz=Math.round(z);for(let ax=-1;ax<=1;ax++)for(let az=-1;az<=1;az++){const l=M.get((cx+ax)*100003+cz+az);if(l)out.push(...l);}return out;};
    const ANC=[];for(let k=0;k<rseg.length;k+=14){const f=rseg[k+7];if(f!==1&&f!==2)continue;if(rseg[k+9]>1)continue;for(const e of [0,3]){const x=rseg[k+e],z=rseg[k+e+1];let cont=false;
      for(const j of nb1(SM,x,z)){if(cont)break;if(j===k||rseg[j+7]!==f)continue;for(const e2 of [0,3])if(Math.abs(rseg[j+e2]-x)<.6&&Math.abs(rseg[j+e2+1]-z)<.6)cont=true;}if(!cont){const o=3-e,dx=x-rseg[k+o],dz=z-rseg[k+o+1],dl=Math.hypot(dx,dz)||1;ANC.push([x,z,rseg[k+e+2],rseg[k+6],dx/dl,dz/dl]);}}}
-   const CH=[],QU=ANC.map(a=>({ax:a[0],az:a[1],hE:a[2],ux:a[4],uz:a[5],dep:0})),USED=new Set();
-   while(QU.length){const A=QU.shift();if(CH.length>60)break;const {ax,az,hE}=A;let st=null,bc=-2;for(const [k,e] of nb1(RM,ax,az)){if(USED.has(k))continue;{const d=Math.hypot(rseg[k+e]-ax,rseg[k+e+1]-az);if(d>1.2)continue;const o=3-e,vx=rseg[k+o]-rseg[k+e],vz=rseg[k+o+1]-rseg[k+e+1],vl=Math.hypot(vx,vz)||1,c=A.ux==null?1:(vx*A.ux+vz*A.uz)/vl;if(c>bc){bc=c;st=[k,e];}}}if(!st||(A.ux!=null&&bc<.3))continue;// a szerkezet irányát legjobban folytató út
+   const CH=[],QU=ANC.map(a=>({ax:a[0],az:a[1],hE:a[2],ux:a[4],uz:a[5],dep:0})),USED=new Set(),MX=GMODE&&!DBG.firstWins,ACC=new Map(),STARTED=new Set();/* MX: minden lánc lefut, minden pont a legnagyobb emelést kapja – egy csomópont minden útja ugyanazt (nem az első lánc nyer) */
+   while(QU.length){const A=QU.shift();if(CH.length>60)break;const {ax,az,hE}=A;let st=null,bc=-2;for(const [k,e] of nb1(RM,ax,az)){if(MX?STARTED.has(k*4+e):USED.has(k))continue;{const d=Math.hypot(rseg[k+e]-ax,rseg[k+e+1]-az);if(d>1.2)continue;const o=3-e,vx=rseg[k+o]-rseg[k+e],vz=rseg[k+o+1]-rseg[k+e+1],vl=Math.hypot(vx,vz)||1,c=A.ux==null?1:(vx*A.ux+vz*A.uz)/vl;if(c>bc){bc=c;st=[k,e];}}}if(!st||(A.ux!=null&&bc<.3))continue;// a szerkezet irányát legjobban folytató út
     const dy0=hE-rseg[st[0]+st[1]+2];/* 6 m fölött két külön szint (emeletes út), nem rámpa */if(Math.abs(dy0)<.25||Math.abs(dy0)>6)continue;const L=Math.min(220,Math.max(15,1.5*Math.abs(dy0)/.07));
     const pts=[[rseg[st[0]+st[1]],rseg[st[0]+st[1]+1],0]],segs=[];let [k,e]=st,d=0,used=new Set();
-    for(let it=0;it<200&&d<L;it++){used.add(k);USED.add(k);const o=3-e,x0=rseg[k+e],z0=rseg[k+e+1],x1=rseg[k+o],z1=rseg[k+o+1],l=Math.hypot(x1-x0,z1-z0);segs.push([k,e,d,l]);d+=l;pts.push([x1,z1,d]);
+    if(MX)STARTED.add(st[0]*4+st[1]);for(let it=0;it<200&&d<L;it++){used.add(k);if(!MX)USED.add(k);const o=3-e,x0=rseg[k+e],z0=rseg[k+e+1],x1=rseg[k+o],z1=rseg[k+o+1],l=Math.hypot(x1-x0,z1-z0);segs.push([k,e,d,l]);d+=l;pts.push([x1,z1,d]);
      const nx=ADJ.get(key(x1,z1))||[];let best=null,bc=.8;const ux=(x1-x0)/(l||1),uz=(z1-z0)/(l||1);for(const [k2,e2] of nx){if(used.has(k2))continue;const o2=3-e2,vx=rseg[k2+o2]-rseg[k2+e2],vz=rseg[k2+o2+1]-rseg[k2+e2+1],vl=Math.hypot(vx,vz)||1,c=(ux*vx+uz*vz)/vl;if(c>bc){bc=c;best=[k2,e2];}}if(!best)break;[k,e]=best;}
     const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};const del=dd=>dy0*(1-sm(dd/L));
-    {const lp=pts[pts.length-1];if(d<L&&!inE(lp[0],lp[1],-6)){for(const [k2] of segs)USED.delete(k2);continue;}}// a csempe szélén elvágott rámpa kimarad (a szomszéd csempe nem tudna róla: a határon lépcső lenne)
-    for(const [k2,e2,d0,l] of segs){rseg[k2+e2+2]+=del(d0);rseg[k2+(3-e2)+2]+=del(d0+l);}
+    {const lp=pts[pts.length-1];if(d<L&&!inE(lp[0],lp[1],-6)){if(!MX)for(const [k2] of segs)USED.delete(k2);continue;}}// a csempe szélén elvágott rámpa kimarad (a szomszéd csempe nem tudna róla: a határon lépcső lenne)
+    if(MX){const put=(i,v)=>{const o=ACC.get(i);if(o===undefined||Math.abs(v)>Math.abs(o))ACC.set(i,v);};for(const [k2,e2,d0,l] of segs){const o2=3-e2;put(key(rseg[k2+e2],rseg[k2+e2+1]),del(d0));put(key(rseg[k2+o2],rseg[k2+o2+1]),del(d0+l));}}
+    else for(const [k2,e2,d0,l] of segs){rseg[k2+e2+2]+=del(d0);rseg[k2+(3-e2)+2]+=del(d0+l);}
     /* a rámpába félúton becsatlakozó mellékút is rámpát kap (a csatlakozásnál a rámpa magasságáról indul) */
-    if(A.dep<4)for(const p of pts){const dl=del(p[2]);if(Math.abs(dl)<.25)continue;for(const [k2,e2] of ADJ.get(key(p[0],p[1]))||[]){if(USED.has(k2))continue;QU.push({ax:p[0],az:p[1],hE:rseg[k2+e2+2]+dl,ux:null,uz:null,dep:A.dep+1});}}
+    if(A.dep<4)for(const p of pts){const dl=del(p[2]);if(Math.abs(dl)<.25)continue;for(const [k2,e2] of ADJ.get(key(p[0],p[1]))||[]){if(MX?used.has(k2):USED.has(k2))continue;QU.push({ax:p[0],az:p[1],hE:rseg[k2+e2+2]+dl,ux:null,uz:null,dep:A.dep+1});}}
     let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);}
     CH.push({pts,del,dy0,L,hw:rseg[st[0]+6],bb:[x0-12,x1+12,z0-12,z1+12],maxLat:rseg[st[0]+6]});}
+   /* csomópontonként: minden ide befutó talajszinti útvég ugyanazt a (legnagyobb) emelést kapja */
+   if(MX&&ACC.size)for(let k=0;k<rseg.length;k+=14){if(rseg[k+7]||rseg[k+9]>1)continue;for(const e of [0,3]){const v=ACC.get(key(rseg[k+e],rseg[k+e+1]));if(v!==undefined)rseg[k+e+2]+=v;}}
    const proj=(C,x,z)=>{let bd=1e9,bs=0,bt=null;for(let i=1;i<C.pts.length;i++){const a=C.pts[i-1],b=C.pts[i],dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/l2)),dd=Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);if(dd<bd){bd=dd;bs=a[2]+(b[2]-a[2])*t;bt=[dx,dz,Math.sqrt(l2)];}}return[bd,bs,bt];};
    const exA=(buf,v)=>{let st=EXV.get(buf);if(!st)EXV.set(buf,st=new Set());st.add(v);};
    if(CH.length)for(let i=0;i<DRP.length;i+=5){const buf=DRP[i],P=buf.p,b=DRP[i+1],n=DRP[i+2];
-    if(DRP[i+4]===0){for(let v=b;v+1<b+n;v+=2){const cx=(P[v*3]+P[v*3+3])/2,cz=(P[v*3+2]+P[v*3+5])/2;for(const C of CH){if(cx<C.bb[0]||cx>C.bb[1]||cz<C.bb[2]||cz>C.bb[3])continue;const [dd,ss,tt]=proj(C,cx,cz);if(dd>C.hw+3.2||ss>=C.L)continue;
+    if(DRP[i+4]===0){for(let v=b;v+1<b+n;v+=2){let bdl=0,bC=null,bm=0;const cx=(P[v*3]+P[v*3+3])/2,cz=(P[v*3+2]+P[v*3+5])/2;for(const C of CH){if(cx<C.bb[0]||cx>C.bb[1]||cz<C.bb[2]||cz>C.bb[3])continue;const [dd,ss,tt]=proj(C,cx,cz);if(dd>C.hw+3.2||ss>=C.L)continue;
        const rx=P[v*3+3]-P[v*3],rz=P[v*3+5]-P[v*3+2],rl=Math.hypot(rx,rz)||1;if(tt&&Math.abs((rx*tt[0]+rz*tt[1])/(rl*tt[2]))>.5)continue;// a szalag iránya a láncéval párhuzamos (a keresztvektor merőleges)
-       const dl=C.del(ss);P[v*3+1]+=dl;P[v*3+4]+=dl;exA(buf,v);exA(buf,v+1);C.maxLat=Math.max(C.maxLat,dd+rl/2);break;}}}
+       const dl=C.del(ss);if(!MX){P[v*3+1]+=dl;P[v*3+4]+=dl;exA(buf,v);exA(buf,v+1);C.maxLat=Math.max(C.maxLat,dd+rl/2);break;}if(Math.abs(dl)>Math.abs(bdl)){bdl=dl;bC=C;bm=dd+rl/2;}}if(bC){P[v*3+1]+=bdl;P[v*3+4]+=bdl;exA(buf,v);exA(buf,v+1);bC.maxLat=Math.max(bC.maxLat,bm);}}}
     else{const cx=P[b*3],cz=P[b*3+2];for(const C of CH){if(cx<C.bb[0]||cx>C.bb[1]||cz<C.bb[2]||cz>C.bb[3])continue;const [dd,ss]=proj(C,cx,cz);if(dd>3||ss>=C.L)continue;const dl=C.del(ss);for(let v=b;v<b+n;v++){P[v*3+1]+=dl;exA(buf,v);}break;}}}
    /* támfal a rámpa két szélén */
    for(const C of CH){const off=C.maxLat+.05;for(let i=1;i<C.pts.length;i++){const a=C.pts[i-1],b=C.pts[i];if(a[2]>=C.L)break;const da=C.del(a[2]),db=C.del(b[2]);if(Math.abs(da)<.3&&Math.abs(db)<.3)continue;

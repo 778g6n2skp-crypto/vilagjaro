@@ -153,7 +153,12 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
         - Dubai lépcső5 6,7 → 1,7, csomópont-eltérés 1,5% → 0; Tokió lépcső5 18,1 → 11,4; szakadás 34 → 4.
         - Romlás: Tokió lépcső15 3,6 → 6,6, max 1,15 → 2,41, csomópont-eltérés 0 → 0,8%; Mumbai lépcső5 2,6 → 6,4, csomópont-eltérés 0 → 0,7% (lánc nélkül Mumbai 0,9: a hídvégi lánc okozza); Hongkong max 5,3 → 12 m.
         - Kipróbálva és elvetve: lánc csak hídvégnél, alagútkapunál nem. Tokió javult, de hídvég 16 → 31 (a budapesti aluljárókapukhoz kell).
-      - Következő: a lánc hibái Mumbaiban és Tokióban (lépcső a hídvégi láncnál), Hongkong 12 m-es törése.
+      - **Kész (m31):** a láncban minden lánc lefut, és egy csomópont minden útvége ugyanazt, a legnagyobb emelést kapja (eddig az első lánc „nyert”, a többi út a csomópontban lépcsőt kapott). Az élő alaphoz képest:
+        - hídvég-eltérés 19 → 4, T-csomópont 13 → 8;
+        - csomópont-eltérés mindenhol 0, kivéve Hongkong (6,7 → 2,5%);
+        - lépcső5: Tokió 18,1 → 11,7, Dubai 6,7 → 2,4, Hongkong 58,4 → 44,5; szakadás 34 → 4.
+        - Még romlás: Mumbai lépcső5 2,6 → 6,4; Tokió lépcső15 3,6 → 6,8, max 1,15 → 2,41; Hongkong max 5,3 → 12 m; Rio villamos-szakadás 3, határ 1%; Tabán lebeg 2 → 9; Lisszabon max 0,37 → 0,97.
+      - Következő: Mumbai/Tokió lépcső a hídvégi láncnál, Hongkong 12 m-es törése.
       - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
