@@ -130,6 +130,11 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
   - M2/6: közös magasságmodell a gráf csomópontjain. Ismeretlenek: a csomópontok és a köztes pontok magassága. Feltételek: terephez kötés (talajszinti út), lejtéskorlát, szerkezeten (híd/alagút) a profil, rétegek közti szabad magasság. Megoldás: ritka legkisebb négyzetes optimalizálás, csomópontonként közös érték, csempefüggetlen (helyi hatótáv, 3×3 ablak).
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
+    - Ide tartozó, bemért hibák (nem foltozom, ez a lépés oldja meg):
+      - Mumbai/Tokió: egymást fedő, eltérő magasságú szalagok a hídvégi csomópontban (régi lánc).
+      - Hongkong 12 m-es törés: gyalogos-felüljáró rámpája 11 m-rel a terep fölé emeli a gyalogutat, a rézsűsáv (SHQ) 14 m-es halmot épít, a szélén kimarad a terep ütközési felülete. Rézsűsáv nélkül folytonos.
+      - Dubai lépcső5 2,4 → 2,8: a fedett behajtók a régi lépéseken.
+  - M2/7-hez és M3-hoz: Tabán „lebegő fák”: valójában egy töltésen futó főút járdája lebeg 1,7 m-rel a durva terep fölött; 12 m-re egy 10 m-rel lejjebb lévő gyalogút. A 6,5 m-es cella nem tudja leképezni; a fák a járdán állnak. Töltés/fal az út szélén kell.
   - Átvétel: teljes mérés az élő v32-höz képest romlás nélkül; csempehatár, csomópont, hídvég = 0.
   - **M2/1 kész (élesben még ki, a gráffal együtt kapcsol):** a híd a gráfból, csomópont-azonosítók mentén, a két szomszédos elágazás között áll össze, minden csempében ugyanúgy (`gStructFull`). Dubai csempehatár 1,5% → 0, csomópont-eltérés 1,5% → 0. Hidak: eltérés 18 → 12, T-csomópont 11 → 9. Betöltés nem lassult (Tokió hídszámítás 10,8 s, mint előtte).
   - Mérési javítások: szakadásnál a saját vonal folytatása nem számít (hamis találat volt); a hiányzó domborzati csempék pótolva (a gráfos útvonal más csempéket érint – a korábbi gráfos Tokió-, Mumbai-, SF-, Rio-számok emiatt torzak voltak). Gráffal a szakadás 34 → 11.
