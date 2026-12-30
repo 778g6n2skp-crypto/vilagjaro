@@ -136,6 +136,8 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
       - hídvég 19 / 4 → 36 (az m33-nál rosszabb);
       - szakadék Hongkong 16 → 22,8, Mumbai 1,4 → 2,4.
     - Elvetve közben: modell + saját szint 1 m-es küszöbbel (átmeneti lépcső); csomóponti betét a legmagasabb közeli modellértékre (Mumbai 10,6, Hongkong 78,8).
+  - **M2/6 kiegészítés: alagútkapuk a modellben (m50).** Lefelé ugyanaz a hálózati megoldás: c(v) = min(h_kapu + g·d); az útfelület = min(max(terep, emelés), c). A bevágás legfeljebb 1,5 m mély, a terjesztés minden lépésében (a mélyebb kapu a profil hibája, nem húzzuk le hozzá az utat; első próbánál a korlát csak a forrásnál volt → Tokió 22,2).
+    - Mérve: hídvég 36 → 29 (a maradék nagy része alagútkapu és felüljáró), Tokió 7,1 → 8,3 (max 1,23 → 2,72), Hongkong 43,8 → 44,1, Mumbai változatlan.
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.

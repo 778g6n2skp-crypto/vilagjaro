@@ -6,7 +6,7 @@
    iránytól függetlenül; a megoldás csak a hálózattól és a terepfüggvénytől függ, így csempefüggetlen.
    Ahol a felület a terep alá ér, ott „leszáll”: onnan nem terjed tovább (a völgyön nem húzunk át töltést).
    Kimenet: utanként emelésfüggvény (ív szerint), ugyanabban a formában, mint a régi rampFor. */
-function heightModel(roadL,ends,terr,gOf){
+function heightModel(roadL,ends,terr,gOf,cuts){
  const NK=(x,z)=>Math.round(x*4)+','+Math.round(z*4);
  const X=[],Z=[],T=[],adj=[],key=new Map(),per=[];
  const vid=(x,z,shared)=>{if(shared){const k=NK(x,z);let i=key.get(k);if(i!=null)return i;i=X.length;key.set(k,i);X.push(x);Z.push(z);T.push(terr(x,z));adj.push([]);return i;}
@@ -27,19 +27,31 @@ function heightModel(roadL,ends,terr,gOf){
   if(v==null||e.h-T[v]<.05)continue;if(e.h>R[v]){R[v]=e.h;DS[v]=0;push(v,e.h);}}
  while(heap.length){const [h,v]=pop();if(h<R[v])continue;if(h<T[v]-.05)continue;/* leszállt */
   for(const [w,d,g] of adj[v]){const hw=h-g*d,dw=DS[v]+d;if(dw>DMAX)continue;if(hw>R[w]+1e-6){R[w]=hw;DS[w]=dw;if(hw>T[w]-.05)push(w,hw);}}}
+ /* lefelé ugyanez: alagútkapuból a ráfutó hálózaton c(v) = min( h_kapu + g·d ), amíg a terep alatt van (bevágás) */
+ const C=new Float64Array(X.length).fill(1e9),DC=new Float64Array(X.length).fill(1e9),hp=[];
+ const push2=(v,h)=>{hp.push([-h,v]);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]>=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p;}};
+ const pop2=()=>{const top=hp[0],e=hp.pop();if(hp.length){hp[0]=e;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<hp.length&&hp[a][0]>hp[m][0])m=a;if(b<hp.length&&hp[b][0]>hp[m][0])m=b;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m;}}return top;};
+ const CMX=(typeof DBG!=='undefined'&&DBG.cutMax)||1.5;/* bevágás legfeljebb ennyi; mélyebben a terep alakítása (M3) vagy hosszabb alagút kell */
+ for(const e of cuts||[]){const v=key.get(NK(e.x,e.z));if(v==null||T[v]-e.h<.05||T[v]-e.h>(typeof DBG!=="undefined"&&DBG.cutMax||1.5))continue;/* mélyebb kapu: a profil hibája, nem húzzuk le hozzá az utat */if(e.h<C[v]){C[v]=e.h;DC[v]=0;push2(v,e.h);}}
+ while(hp.length){const [nh,v]=pop2(),h=-nh;if(h>C[v])continue;if(h>T[v]+.05)continue;
+  for(const [w,d,g] of adj[v]){const hw=h+g*d,dw=DC[v]+d;if(dw>DMAX||T[w]-hw>CMX)continue;if(hw<C[w]-1e-6){C[w]=hw;DC[w]=dw;if(hw<T[w]+.05)push2(w,hw);}}}
  const out=new Map();let nl=0;
  for(const [l,S] of per){let any=false;for(const [v] of S)if(R[v]-T[v]>.05){any=true;break;}if(!any)continue;nl++;
-  const s=S.map(q=>q[1]),y=S.map(q=>R[q[0]]);
+  const s=S.map(q=>q[1]),y=S.map(q=>Math.min(R[q[0]],C[q[0]]));
   out.set(l,q=>{if(q<=s[0])return y[0];const n=s.length-1;if(q>=s[n])return y[n];let a=0,b=n;while(b-a>1){const m=(a+b)>>1;if(s[m]<=q)a=m;else b=m;}const f=(q-s[a])/((s[b]-s[a])||1);return y[a]+(y[b]-y[a])*f;});}
  /* megemelt pontok térbeli rácsa: a csomóponti betétek (kereszteződés-felületek) ugyanebből a modellből kapják a magasságot */
  const GR=new Map(),gk=(x,z)=>Math.floor(x/8)*100003+Math.floor(z/8);
  for(let i=0;i<X.length;i++)if(R[i]-T[i]>.05){const k=gk(X[i],Z[i]);let a=GR.get(k);if(!a)GR.set(k,a=[]);a.push(i);}
  out.at=(x,z,rad)=>{let b=-1e9,bt=0;for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const q=GR.get((Math.floor(x/8)+a)*100003+Math.floor(z/8)+c);if(q)for(const i of q)if(Math.hypot(X[i]-x,Z[i]-z)<rad&&R[i]>b){b=R[i];bt=T[i];}}return b>-1e8?[b,bt]:null;};
  /* mező: a megemelt modellélek mentén interpolált magasság egy pontban (a legközelebbi él, sugáron belül) – a rásimítás ezt hasonlítja a végleges terephez */
- const EG=new Map();for(const [l,S] of per)for(let k=1;k<S.length;k++){const a=S[k-1][0],b=S[k][0];if(!(R[a]-T[a]>.05||R[b]-T[b]>.05))continue;const ck=gk((X[a]+X[b])/2,(Z[a]+Z[b])/2);let q=EG.get(ck);if(!q)EG.set(ck,q=[]);q.push([a,b]);}
+ const EG=new Map();for(const [l,S] of per)for(let k=1;k<S.length;k++){const a=S[k-1][0],b=S[k][0];if(!(R[a]-T[a]>.05||R[b]-T[b]>.05||C[a]<T[a]-.05||C[b]<T[b]-.05))continue;const ck=gk((X[a]+X[b])/2,(Z[a]+Z[b])/2);let q=EG.get(ck);if(!q)EG.set(ck,q=[]);q.push([a,b]);}
  out.field=(x,z,rad)=>{let best=-1e9;const cx=Math.floor(x/8),cz=Math.floor(z/8),rr=Math.ceil(rad/8)+1;
   for(let a=-rr;a<=rr;a++)for(let c=-rr;c<=rr;c++){const q=EG.get((cx+a)*100003+cz+c);if(!q)continue;
    for(const [i,j] of q){const dx=X[j]-X[i],dz=Z[j]-Z[i],L2=dx*dx+dz*dz||1;let t=((x-X[i])*dx+(z-Z[i])*dz)/L2;t=Math.max(0,Math.min(1,t));if(Math.hypot(X[i]+dx*t-x,Z[i]+dz*t-z)>rad)continue;
     const ri=R[i]>-1e8?R[i]:T[i]-1,rj=R[j]>-1e8?R[j]:T[j]-1,v=ri+(rj-ri)*t;if(v>best)best=v;}}return best;};
+ out.cutField=(x,z,rad)=>{let best=1e9;const cx=Math.floor(x/8),cz=Math.floor(z/8),rr=Math.ceil(rad/8)+1;
+  for(let a=-rr;a<=rr;a++)for(let c=-rr;c<=rr;c++){const q=EG.get((cx+a)*100003+cz+c);if(!q)continue;
+   for(const [i,j] of q){if(!(C[i]<1e8||C[j]<1e8))continue;const dx=X[j]-X[i],dz=Z[j]-Z[i],L2=dx*dx+dz*dz||1;let t=((x-X[i])*dx+(z-Z[i])*dz)/L2;t=Math.max(0,Math.min(1,t));if(Math.hypot(X[i]+dx*t-x,Z[i]+dz*t-z)>rad)continue;
+    const ci=C[i]<1e8?C[i]:T[i]+1,cj=C[j]<1e8?C[j]:T[j]+1,v=ci+(cj-ci)*t;if(v<best)best=v;}}return best;};
  PROF.hm_v=(PROF.hm_v||0)+X.length;PROF.hm_l=(PROF.hm_l||0)+nl;
  return out;}
