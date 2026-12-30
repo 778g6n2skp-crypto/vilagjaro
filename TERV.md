@@ -171,7 +171,7 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
         - csomóponti szalagemelés irány nélkül;
         - csúcsonkénti emelés (Mumbai 6,4 → 7,8, Tokió 11,4 → 14,3, Dubai 2,4 → 3,4).
         Következő lépésnek nem újabb próbálkozás jön, hanem pontos felmérés: melyik felület melyik lépésből jön abban a csomópontban.
-      - Rio villamos-szakadás: kocsiszíni csonkvágányok (OSM-ben csatlakoznak). A gráfcsempében és a munkaszál vonallistájában megvannak, a kirajzolásnál esnek ki – megkeresni (mérőeszköz: vj_dbg lnAt).
+      - **Hiba javítva (m36):** a `covered=yes` (tető alatt, talajszinten: kocsiszín, árkád, épület alatti behajtó) eddig alagútnak számított, és alagútprofil híján kimaradt. Most talajszinti. Rio szakadás 3 → 1; a maradék egy valódi ütközőbak 2,5 m-re a párhuzamos csonk végétől (hamis találat). Mellékhatás: Dubai lépcső5 2,4 → 2,8 (a fedett behajtók most a régi lépéseken mennek át) – az M2/8-hoz írva.
       - Egy kör alatt a betöltési idők 10–20 s-mal nőttek ugyanarra a kódra is (SF változatlan) – a gép terheltsége; időt csak üres gépen mérni.
     - M2/4: Tokió többszintű csomópontjai: lépcső5 18 → 26 gráffal.
     - M2/5: a csomópontok magassága egy közös megoldásból.
