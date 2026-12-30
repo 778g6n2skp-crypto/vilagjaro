@@ -1,0 +1,45 @@
+/* M2/6 – közös magasságmodell a gráf úthálózatán.
+   A feladat: a szerkezetek (híd) végein a pálya magassága adott; a ráfutó hálózaton a legalacsonyabb olyan felület kell,
+   amely a végeken a pályán van, sehol sem lejt a megengedettnél meredekebben, és a terep alá nem kell mennie.
+   Ennek pontos megoldása: h(v) = max_e ( h_e − g · d(e,v) ), ahol d a hálózati (nem légvonalbeli) távolság –
+   ezt egy „legmagasabb előre” Dijkstra adja. Egy csomópont egy változó, ezért minden csatlakozó út ugyanazt kapja,
+   iránytól függetlenül; a megoldás csak a hálózattól és a terepfüggvénytől függ, így csempefüggetlen.
+   Ahol a felület a terep alá ér, ott „leszáll”: onnan nem terjed tovább (a völgyön nem húzunk át töltést).
+   Kimenet: utanként emelésfüggvény (ív szerint), ugyanabban a formában, mint a régi rampFor. */
+function heightModel(roadL,ends,terr,gOf){
+ const NK=(x,z)=>Math.round(x*4)+','+Math.round(z*4);
+ const X=[],Z=[],T=[],adj=[],key=new Map(),per=[];
+ const vid=(x,z,shared)=>{if(shared){const k=NK(x,z);let i=key.get(k);if(i!=null)return i;i=X.length;key.set(k,i);X.push(x);Z.push(z);T.push(terr(x,z));adj.push([]);return i;}
+  const i=X.length;X.push(x);Z.push(z);T.push(terr(x,z));adj.push([]);return i;};
+ /* mintavétel: az eredeti csúcsok közösek (csomópontok), köztük legfeljebb 8 m-enként saját pont */
+ for(const l of roadL){const L=l.L,D=l.D,g=gOf(l),S=[];let prev=-1;
+  for(let i=0;i<L.length;i++){if(i){const a=L[i-1],b=L[i],dl=D[i]-D[i-1],m=Math.floor(dl/8);
+    for(let q=1;q<=m;q++){const f=q/(m+1),v=vid(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,false);S.push([v,D[i-1]+dl*f]);adj[prev].push([v,dl/(m+1),g]);adj[v].push([prev,dl/(m+1),g]);prev=v;}}
+   const v=vid(L[i][0],L[i][1],true);S.push([v,D[i]]);
+   if(prev>=0&&prev!==v){const last=S.length>1?S[S.length-1][1]-S[S.length-2][1]:0;adj[prev].push([v,last,g]);adj[v].push([prev,last,g]);}prev=v;}
+  per.push([l,S]);}
+ /* források: a hídvég csomópontja (gráfban pontosan közös pont) */
+ const R=new Float64Array(X.length).fill(-1e9),DS=new Float64Array(X.length).fill(1e9),heap=[],DMAX=200;/* hatótáv: a csempe hídlistájának sávján (≥260 m) belül, így minden csempe ugyanazokat a forrásokat látja */
+ const push=(v,h)=>{heap.push([h,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]>=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p;}};
+ const pop=()=>{const top=heap[0],e=heap.pop();if(heap.length){heap[0]=e;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<heap.length&&heap[a][0]>heap[m][0])m=a;if(b<heap.length&&heap[b][0]>heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m;}}return top;};
+ for(const e of ends){const i=key.get(NK(e.x,e.z));let v=i;
+  if(v==null){let bd=.6;for(const [k,j] of key){const d=Math.hypot(X[j]-e.x,Z[j]-e.z);if(d<bd){bd=d;v=j;}}}
+  if(v==null||e.h-T[v]<.05)continue;if(e.h>R[v]){R[v]=e.h;DS[v]=0;push(v,e.h);}}
+ while(heap.length){const [h,v]=pop();if(h<R[v])continue;if(h<T[v]-.05)continue;/* leszállt */
+  for(const [w,d,g] of adj[v]){const hw=h-g*d,dw=DS[v]+d;if(dw>DMAX)continue;if(hw>R[w]+1e-6){R[w]=hw;DS[w]=dw;if(hw>T[w]-.05)push(w,hw);}}}
+ const out=new Map();let nl=0;
+ for(const [l,S] of per){let any=false;for(const [v] of S)if(R[v]-T[v]>.05){any=true;break;}if(!any)continue;nl++;
+  const s=S.map(q=>q[1]),y=S.map(q=>R[q[0]]);
+  out.set(l,q=>{if(q<=s[0])return y[0];const n=s.length-1;if(q>=s[n])return y[n];let a=0,b=n;while(b-a>1){const m=(a+b)>>1;if(s[m]<=q)a=m;else b=m;}const f=(q-s[a])/((s[b]-s[a])||1);return y[a]+(y[b]-y[a])*f;});}
+ /* megemelt pontok térbeli rácsa: a csomóponti betétek (kereszteződés-felületek) ugyanebből a modellből kapják a magasságot */
+ const GR=new Map(),gk=(x,z)=>Math.floor(x/8)*100003+Math.floor(z/8);
+ for(let i=0;i<X.length;i++)if(R[i]-T[i]>.05){const k=gk(X[i],Z[i]);let a=GR.get(k);if(!a)GR.set(k,a=[]);a.push(i);}
+ out.at=(x,z,rad)=>{let b=-1e9,bt=0;for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const q=GR.get((Math.floor(x/8)+a)*100003+Math.floor(z/8)+c);if(q)for(const i of q)if(Math.hypot(X[i]-x,Z[i]-z)<rad&&R[i]>b){b=R[i];bt=T[i];}}return b>-1e8?[b,bt]:null;};
+ /* mező: a megemelt modellélek mentén interpolált magasság egy pontban (a legközelebbi él, sugáron belül) – a rásimítás ezt hasonlítja a végleges terephez */
+ const EG=new Map();for(const [l,S] of per)for(let k=1;k<S.length;k++){const a=S[k-1][0],b=S[k][0];if(!(R[a]-T[a]>.05||R[b]-T[b]>.05))continue;const ck=gk((X[a]+X[b])/2,(Z[a]+Z[b])/2);let q=EG.get(ck);if(!q)EG.set(ck,q=[]);q.push([a,b]);}
+ out.field=(x,z,rad)=>{let best=-1e9;const cx=Math.floor(x/8),cz=Math.floor(z/8),rr=Math.ceil(rad/8)+1;
+  for(let a=-rr;a<=rr;a++)for(let c=-rr;c<=rr;c++){const q=EG.get((cx+a)*100003+cz+c);if(!q)continue;
+   for(const [i,j] of q){const dx=X[j]-X[i],dz=Z[j]-Z[i],L2=dx*dx+dz*dz||1;let t=((x-X[i])*dx+(z-Z[i])*dz)/L2;t=Math.max(0,Math.min(1,t));if(Math.hypot(X[i]+dx*t-x,Z[i]+dz*t-z)>rad)continue;
+    const ri=R[i]>-1e8?R[i]:T[i]-1,rj=R[j]>-1e8?R[j]:T[j]-1,v=ri+(rj-ri)*t;if(v>best)best=v;}}return best;};
+ PROF.hm_v=(PROF.hm_v||0)+X.length;PROF.hm_l=(PROF.hm_l||0)+nl;
+ return out;}

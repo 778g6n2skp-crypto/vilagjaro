@@ -128,6 +128,15 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
   - Ok (Dubai, bemérve): a csempehatáron 0,8 m lépcső két párhuzamos úton; a magasság csempénként külön számolódik (rámpalánc csempehatáron kihagyva). Ez M2 feladata. Ezért **M1 és M2 együtt megy élesbe**: a gráf az M2 magasságmodellel kapcsolódik be.
 - **Folyamatban: M2.** 2026-12-30-tól a régi lánc foltozása leállítva (9. szabály). A hátralévő M2 a mag:
   - M2/6: közös magasságmodell a gráf csomópontjain. Ismeretlenek: a csomópontok és a köztes pontok magassága. Feltételek: terephez kötés (talajszinti út), lejtéskorlát, szerkezeten (híd/alagút) a profil, rétegek közti szabad magasság. Megoldás: ritka legkisebb négyzetes optimalizálás, csomópontonként közös érték, csempefüggetlen (helyi hatótáv, 3×3 ablak).
+  - **M2/6 (első változat kész, kapcsolóval: `vj_dbg {"model":1,"noChain":1}`):** `src/worker/65-magassagmodell.js`. A szerkezetvégek (járműút-hidak) pályamagasságából a ráfutó hálózaton h(v) = max(h_vég − lejtés·hálózati távolság), 200 m hatótávval (a csempe hídlistájának sávján belül). Ez a rámpa legalacsonyabb, lejtéskorlátos, csomópontonként egyértékű, csempefüggetlen megoldása. A gyalogutak egyelőre a régi rámpát kapják (felüljáró → lépcső/épület, külön eset).
+    - Mérve (lánc nélkül), az élő v32-höz és a legjobb gráfos m33-hoz:
+      - Tokió lépcső5 18,1 / 11,4 → 7,1, csempehatár 0, csomópont 0;
+      - Mumbai 2,6 / 6,4 → 5,1;
+      - Hongkong 58,4 / 44,5 → 43,8;
+      - hídvég 19 / 4 → 36 (az m33-nál rosszabb);
+      - szakadék Hongkong 16 → 22,8, Mumbai 1,4 → 2,4.
+    - Elvetve közben: modell + saját szint 1 m-es küszöbbel (átmeneti lépcső); csomóponti betét a legmagasabb közeli modellértékre (Mumbai 10,6, Hongkong 78,8).
+  - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
     - Ide tartozó, bemért hibák (nem foltozom, ez a lépés oldja meg):
