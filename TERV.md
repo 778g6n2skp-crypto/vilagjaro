@@ -138,6 +138,17 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
     - Elvetve közben: modell + saját szint 1 m-es küszöbbel (átmeneti lépcső); csomóponti betét a legmagasabb közeli modellértékre (Mumbai 10,6, Hongkong 78,8).
   - **M2/6 kiegészítés: alagútkapuk a modellben (m50).** Lefelé ugyanaz a hálózati megoldás: c(v) = min(h_kapu + g·d); az útfelület = min(max(terep, emelés), c). A bevágás legfeljebb 1,5 m mély, a terjesztés minden lépésében (a mélyebb kapu a profil hibája, nem húzzuk le hozzá az utat; első próbánál a korlát csak a forrásnál volt → Tokió 22,2).
     - Mérve: hídvég 36 → 29 (a maradék nagy része alagútkapu és felüljáró), Tokió 7,1 → 8,3 (max 1,23 → 2,72), Hongkong 43,8 → 44,1, Mumbai változatlan.
+  - **M2 állás (m51, gráf mód alapértelmezése):** modell + a régi hídvégi lánc átmenetileg (amíg a modell a hídvégen is jobb nem lesz).
+    - Az élő v32-höz képest: hídvég 19 → 3, T-csomópont 13 → 9, szakadás 34 → 3, csomópont-eltérés mindenhol 0 (Hongkong 6,7 → 2,5%); lépcső5 Tokió 18,1 → 10,5, Dubai 6,7 → 2,8, Hongkong 58,4 → 46,9; betöltés szinte mindenhol gyorsabb.
+    - Ami még rosszabb (ezért nem megy élesbe):
+      - Hongkong max 5,3 → 15,7 m, szakadék 18 → 23%;
+      - Tokió max 1,15 → 4,1, lépcső15 3,6 → 6,4;
+      - Mumbai lépcső5 2,6 → 5,3;
+      - Tabán lebeg 2 → 9;
+      - Lisszabon max 0,37 → 0,97;
+      - Rio határ 0 → 1%.
+    - Ezek nagy része út menti nagy szintkülönbség (töltés/bevágás/felüljáró), amit a 6,5 m-es terepháló nem tud követni: M3.
+    - Kipróbálva, hatástalan: gyalogutak rámpa nélkül; rézsűsáv ki (rosszabb); a modell-emelés a padka-készítőhöz (lánccal együtt nincs hatása).
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.

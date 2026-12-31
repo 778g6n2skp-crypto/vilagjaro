@@ -564,7 +564,7 @@ async function build(tx,ty,g,rebuild){
  // rámpák előszámítása, majd a rámpába torkolló mellékutak is felemelkednek a csomópontig (egy szintben csatlakoznak)
  const roadL=lines.filter(l=>!isRailC(l.pr.class)&&!bridgeOK(l.pr)&&roadW(l.pr)>0&&l.pr.brunnel!=='tunnel'&&!/_construction$/.test(l.pr.class));
  const offR=pr=>[.16,.14,.07][pr.class==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(pr.class)?0:1];
- const HMOD=GMODE&&!!DBG.model;let HMODEL=null;/* M2/6–7 fejlesztés alatt: bekapcsolás vj_dbg {"model":1,"noChain":1} – amíg a mérésen nem jobb az m33-nál */
+ const HMOD=GMODE&&!DBG.noModel;let HMODEL=null;/* gráf módban alapértelmezett: modell + (átmenetileg) a hídvégi lánc – ez a legjobb mért beállítás (m51) */
  /* M2/6: gráf módban a rámpát a közös magasságmodell adja (hálózati távolság, csomópontonként egy érték) – a régi rampFor és a továbbterjesztés helyett */
  if(HMOD){const he=PENDS;
   for(const l of roadL)l.D=cum(l.L);
