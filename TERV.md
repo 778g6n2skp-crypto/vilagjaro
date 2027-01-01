@@ -149,6 +149,15 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
       - Rio határ 0 → 1%.
     - Ezek nagy része út menti nagy szintkülönbség (töltés/bevágás/felüljáró), amit a 6,5 m-es terepháló nem tud követni: M3.
     - Kipróbálva, hatástalan: gyalogutak rámpa nélkül; rézsűsáv ki (rosszabb); a modell-emelés a padka-készítőhöz (lánccal együtt nincs hatása).
+  - **2027-01-01, hibák sorban (m58):**
+    - `tunnel=building_passage` (≥0 szint) talajszinti, nem alagút.
+    - Híd nélkül a `layer` nem magasság; épületen belüli (`level`≠0) út nem játéktér. Hongkong csomópont-eltérés 10,7 → 0.
+    - A modell vonalanként: a szalag a saját vonala értékét kapja, nem a térben közeli más utakét. Eddig egy fölötte átmenő felhajtó 17 m-re emelte a főutat.
+    - Eredmény: Hongkong max 15,7 → 11,5, szakadék 24 → 20,8; Mumbai max 2,16 → 1,55, szakadék 2,4 → 1,6.
+    - Lánccal a hídvég 3 → 7: a lánc csak a saját útjait emeli, a csomópont többi útját nem – most látszik, mert a térbeli mező eddig elfedte.
+    - Lánc nélkül: hídvég 38, Tokió max 1,7, Hongkong 34,3.
+    - Ok (Árpád híd): két szerkezetdarab vége közös csomópontban eltérő pályamagassággal (105,8 / 110). A darabok profilja külön számolódik (M2/1 elágazásbontás).
+    - Következő: a közös csomóponton a darabok profilja egy közös magasságra fusson (kifutó korrekcióval); utána a lánc kikapcsolható.
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
