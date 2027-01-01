@@ -157,7 +157,10 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
     - Lánccal a hídvég 3 → 7: a lánc csak a saját útjait emeli, a csomópont többi útját nem – most látszik, mert a térbeli mező eddig elfedte.
     - Lánc nélkül: hídvég 38, Tokió max 1,7, Hongkong 34,3.
     - Ok (Árpád híd): két szerkezetdarab vége közös csomópontban eltérő pályamagassággal (105,8 / 110). A darabok profilja külön számolódik (M2/1 elágazásbontás).
-    - Következő: a közös csomóponton a darabok profilja egy közös magasságra fusson (kifutó korrekcióval); utána a lánc kikapcsolható.
+    - Kipróbálva, elvetve:
+      - gyalogutak is kapják a csomóponti emelést (hídvég nem változott, Hongkong romlott);
+      - közös csomóponti profil a szerkezetdarabokra (lánccal 7 → 14, Margit 0 → 7; Árpád nem változott – a 110 m nem ott csatlakozó darabból jön).
+    - Következő: mérőeszközzel kideríteni, melyik forrás emeli az Árpád hídvégi utat 110 m-re (2 sikertelen próba után előbb felmérés).
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
