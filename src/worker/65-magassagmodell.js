@@ -36,8 +36,11 @@ function heightModel(roadL,ends,terr,gOf,cuts){
  while(hp.length){const [nh,v]=pop2(),h=-nh;if(h>C[v])continue;if(h>T[v]+.05)continue;
   for(const [w,d,g] of adj[v]){const hw=h+g*d,dw=DC[v]+d;if(dw>DMAX||T[w]-hw>CMX)continue;if(hw<C[w]-1e-6){C[w]=hw;DC[w]=dw;if(hw<T[w]+.05)push2(w,hw);}}}
  const out=new Map();let nl=0;
- for(const [l,S] of per){let any=false;for(const [v] of S)if(R[v]-T[v]>.05){any=true;break;}if(!any)continue;nl++;
-  const s=S.map(q=>q[1]),y=S.map(q=>Math.min(R[q[0]],C[q[0]]));
+ const mk=(s,y)=>q=>{if(q<=s[0])return y[0];const n=s.length-1;if(q>=s[n])return y[n];let a=0,b=n;while(b-a>1){const m=(a+b)>>1;if(s[m]<=q)a=m;else b=m;}const f=(q-s[a])/((s[b]-s[a])||1);return y[a]+(y[b]-y[a])*f;};
+ for(const [l,S] of per){let up=false,dn=false;for(const [v] of S){if(R[v]-T[v]>.05)up=true;if(C[v]<T[v]-.05)dn=true;}if(!up&&!dn)continue;nl++;
+  const s=S.map(q=>q[1]),y=S.map(q=>R[q[0]]>-1e8?R[q[0]]:T[q[0]]-50),yd=S.map(q=>C[q[0]]<1e8?C[q[0]]:T[q[0]]+50);
+  /* vonalanként: fel (emelés) és le (bevágás) – a rásimítás a saját vonal értékét használja, nem a térben közeli más utakét */
+  const fu=mk(s,y);fu.dn=mk(s,yd);fu.up=up;out.set(l,fu);continue;
   out.set(l,q=>{if(q<=s[0])return y[0];const n=s.length-1;if(q>=s[n])return y[n];let a=0,b=n;while(b-a>1){const m=(a+b)>>1;if(s[m]<=q)a=m;else b=m;}const f=(q-s[a])/((s[b]-s[a])||1);return y[a]+(y[b]-y[a])*f;});}
  /* megemelt pontok térbeli rácsa: a csomóponti betétek (kereszteződés-felületek) ugyanebből a modellből kapják a magasságot */
  const GR=new Map(),gk=(x,z)=>Math.floor(x/8)*100003+Math.floor(z/8);

@@ -8,7 +8,7 @@ function osm2omt(t){const o={},hw=t.highway,rw=t.railway;
   unclassified:'minor',residential:'minor',living_street:'minor',road:'minor',service:'service',track:'track',pedestrian:'path',footway:'path',path:'path',cycleway:'path',steps:'path',busway:'busway',raceway:'raceway'};
   o.class=m[hw]||'minor';if(/_link$/.test(hw))o.ramp=1;if(o.class==='path')o.subclass=hw;if(hw==='service'&&t.service)o.service=t.service;}
  else if(rw){if(rw==='rail'||rw==='narrow_gauge'){o.class='rail';o.subclass=rw;}else{o.class='transit';o.subclass=rw;}if(t.service)o.service=t.service;}
- const br=t.bridge,tu=t.tunnel;if(br&&br!=='no')o.brunnel='bridge';else if(tu&&tu!=='no')o.brunnel='tunnel';else if(t.covered==='yes')o.covered=1;/* fedett (tető alatt, talajszinten – kocsiszín, árkád): nem alagút */
+ const br=t.bridge,tu=t.tunnel;if(br&&br!=='no')o.brunnel='bridge';else if(tu==='building_passage'&&!(+t.layer<0))o.covered=1;/* épületátjáró: talajszinten, épület alatt – nem alagút (negatív szinten mélygarázs-lehajtó: marad alagút) */else if(tu&&tu!=='no')o.brunnel='tunnel';else if(t.covered==='yes')o.covered=1;/* fedett (tető alatt, talajszinten – kocsiszín, árkád): nem alagút */
  if(t.layer&&+t.layer)o.layer=+t.layer;if(t.level)o.level=t.level;
  const ow=t.oneway;if(ow==='yes'||ow==='1'||ow==='true'||t.junction==='roundabout'||hw==='motorway')o.oneway=1;else if(ow==='-1'||ow==='reverse')o.oneway=-1;
  if(t.surface)o.surface=/^(asphalt|concrete|paved|paving_stones|sett|cobblestone|metal|wood|concrete:plates|concrete:lanes)/.test(t.surface)?'paved':'unpaved';

@@ -82,10 +82,10 @@ async function build(tx,ty,g,rebuild){
  const quad=(B,a,b,c,d,ref,col,uv)=>{tri(B,a,b,c,ref,col,uv&&[uv[0],uv[1],uv[2]]);tri(B,a,c,d,ref,col,uv&&[uv[0],uv[2],uv[3]]);};
  const rib=()=>({p:[],u:[],i:[]});
  /* EGY FELÜLET: a talajszinti út, járda, felfestés, villamospálya és csomópont nem saját magasságon fut, hanem a végső terepre simul (DRP: puffer, első csúcs, csúcsszám, eltolás) – így köztük és a terep között szerkezetileg nem lehet szintkülönbség */
- const DRP=[],RDR=[],TDR=[],EXV=new Map();let drO=null,HGD=null;
+ const DRP=[],RDR=[],TDR=[],EXV=new Map(),DRL=new Map(),RDL=new Map(),DRJ=new Map();let drO=null,HGD=null,CUR_LN=null;
  /* hídvég közelében (60 m) az út terepalakítása megkapja a csomóponti kiegyenlítő emelését is: a hídvéghez csatlakozó út a pálya szintjén érkezik */
  const nearEnd=(x,z,R)=>{R=R||60;for(const e of ENDS)if(Math.abs(e.x-x)<R&&Math.abs(e.z-z)<R&&Math.hypot(e.x-x,e.z-z)<R)return true;return false;},nearPort=(x,z,R)=>{if(nearEnd(x,z,R))return true;for(const e of TENDS)if(Math.abs(e[0]-x)<R&&Math.abs(e[1]-z)<R&&Math.hypot(e[0]-x,e[1]-z)<R)return true;return false;};const dr=(o,fn)=>{const p=drO;drO=o;try{fn();}finally{drO=p;}};
- function ribbon(buf,run,hw,yAt,off,vs,keep){const base=buf.p.length/3,m=run.length;const E=[];off=off||0;vs=vs||10;if(drO!==null)DRP.push(buf,base,m*2,drO,0);
+ function ribbon(buf,run,hw,yAt,off,vs,keep){const base=buf.p.length/3,m=run.length;const E=[];off=off||0;vs=vs||10;if(drO!==null){DRP.push(buf,base,m*2,drO,0);if(CUR_LN&&CUR_LN._hm)DRL.set(DRP.length-5,{ln:CUR_LN,s:run.map(p=>p[2])});}
   for(let k=0;k<m;k++){const p=run[k],a=run[Math.max(0,k-1)],b=run[Math.min(m-1,k+1)];
    let tx2=b[0]-a[0],tz2=b[1]-a[1];const tl=Math.hypot(tx2,tz2)||1;tx2/=tl;tz2/=tl;const nx=-tz2,nz=tx2;let sc=1;
    if(k>0&&k<m-1){let ax=p[0]-a[0],az=p[1]-a[1];const al=Math.hypot(ax,az)||1;ax/=al;az/=al;sc=1/Math.max(.5,-az*nx+ax*nz);}
@@ -572,7 +572,7 @@ async function build(tx,ty,g,rebuild){
   const MRL=roadL.filter(l=>l.pr.class!=='path');
   const cuts=[];for(const ln of lines)if(ln.tp&&ln.L.length>1&&!isRailC(ln.pr.class)){const D=ln.D||cum(ln.L);for(const [p,d] of [[ln.L[0],0],[ln.L[ln.L.length-1],D[D.length-1]]]){try{cuts.push({x:p[0],z:p[1],h:ln.tp.at(ln.tp.s0+(ln.o0||0)+d)});}catch(e){}}}
   const M=HMODEL=heightModel(MRL,he,(x,z)=>HS(x,z),l=>l.pr.class==='path'?.1:/^(motorway|trunk)$/.test(l.pr.class)?.045:.06,DBG.noCut?[]:cuts);
-  for(const l of MRL)l.rf=M.get(l)||null;for(const l of roadL)if(l.pr.class==='path')l.rf=rampFor(l.L,l.D,false,roadW(l.pr)/2,true);}
+  for(const l of MRL){const f=M.get(l)||null;l._hm=f;l.rf=f&&f.up?f:null;}for(const l of roadL)if(l.pr.class==='path')l.rf=rampFor(l.L,l.D,false,roadW(l.pr)/2,true);}
  if(HMOD&&DBG.lnAt){const [la0,lo0]=DBG.lnAt,px=(lo0-LO)*ML,pz=(LA-la0)*MLAT;PROF['pe_'+tx+','+ty]={pe:PENDS.filter(e=>Math.hypot(e.x-px,e.z-pz)<300).map(e=>[+(e.x-px).toFixed(1),+(e.z-pz).toFixed(1),+e.h.toFixed(1),+(e.h-HS(e.x,e.z)).toFixed(1)]),rf:roadL.filter(l=>l.rf&&l.L.some(q=>Math.hypot(q[0]-px,q[1]-pz)<15)).map(l=>[l.pr.class,+l.rf(0).toFixed(1),+l.rf(l.D[l.D.length-1]).toFixed(1),l.L.length])};}
  else for(const l of roadL){l.D=cum(l.L);l.rf=rampFor(l.L,l.D,false,roadW(l.pr)/2,l.pr.class==='path');}
  if(!HMOD){const add=[];for(const l of roadL){if(!l.rf)continue;const P=l.L;
@@ -651,7 +651,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    A.trim=Math.max(A.trim,tt+.5);B.trim=Math.max(B.trim,ss+.5);K[a]=[px+A.ux*tt,pz+A.uz*tt,tt,ss];}
   for(const A of arms){A.trim=Math.min(A.trim,A.av*.9,25);if(A.trim<.4)A.trim=0;else A.ln.jt.push(A.dir>0?[A.s,A.s+A.trim]:[A.s-A.trim,A.s]);}
   JPOL.push({j,arms,K});}
- for(const ln of lineOrder){const pr=ln.pr,c=pr.class,sub=pr.subclass;
+ for(const ln of lineOrder){CUR_LN=ln;const pr=ln.pr,c=pr.class,sub=pr.subclass;
   if(!ln.L.some(q=>inE(q[0],q[1],40))){let near=false;for(let i=1;i<ln.L.length&&!near;i++){const a2=ln.L[i-1],b2=ln.L[i];if(Math.max(a2[0],b2[0])>=cx0-40&&Math.min(a2[0],b2[0])<=cx1+40&&Math.max(a2[1],b2[1])>=cz0-40&&Math.min(a2[1],b2[1])<=cz1+40)near=true;}if(!near)continue;}
   if(/_construction$/.test(c)||(pr.brunnel==='tunnel'&&!ln.tp)||c==='ferry'||c==='pier'||c==='aerialway'||(pr.level<0&&!ln.tp))continue;
   const tun=!!ln.tp,bridge=pr.brunnel==='bridge',layer=+pr.layer||0,P=ln.L,D=cum(P),tot=D[D.length-1];if(tot<.5)continue;
@@ -683,7 +683,9 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
     if(sides)sw=sides.slice();else sw=[nearSW(a[0]-nx*(hw+3),a[1]-nz*(hw+3),4.5)?0:1,nearSW(a[0]+nx*(hw+3),a[1]+nz*(hw+3),4.5)?0:1];}return sw;};
   const swY=p=>p[3]+.12;// járda = burkolat + szegély, lejtőn sem csúszik el
   /* EGY FELÜLET: minden talajszinti út (a felhajtó is) a végső terepre simul; a felhajtó alatt a terep töltésként a rámpa magasságáig emelkedik. Saját szinten csak a híd, az alagút és a hídként nem jelölt emelt út (layer/level) */
-  const gnd0=!bridge&&!tun&&!(layer>0)&&!(+pr.level>0),yAtR=yAt;let gnd=gnd0;
+  /* gráfból: a layer csak sorrend, nem magasság – híd/alagút nélkül az út a terepen (és a modellen) fut; az épületen belüli (level≠0) út nem játéktér */
+  if(GMODE&&!bridge&&!tun&&pr.level!=null&&+pr.level!==0&&!DBG.keepLevel)continue;
+  const gnd0=!bridge&&!tun&&((GMODE&&!DBG.layerH)||(!(layer>0)&&!(+pr.level>0))),yAtR=yAt;let gnd=gnd0;
   /* M2/7: ahol a magasságmodell több mint 1 m-rel a terep (HS, csempefüggetlen) fölé emel, ott az út saját szinten megy oldalfallal,
      máshol a terepre simul. A modell csomópontonként egy értéket ad, így a döntés egy csomópont minden útjára ugyanaz. */
   const splitR=(HMOD&&rf&&gnd0&&DBG.elev)?(run,fn)=>{const fl=run.map(q=>rf(q[2])-HS(q[0],q[1])>(DBG.elevT||.3));let a=0;
@@ -698,7 +700,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    if(!bridge&&!tun){const hs=!!(sw[0]||sw[1]),he=hw+(hs?2.6:0);for(const q of run)RFP.push(q[0],q[1],q[3]+(hs?.12:0),he);}
    if(cF&&!bridge&&!tun&&!gnd)for(const q of run){const cv=cF(q[2]);if(Math.abs(cv)>.35)GADJ.push(q[0],q[1],q[3]-.12,hw+(sw[0]||sw[1]?2.6:0),cv);}
 
-   for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k];if(gnd)RDR.push(rseg.length);rseg.push(a[0],a[1],a[3],b[0],b[1],b[3],hw,bridge?1:tun?2:0,ni,cls,ow,lanes,spd,rankF);rgAdd(rseg.length-14);thAdd(a[0],a[1],b[0],b[1],hw+.3);
+   for(let k=1;k<run.length;k++){const a=run[k-1],b=run[k];if(gnd){RDR.push(rseg.length);if(ln._hm)RDL.set(rseg.length,[ln,a[2],b[2]]);}rseg.push(a[0],a[1],a[3],b[0],b[1],b[3],hw,bridge?1:tun?2:0,ni,cls,ow,lanes,spd,rankF);rgAdd(rseg.length-14);thAdd(a[0],a[1],b[0],b[1],hw+.3);
     if(walk&&(sw[0]||sw[1])&&inC(b[0],b[1])){let ux=b[0]-a[0],uz=b[1]-a[1];const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;const nx=-uz,nz=ux;
      if(Math.floor(a[2]/32)!==Math.floor(b[2]/32)){let sd=Math.floor(b[2]/32)%2?1:-1;if(!sw[sd>0?1:0])sd=-sd;const lx=b[0]+nx*sd*(hw+2),lz=b[1]+nz*sd*(hw+2);
       if(!inBld(lx,lz)&&!onRoad(lx,lz,.6))lamps.push(lx,H(lx,lz),lz,Math.atan2(-nx*sd,-nz*sd));}
@@ -714,7 +716,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
   const yA=(A,t)=>A.ln.yF([j.x+A.ux*t,j.z+A.uz*t,A.s+A.dir*t]);let yc=0;for(const A of arms)yc+=yA(A,0);yc/=n;
   for(let a=0;a<n;a++){const A=arms[a],h=A.ln.dHw2||A.hw,t=A.trim,y=yA(A,t);pts.push([j.x+A.ux*t+A.uz*h,j.z+A.uz*t-A.ux*h,y],[j.x+A.ux*t-A.uz*h,j.z+A.uz*t+A.ux*h,y]);
    const k=K[a],Bn=arms[(a+1)%n];if(k&&k[2]<=A.trim+.01&&k[3]<=Bn.trim+.01)pts.push([k[0],k[1],(y+yA(Bn,Bn.trim))/2]);}
-  const b0=B.p.length/3;if(arms.every(A=>A.ln.gnd))DRP.push(B,b0,pts.length+1,.045,1);B.p.push(j.x,yc+.006,j.z);B.u.push(j.x/14,j.z/14);for(const q of pts){B.p.push(q[0],q[2]+.006,q[1]);B.u.push(q[0]/14,q[1]/14);}
+  const b0=B.p.length/3;if(arms.every(A=>A.ln.gnd)){DRP.push(B,b0,pts.length+1,.045,1);DRJ.set(DRP.length-5,[j.x,j.z]);}B.p.push(j.x,yc+.006,j.z);B.u.push(j.x/14,j.z/14);for(const q of pts){B.p.push(q[0],q[2]+.006,q[1]);B.u.push(q[0]/14,q[1]/14);}
   for(let k=0;k<pts.length;k++){const a=b0+1+k,b=b0+1+(k+1)%pts.length;const p1=pts[k],p2=pts[(k+1)%pts.length],cr=(p1[0]-j.x)*(p2[1]-j.z)-(p1[1]-j.z)*(p2[0]-j.x);if(cr<0)B.i.push(b0,a,b);else B.i.push(b0,b,a);}}
  function markings(run,hw,cls,ow,lanes){if(cls>1||hw<2.4)return;const y=p=>p[3]+.02;
   const L=lanes||(ow?(hw*2>6.5?2:1):(hw*2>=5.8?2:1)),lw=2*hw/L,line=(o,dash)=>ribbon(dash?MD:MS,run,.075,y,o,6,true);
@@ -840,12 +842,12 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
  {const MHc=(x,z)=>{let cf=(lon2fx(LO+x/ML)-tx)*G,rf2=(lat2fy(LA-z/MLAT)-ty)*G;if(cf<-1.5||rf2<-1.5||cf>G+1.5||rf2>G+1.5)return H(x,z);cf=Math.max(0,Math.min(G,cf));rf2=Math.max(0,Math.min(G,rf2));const c=Math.min(G-1,Math.floor(cf)),r=Math.min(G-1,Math.floor(rf2)),u=cf-c,v=rf2-r,W1=G+1,a=hg[r*W1+c],b=hg[r*W1+c+1],d=hg[(r+1)*W1+c],f=hg[(r+1)*W1+c+1];return u+v<=1?a+(b-a)*u+(d-a)*v:f+(d-f)*(1-u)+(b-f)*(1-v);};
   for(let i=0;i<DRP.length;i+=5){const P=DRP[i].p,b=DRP[i+1],n=DRP[i+2],o=DRP[i+3];const FX=(HMODEL&&!DBG.noField)?HMODEL.field:null,mark=v=>{let st=EXV.get(DRP[i]);if(!st)EXV.set(DRP[i],st=new Set());st.add(v);};
    /* M2/7: útfelület = max(végleges terep, magasságmodell) – küszöb nélkül, mindenhol folytonos, a csomópontban egyező */
-   if(DRP[i+4]===0){for(let v=b;v+1<b+n;v+=2){const cx=(P[v*3]+P[v*3+3])/2,cz=(P[v*3+2]+P[v*3+5])/2,t=MHs(cx,cz),m=FX?FX(cx,cz,1.5):-1e9,cc=FX?HMODEL.cutField(cx,cz,1.5):1e9,y=Math.min(Math.max(t,m),cc)+o;P[v*3+1]=y;P[v*3+4]=y;if(m>t+.02||cc<t-.02){mark(v);mark(v+1);}}
+   if(DRP[i+4]===0){for(let v=b;v+1<b+n;v+=2){const cx=(P[v*3]+P[v*3+3])/2,cz=(P[v*3+2]+P[v*3+5])/2,t=MHs(cx,cz),rec=FX?DRL.get(i):null,hm=rec&&rec.ln._hm,sq=hm?rec.s[(v-b)>>1]:0,m=hm?hm(sq):-1e9,cc=hm?hm.dn(sq):1e9,y=Math.min(Math.max(t,m),cc)+o;P[v*3+1]=y;P[v*3+4]=y;if(m>t+.02||cc<t-.02){mark(v);mark(v+1);}}
     /* oldalfal, ahol a felület több mint 0,3 m-rel a terep fölött fut */
     if(FX&&!DBG.noWall)for(let v=b;v+3<b+n;v+=2)for(const [e,o2] of [[v,v+1],[v+1,v]]){const a=e,c=e+2,ya=P[a*3+1],yc=P[c*3+1],ga=MHs(P[a*3],P[a*3+2]),gc=MHs(P[c*3],P[c*3+2]);if(ya-ga<.3||yc-gc<.3)continue;
      let nx=P[a*3]-P[o2*3],nz=P[a*3+2]-P[o2*3+2];const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
-     quad(BX,[P[a*3],ga-.2,P[a*3+2]],[P[c*3],gc-.2,P[c*3+2]],[P[c*3],yc,P[c*3+2]],[P[a*3],ya,P[a*3+2]],[nx,0,nz],[.62,.6,.57]);}}else{for(let v=b;v<b+n;v++){const t=MHs(P[v*3],P[v*3+2]),m=FX?FX(P[v*3],P[v*3+2],6):-1e9,cc=FX?HMODEL.cutField(P[v*3],P[v*3+2],6):1e9;P[v*3+1]=Math.min(Math.max(t,m),cc)+o;if(m>t+.02||cc<t-.02)mark(v);}}}// szalag: keresztben vízszintes (a középvonal magassága), így nincs átlós törés a négyszögekben
-  {const FX=(HMODEL&&!DBG.noField)?HMODEL.field:null,Y=(x,z)=>Math.min(Math.max(MHs(x,z),FX?FX(x,z,1.5):-1e9),FX?HMODEL.cutField(x,z,1.5):1e9)+.04;for(const k of RDR){rseg[k+2]=Y(rseg[k],rseg[k+1]);rseg[k+5]=Y(rseg[k+3],rseg[k+4]);}}
+     quad(BX,[P[a*3],ga-.2,P[a*3+2]],[P[c*3],gc-.2,P[c*3+2]],[P[c*3],yc,P[c*3+2]],[P[a*3],ya,P[a*3+2]],[nx,0,nz],[.62,.6,.57]);}}else{for(let v=b;v<b+n;v++){const jj=FX?DRJ.get(i):null,rj=jj?HMODEL.at(jj[0],jj[1],1.2):null,t=MHs(P[v*3],P[v*3+2]),m=rj?rj[0]:-1e9,cc=1e9;P[v*3+1]=Math.min(Math.max(t,m),cc)+o;if(m>t+.02||cc<t-.02)mark(v);}}}// szalag: keresztben vízszintes (a középvonal magassága), így nincs átlós törés a négyszögekben
+  {const FX=(HMODEL&&!DBG.noField)?HMODEL.field:null,Y=(x,z,hm,q)=>{const t=MHs(x,z);return(hm?Math.min(Math.max(t,hm(q)),hm.dn(q)):t)+.04;};for(const k of RDR){const r=FX?RDL.get(k):null,hm=r&&r[0]._hm;rseg[k+2]=Y(rseg[k],rseg[k+1],hm,r&&r[1]);rseg[k+5]=Y(rseg[k+3],rseg[k+4],hm,r&&r[2]);}}
   for(const k of TDR){tseg[k+2]=MHs(tseg[k],tseg[k+1])+.12;tseg[k+5]=MHs(tseg[k+3],tseg[k+4])+.12;}
 
   /* HÍDVÉG, ALAGÚTKAPU: ha rásimított út fut a szerkezet végébe és a szintek eltérnek, az út utolsó szakasza a szerkezet végétől fokozatosan (≈7%) áll vissza a terepre; a szakasz két szélén támfal (emelkedésnél a terep fölé, bevágásnál le a bevágásba), az autó ott a rámpán fut */
