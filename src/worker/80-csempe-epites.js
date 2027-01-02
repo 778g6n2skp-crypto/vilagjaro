@@ -566,8 +566,11 @@ async function build(tx,ty,g,rebuild){
  const offR=pr=>[.16,.14,.07][pr.class==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(pr.class)?0:1];
  /* hídvégek a kirajzolt hídvonalak végpontjaiból is (a profil csak az elágazások közti, a vonal közepét tartalmazó darabot fedi; a vonal valódi vége kimaradhat) – azon a magasságon, ahol a pálya ténylegesen véget ér */
  if(GMODE&&!DBG.noLnEnds){const seen=new Set(PENDS.map(e=>Math.round(e.x*4)+','+Math.round(e.z*4)));
-  for(const ln of lines){if(!bridgeOK(ln.pr)||!ln.R||isRailC(ln.pr.class)||ln.pr.class==='path'||ln.L.length<2)continue;let pf=null;try{pf=await bridgeProfileC(ln.tx,ln.ty,ln.E,ln.R,ln.pr,offOf(ln.pr));}catch(e){}if(!pf)continue;
-   const D=cum(ln.L);for(const [p,d] of [[ln.L[0],0],[ln.L[ln.L.length-1],D[D.length-1]]]){const k=Math.round(p[0]*4)+','+Math.round(p[1]*4);if(seen.has(k))continue;seen.add(k);PENDS.push({x:p[0],z:p[1],h:pf.at(pf.s0+(ln.o0||0)+d)});}}}
+  for(const ln of lines){if(!bridgeOK(ln.pr)||!ln.R||isRailC(ln.pr.class)||ln.pr.class==='path'||ln.L.length<2||ln.R.length!==ln.L.length)continue;
+   /* a vég magassága abból a profildarabból, amely azt a véget valóban lefedi (a vonal első/utolsó szakaszára kért profil) – a teljes vonal profilja a darabon kívül a saját végértékét adná */
+   for(const end of [0,1]){const n=ln.L.length,p=end?ln.L[n-1]:ln.L[0],k=Math.round(p[0]*4)+','+Math.round(p[1]*4);if(seen.has(k))continue;
+    const R2=end?ln.R.slice(n-2):ln.R.slice(0,2),sl=end?Math.hypot(ln.L[n-1][0]-ln.L[n-2][0],ln.L[n-1][1]-ln.L[n-2][1]):0;let pf=null;try{pf=await bridgeProfileC(ln.tx,ln.ty,ln.E,R2,ln.pr,offOf(ln.pr));}catch(e){}if(!pf)continue;
+    const sq=pf.s0+sl;if(sq<-1||sq>pf.L+1)continue;const hh=pf.at(sq);if(hh-HS(p[0],p[1])>(DBG.lnEndMax||6))continue;seen.add(k);PENDS.push({x:p[0],z:p[1],h:hh});}}}
  const HMOD=GMODE&&!DBG.noModel;let HMODEL=null;/* gráf módban alapértelmezett: modell + (átmenetileg) a hídvégi lánc – ez a legjobb mért beállítás (m51) */
  /* M2/6: gráf módban a rámpát a közös magasságmodell adja (hálózati távolság, csomópontonként egy érték) – a régi rampFor és a továbbterjesztés helyett */
  if(HMOD){const he=PENDS;
