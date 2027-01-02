@@ -161,6 +161,13 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
       - gyalogutak is kapják a csomóponti emelést (hídvég nem változott, Hongkong romlott);
       - közös csomóponti profil a szerkezetdarabokra (lánccal 7 → 14, Margit 0 → 7; Árpád nem változott – a 110 m nem ott csatlakozó darabból jön).
     - Következő: mérőeszközzel kideríteni, melyik forrás emeli az Árpád hídvégi utat 110 m-re (2 sikertelen próba után előbb felmérés).
+  - **2027-01-02, hibák sorban (m67):**
+    - A szerkezetvég rögzített pont a modellben; ütköző végek között harmonikus kiegyenlítés. Árpád: egy 46 m-re lévő felüljáró-vég (113 m) a híd végét 110 m-re emelte.
+    - Hídvég a kirajzolt hídvonal végéből is, a végét lefedő profildarabból. Az első változat a teljes vonal profiljából vette, ami a darabon kívül viadukt-közép magasságot adott (Tokió 21,9).
+    - Alagútprofil: a simítás nem húzhatja a kaput a ráfutó út alá.
+    - Eredmény: hídvég lánccal 6, lánc nélkül 38 → 33; Tokió lépcső5 10,6, max 2,76; Hongkong max 10,7.
+    - Elvetve: leszállási tűrés 3 m; bevágás 3 m-ig (Tokió 21).
+    - A betöltési idők ebben a körben minden helyen (Iowán is) 50–80%-kal nőttek ugyanarra a kódra – a gép lassabb; időt külön, üres gépen újramérni.
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.
