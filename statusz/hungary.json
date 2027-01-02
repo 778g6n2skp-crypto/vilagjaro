@@ -1,0 +1,10 @@
+{
+  "terulet": "hungary",
+  "masodperc": 31,
+  "bajt": 0,
+  "hf": "kihagyva",
+  "hf_kimenet": "token=van repo=Olcsikaaaa/vilagjaro-terkep",
+  "cors_range_fejlec": "",
+  "naplo": "Planetiler 0.12.0, Vilagjaro reszletek profile\nBuilding out/hungary.pmtiles\n\u001b[31mERROR Can't reach download.geofabrik.de (no network connection?). Try again later.\u001b[0m\n",
+  "ido": "2027-01-02T03:53:13Z"
+}
