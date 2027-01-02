@@ -564,6 +564,10 @@ async function build(tx,ty,g,rebuild){
  // rámpák előszámítása, majd a rámpába torkolló mellékutak is felemelkednek a csomópontig (egy szintben csatlakoznak)
  const roadL=lines.filter(l=>!isRailC(l.pr.class)&&!bridgeOK(l.pr)&&roadW(l.pr)>0&&l.pr.brunnel!=='tunnel'&&!/_construction$/.test(l.pr.class));
  const offR=pr=>[.16,.14,.07][pr.class==='path'?2:/^(motorway|trunk|primary|secondary|tertiary)$/.test(pr.class)?0:1];
+ /* hídvégek a kirajzolt hídvonalak végpontjaiból is (a profil csak az elágazások közti, a vonal közepét tartalmazó darabot fedi; a vonal valódi vége kimaradhat) – azon a magasságon, ahol a pálya ténylegesen véget ér */
+ if(GMODE&&!DBG.noLnEnds){const seen=new Set(PENDS.map(e=>Math.round(e.x*4)+','+Math.round(e.z*4)));
+  for(const ln of lines){if(!bridgeOK(ln.pr)||!ln.R||isRailC(ln.pr.class)||ln.pr.class==='path'||ln.L.length<2)continue;let pf=null;try{pf=await bridgeProfileC(ln.tx,ln.ty,ln.E,ln.R,ln.pr,offOf(ln.pr));}catch(e){}if(!pf)continue;
+   const D=cum(ln.L);for(const [p,d] of [[ln.L[0],0],[ln.L[ln.L.length-1],D[D.length-1]]]){const k=Math.round(p[0]*4)+','+Math.round(p[1]*4);if(seen.has(k))continue;seen.add(k);PENDS.push({x:p[0],z:p[1],h:pf.at(pf.s0+(ln.o0||0)+d)});}}}
  const HMOD=GMODE&&!DBG.noModel;let HMODEL=null;/* gráf módban alapértelmezett: modell + (átmenetileg) a hídvégi lánc – ez a legjobb mért beállítás (m51) */
  /* M2/6: gráf módban a rámpát a közös magasságmodell adja (hálózati távolság, csomópontonként egy érték) – a régi rampFor és a továbbterjesztés helyett */
  if(HMOD){const he=PENDS;
