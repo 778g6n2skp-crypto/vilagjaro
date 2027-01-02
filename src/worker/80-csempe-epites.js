@@ -650,13 +650,14 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
   for(const [ln,i] of j.arms){const P=ln.L,D=ln.jD;for(const dir of [-1,1]){if(i+dir<0||i+dir>=P.length)continue;let k=i+dir;while(k>0&&k<P.length-1&&Math.abs(D[k]-D[i])<4)k+=dir;
     let ux=P[k][0]-j.x,uz=P[k][1]-j.z;const ul=Math.hypot(ux,uz);if(ul<.1)continue;ux/=ul;uz/=ul;let av=dir>0?D[P.length-1]-D[i]:D[i];
     for(let m=i+dir;m>=0&&m<P.length;m+=dir){const jj=JN.get(jck(P[m]));if(jj&&jj.deg>=3&&jj!==j){av=Math.abs(D[m]-D[i])/2;break;}}
-    arms.push({ln,s:D[i],dir,ux,uz,hw:ln.jhw,av,trim:0,a:Math.atan2(uz,ux)});}}
+    let st=av;if(!DBG.noStr){const tol=Math.max(.25,.25*ln.jhw);for(let m=i+dir;m>=0&&m<P.length;m+=dir){const qx=P[m][0]-j.x,qz=P[m][1]-j.z,lat=Math.abs(qx*uz-qz*ux);if(lat>tol){const m0=m-dir,l0=Math.abs((P[m0][0]-j.x)*uz-(P[m0][1]-j.z)*ux),f=(tol-l0)/((lat-l0)||1);st=Math.abs(D[m0]-D[i])+f*Math.abs(D[m]-D[m0]);break;}}}/* az ág eddig egyenes: a betét széle (egyenes sugáron) eddig fedi az utat */
+    arms.push({ln,s:D[i],dir,ux,uz,hw:ln.jhw,av,st,trim:0,a:Math.atan2(uz,ux)});}}
   if(arms.length<3)continue;arms.sort((p,q)=>p.a-q.a);const n=arms.length,K=new Array(n).fill(null);
   for(let a=0;a<n;a++){const A=arms[a],B=arms[(a+1)%n];let da=B.a-A.a;if(da<=0)da+=2*Math.PI;if(da>Math.PI*.9)continue;
    const px=j.x-A.uz*A.hw,pz=j.z+A.ux*A.hw,qx=j.x+B.uz*B.hw,qz=j.z-B.ux*B.hw,det=A.ux*(-B.uz)+A.uz*B.ux;if(Math.abs(det)<1e-4)continue;
    const rx=qx-px,rz=qz-pz,t=(rx*(-B.uz)+rz*B.ux)/det,s2=(A.ux*rz-A.uz*rx)/det;if(t<-.5||s2<-.5)continue;const capT=Math.min(16,2.6*Math.max(A.hw,B.hw)+3);if(t>capT*1.6||s2>capT*1.6)continue;const tt=Math.min(Math.max(0,t),capT),ss=Math.min(Math.max(0,s2),capT);// hegyesszögű csomópontnál nincs óriás folt
    A.trim=Math.max(A.trim,tt+.5);B.trim=Math.max(B.trim,ss+.5);K[a]=[px+A.ux*tt,pz+A.uz*tt,tt,ss];}
-  for(const A of arms){A.trim=Math.min(A.trim,A.av*.9,25);if(A.trim<.4)A.trim=0;else A.ln.jt.push(A.dir>0?[A.s,A.s+A.trim]:[A.s-A.trim,A.s]);}
+  for(const A of arms){A.trim=Math.min(A.trim,A.av*.9,A.st,25);if(A.trim<.4)A.trim=0;else A.ln.jt.push(A.dir>0?[A.s,A.s+A.trim]:[A.s-A.trim,A.s]);}
   JPOL.push({j,arms,K});}
  for(const ln of lineOrder){CUR_LN=ln;const pr=ln.pr,c=pr.class,sub=pr.subclass;
   if(!ln.L.some(q=>inE(q[0],q[1],40))){let near=false;for(let i=1;i<ln.L.length&&!near;i++){const a2=ln.L[i-1],b2=ln.L[i];if(Math.max(a2[0],b2[0])>=cx0-40&&Math.min(a2[0],b2[0])<=cx1+40&&Math.max(a2[1],b2[1])>=cz0-40&&Math.min(a2[1],b2[1])<=cz1+40)near=true;}if(!near)continue;}
@@ -719,6 +720,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
   if(trimJ){const tot2=D[D.length-1];for(const [s0,s1] of keepIv(tot2,ln.jt,0)){const [P2,D2]=cutLine(P,D,s0,s1);if(P2.length<2)continue;runs(P2,D2,gnd0?-1:8,gnd0?3:6,run0=>splitR(run0,run=>{dr(gnd?.04:null,()=>ribbon(R[cls],run,hw,yAtR));dr(gnd?.065:null,()=>markings(run,hw,cls,ow,lanes));}));}
    if(walk)for(const [s0,s1] of keepIv(tot2,ln.jt,2.8)){const [P2,D2]=cutLine(P,D,s0,s1);if(P2.length<2)continue;runs(P2,D2,gnd0?-1:8,gnd0?3:6,run0=>splitR(run0,run=>{for(const q of run)q[3]=yAtR(q);const sw=swOf(run);dr(gnd?.055:null,()=>{if(sw[0])ribbon(SW,run,1.3,swY,-(hw+1.3),10,true);if(sw[1])ribbon(SW,run,1.3,swY,hw+1.3,10,true);});}));}}
   if(prof)decorBridge(prof,names[ni]||'',hw,tg?tg.t['bridge:structure']||'':'');}
+ if(DBG.lnAt){const [la0,lo0]=DBG.lnAt,px=(lo0-LO)*ML,pz=(LA-la0)*MLAT;PROF['jp_'+tx+','+ty]=JPOL.filter(J=>Math.hypot(J.j.x-px,J.j.z-pz)<25).map(J=>[+(J.j.x-px).toFixed(1),+(J.j.z-pz).toFixed(1),J.arms.map(A=>[A.ln.pr.class,A.ln.pr.brunnel||'',!!A.ln.yF,+A.trim.toFixed(1),+A.s.toFixed(1),A.dir])]);}
  for(const J of JPOL){const {j,arms,K}=J;if(!inC(j.x,j.z))continue;if(arms.some(A=>!A.ln.yF))continue;let cm=1;for(const A of arms)cm=Math.min(cm,A.ln.dCls??1);const B=R[cm],n=arms.length,pts=[];
   const yA=(A,t)=>A.ln.yF([j.x+A.ux*t,j.z+A.uz*t,A.s+A.dir*t]);let yc=0;for(const A of arms)yc+=yA(A,0);yc/=n;const JS=[arms.map(A=>[A.ln,A.s])];
   for(let a=0;a<n;a++){const A=arms[a],h=A.ln.dHw2||A.hw,t=A.trim,y=yA(A,t);pts.push([j.x+A.ux*t+A.uz*h,j.z+A.uz*t-A.ux*h,y],[j.x+A.ux*t-A.uz*h,j.z+A.uz*t+A.ux*h,y]);JS.push([[A.ln,A.s+A.dir*t]],[[A.ln,A.s+A.dir*t]]);

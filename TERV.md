@@ -168,6 +168,11 @@ Kész, ha egy órás szimulációban nincs ütközés, beragadás vagy szabályt
     - Eredmény: hídvég lánccal 6, lánc nélkül 38 → 33; Tokió lépcső5 10,6, max 2,76; Hongkong max 10,7.
     - Elvetve: leszállási tűrés 3 m; bevágás 3 m-ig (Tokió 21).
     - A betöltési idők ebben a körben minden helyen (Iowán is) 50–80%-kal nőttek ugyanarra a kódra – a gép lassabb; időt külön, üres gépen újramérni.
+  - **2027-01-02 délután, hibák sorban (m74):**
+    - Hiba: a csomóponti betét magasságát a modell „legmagasabb pont 1,2 m-en belül” lekérdezése adta, ami a szomszéd (felüljárós) vonal pontját is elkapta: 1,4 m-es lépcső a betét szélén. Most a csatlakozó ágak saját modelljéből, az ág ívhosszánál (középpont: az ágak átlaga). Tokió lépcső5 10,6 → 6,4, Mumbai 4,7 → 1,9 (max 1,55 → 0,59), Dubai 3,1 → 1,7, Hongkong 37,1 → 31,5.
+    - Hiba: hegyesszögű csomópontnál a betét az ágat akár 16,5 m-en vágta vissza, de a betét széle egyenes sugáron van; ívelő ágnál a kettő között lyuk maradt. A visszavágás most legfeljebb addig tart, amíg az ág egyenes (oldaleltérés < a félszélesség negyede). Tokió max 2,76 → 1,19 (élő 1,15), Nairobi lépcső5 1,8 → 1,5.
+    - Elvetve: gyalogút átveszi a modell magasságát a közös csomópontban (semmit nem változtatott); oldalirányú élek az egymásra lógó szalagok között (Hongkong max 20, Mumbai 4,5), csak párhuzamosak között is (Mumbai 1,9 → 2,5, Hongkong szakadék 21,5 → 24,7).
+    - Hongkong max 8,9 (élő 5,3): egy többszintű csomópontban két egyirányú pálya szalagja 2,5 m-re fekszik egymástól, és 0,7 m-rel eltér a magasságuk. Nyitott; a sávpontos felülettel (M3/1) jön rendbe, addig mérem.
   - **M2/7 (első változat):** útfelület = max(végleges terep, modellmező) a rásimításkor, küszöb nélkül; oldalfal, ahol 0,3 m-nél magasabb. Következő: a maradék hídvégi csomóponti eltérés (kb. 1 m), a szakadék (fal/töltés mindkét oldalon, rézsű), majd a lánc végleges kikapcsolása.
   - M2/7: döntés szakaszonként: a terepen fut vagy saját szinten (fal/töltés). A döntés csomópontonként egységes.
   - M2/8: a modell váltja ki a rampFor/ENDS, a v31-lánc, az EMB/SHQ útmagasság-részét; a terep a modellhez igazodik.

@@ -1,0 +1,8 @@
+Megyeri {"tjunc": 1, "tjw": [[1, -502, -47]], "nodes": 1442, "mismatch": 0, "worst": [], "bridgeSegs": 493, "deck": [103.2, 111.7]}
+Árpád {"tjunc": 1, "tjw": [[5.4, -180, -140]], "nodes": 6662, "mismatch": 0, "worst": [], "bridgeSegs": 506, "deck": [96.8, 113.1]}
+Margit {"tjunc": 1, "tjw": [[1.4, -353, -602]], "nodes": 9100, "mismatch": 0, "worst": [], "bridgeSegs": 635, "deck": [97.7, 114.2]}
+Lánchíd {"tjunc": 0, "tjw": [], "nodes": 9189, "mismatch": 1, "worst": [[0.38, -218, 67, 0, 3]], "bridgeSegs": 335, "deck": [98, 151.9]}
+Erzsébet {"tjunc": 4, "tjw": [[2, -555, -427], [-1, 175, 679], [1, 176, 679], [-0.7, 182, 674]], "nodes": 7924, "mismatch": 2, "worst": [[5.26, 205, -76, 2, 4], [0.69, 481, 466, 0, 3]], "bridgeSegs": 388, "deck": [97.8, 122.5]}
+Szabadság {"tjunc": 2, "tjw": [[8.1, -364, -596], [-8, -365, -597]], "nodes": 10065, "mismatch": 3, "worst": [[5.26, -246, -651, 2, 4], [0.92, 74, -58, 0, 3], [0.69, 30, -109, 0, 3]], "bridgeSegs": 287, "deck": [97.8, 112.1]}
+Petőfi {"tjunc": 0, "tjw": [], "nodes": 9664, "mismatch": 0, "worst": [], "bridgeSegs": 462, "deck": [97.3, 111.9]}
+Rákóczi {"tjunc": 0, "tjw": [], "nodes": 8488, "mismatch": 0, "worst": [], "bridgeSegs": 115, "deck": [97.5, 103.1]}
