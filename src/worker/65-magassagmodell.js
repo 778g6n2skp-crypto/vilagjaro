@@ -19,14 +19,18 @@ function heightModel(roadL,ends,terr,gOf,cuts){
    if(prev>=0&&prev!==v){const last=S.length>1?S[S.length-1][1]-S[S.length-2][1]:0;adj[prev].push([v,last,g]);adj[v].push([prev,last,g]);}prev=v;}
   per.push([l,S]);}
  /* források: a hídvég csomópontja (gráfban pontosan közös pont) */
- const R=new Float64Array(X.length).fill(-1e9),DS=new Float64Array(X.length).fill(1e9),heap=[],DMAX=200;/* hatótáv: a csempe hídlistájának sávján (≥260 m) belül, így minden csempe ugyanazokat a forrásokat látja */
+ const FIX=new Uint8Array(X.length),R=new Float64Array(X.length).fill(-1e9),DS=new Float64Array(X.length).fill(1e9),heap=[],DMAX=200;/* hatótáv: a csempe hídlistájának sávján (≥260 m) belül, így minden csempe ugyanazokat a forrásokat látja */
  const push=(v,h)=>{heap.push([h,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]>=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p;}};
  const pop=()=>{const top=heap[0],e=heap.pop();if(heap.length){heap[0]=e;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<heap.length&&heap[a][0]>heap[m][0])m=a;if(b<heap.length&&heap[b][0]>heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m;}}return top;};
  for(const e of ends){const i=key.get(NK(e.x,e.z));let v=i;
   if(v==null){let bd=.6;for(const [k,j] of key){const d=Math.hypot(X[j]-e.x,Z[j]-e.z);if(d<bd){bd=d;v=j;}}}
-  if(v==null||e.h-T[v]<.05)continue;if(e.h>R[v]){R[v]=e.h;DS[v]=0;push(v,e.h);}}
+  if(v==null||e.h-T[v]<.05)continue;if(!FIX[v]||e.h>R[v]){R[v]=FIX[v]?Math.max(R[v],e.h):e.h;DS[v]=0;FIX[v]=1;push(v,R[v]);}}
  while(heap.length){const [h,v]=pop();if(h<R[v])continue;if(h<T[v]-.05)continue;/* leszállt */
-  for(const [w,d,g] of adj[v]){const hw=h-g*d,dw=DS[v]+d;if(dw>DMAX)continue;if(hw>R[w]+1e-6){R[w]=hw;DS[w]=dw;if(hw>T[w]-.05)push(w,hw);}}}
+  for(const [w,d,g] of adj[v]){const hw=h-g*d,dw=DS[v]+d;if(dw>DMAX||FIX[w])continue;/* szerkezetvég rögzített: más forrás nem írja felül */if(hw>R[w]+1e-6){R[w]=hw;DS[w]=dw;if(hw>T[w]-.05)push(w,hw);}}}
+ /* ahol két rögzített vég között a lejtéskorlát nem teljesíthető (pl. 8 m 46 m-en), a köztes pontok egyenletes átmenetet kapnak (harmonikus kiegyenlítés) – ugrás helyett rövid, meredekebb szakasz */
+ if(!(typeof DBG!=='undefined'&&DBG.noHarm)){const act=[];for(let v=0;v<X.length;v++)if(!FIX[v]&&R[v]>-1e8&&R[v]>T[v]-.05)act.push(v);
+  for(let it=0;it<400;it++){let ch=0;for(const v of act){let gm=0,sw=0,sr=0;for(const [w,d] of adj[v]){if(R[w]<-1e8)continue;const gr=Math.abs(R[v]-R[w])/(d||1);if(gr>gm)gm=gr;sw+=1/(d||1);sr+=R[w]/(d||1);}
+   if(gm>.1&&sw>0){const nv=sr/sw;if(Math.abs(nv-R[v])>1e-3){R[v]=nv;ch++;}}}if(!ch)break;}}
  /* lefelé ugyanez: alagútkapuból a ráfutó hálózaton c(v) = min( h_kapu + g·d ), amíg a terep alatt van (bevágás) */
  const C=new Float64Array(X.length).fill(1e9),DC=new Float64Array(X.length).fill(1e9),hp=[];
  const push2=(v,h)=>{hp.push([-h,v]);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]>=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p;}};
