@@ -720,10 +720,10 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
    if(walk)for(const [s0,s1] of keepIv(tot2,ln.jt,2.8)){const [P2,D2]=cutLine(P,D,s0,s1);if(P2.length<2)continue;runs(P2,D2,gnd0?-1:8,gnd0?3:6,run0=>splitR(run0,run=>{for(const q of run)q[3]=yAtR(q);const sw=swOf(run);dr(gnd?.055:null,()=>{if(sw[0])ribbon(SW,run,1.3,swY,-(hw+1.3),10,true);if(sw[1])ribbon(SW,run,1.3,swY,hw+1.3,10,true);});}));}}
   if(prof)decorBridge(prof,names[ni]||'',hw,tg?tg.t['bridge:structure']||'':'');}
  for(const J of JPOL){const {j,arms,K}=J;if(!inC(j.x,j.z))continue;if(arms.some(A=>!A.ln.yF))continue;let cm=1;for(const A of arms)cm=Math.min(cm,A.ln.dCls??1);const B=R[cm],n=arms.length,pts=[];
-  const yA=(A,t)=>A.ln.yF([j.x+A.ux*t,j.z+A.uz*t,A.s+A.dir*t]);let yc=0;for(const A of arms)yc+=yA(A,0);yc/=n;
-  for(let a=0;a<n;a++){const A=arms[a],h=A.ln.dHw2||A.hw,t=A.trim,y=yA(A,t);pts.push([j.x+A.ux*t+A.uz*h,j.z+A.uz*t-A.ux*h,y],[j.x+A.ux*t-A.uz*h,j.z+A.uz*t+A.ux*h,y]);
-   const k=K[a],Bn=arms[(a+1)%n];if(k&&k[2]<=A.trim+.01&&k[3]<=Bn.trim+.01)pts.push([k[0],k[1],(y+yA(Bn,Bn.trim))/2]);}
-  const b0=B.p.length/3;if(arms.every(A=>A.ln.gnd)){DRP.push(B,b0,pts.length+1,.045,1);DRJ.set(DRP.length-5,[j.x,j.z]);}B.p.push(j.x,yc+.006,j.z);B.u.push(j.x/14,j.z/14);for(const q of pts){B.p.push(q[0],q[2]+.006,q[1]);B.u.push(q[0]/14,q[1]/14);}
+  const yA=(A,t)=>A.ln.yF([j.x+A.ux*t,j.z+A.uz*t,A.s+A.dir*t]);let yc=0;for(const A of arms)yc+=yA(A,0);yc/=n;const JS=[arms.map(A=>[A.ln,A.s])];
+  for(let a=0;a<n;a++){const A=arms[a],h=A.ln.dHw2||A.hw,t=A.trim,y=yA(A,t);pts.push([j.x+A.ux*t+A.uz*h,j.z+A.uz*t-A.ux*h,y],[j.x+A.ux*t-A.uz*h,j.z+A.uz*t+A.ux*h,y]);JS.push([[A.ln,A.s+A.dir*t]],[[A.ln,A.s+A.dir*t]]);
+   const k=K[a],Bn=arms[(a+1)%n];if(k&&k[2]<=A.trim+.01&&k[3]<=Bn.trim+.01){pts.push([k[0],k[1],(y+yA(Bn,Bn.trim))/2]);JS.push([[A.ln,A.s+A.dir*t],[Bn.ln,Bn.s+Bn.dir*Bn.trim]]);}}
+  const b0=B.p.length/3;if(arms.every(A=>A.ln.gnd)){DRP.push(B,b0,pts.length+1,.045,1);DRJ.set(DRP.length-5,JS);}B.p.push(j.x,yc+.006,j.z);B.u.push(j.x/14,j.z/14);for(const q of pts){B.p.push(q[0],q[2]+.006,q[1]);B.u.push(q[0]/14,q[1]/14);}
   for(let k=0;k<pts.length;k++){const a=b0+1+k,b=b0+1+(k+1)%pts.length;const p1=pts[k],p2=pts[(k+1)%pts.length],cr=(p1[0]-j.x)*(p2[1]-j.z)-(p1[1]-j.z)*(p2[0]-j.x);if(cr<0)B.i.push(b0,a,b);else B.i.push(b0,b,a);}}
  function markings(run,hw,cls,ow,lanes){if(cls>1||hw<2.4)return;const y=p=>p[3]+.02;
   const L=lanes||(ow?(hw*2>6.5?2:1):(hw*2>=5.8?2:1)),lw=2*hw/L,line=(o,dash)=>ribbon(dash?MD:MS,run,.075,y,o,6,true);
@@ -853,7 +853,7 @@ tm('mo_clp');  // vonalanként a csomópontok között: ha a két vég szintkül
     /* oldalfal, ahol a felület több mint 0,3 m-rel a terep fölött fut */
     if(FX&&!DBG.noWall)for(let v=b;v+3<b+n;v+=2)for(const [e,o2] of [[v,v+1],[v+1,v]]){const a=e,c=e+2,ya=P[a*3+1],yc=P[c*3+1],ga=MHs(P[a*3],P[a*3+2]),gc=MHs(P[c*3],P[c*3+2]);if(ya-ga<.3||yc-gc<.3)continue;
      let nx=P[a*3]-P[o2*3],nz=P[a*3+2]-P[o2*3+2];const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;
-     quad(BX,[P[a*3],ga-.2,P[a*3+2]],[P[c*3],gc-.2,P[c*3+2]],[P[c*3],yc,P[c*3+2]],[P[a*3],ya,P[a*3+2]],[nx,0,nz],[.62,.6,.57]);}}else{for(let v=b;v<b+n;v++){const jj=FX?DRJ.get(i):null,rj=jj?HMODEL.at(jj[0],jj[1],1.2):null,t=MHs(P[v*3],P[v*3+2]),m=rj?rj[0]:-1e9,cc=1e9;P[v*3+1]=Math.min(Math.max(t,m),cc)+o;if(m>t+.02||cc<t-.02)mark(v);}}}// szalag: keresztben vízszintes (a középvonal magassága), így nincs átlós törés a négyszögekben
+     quad(BX,[P[a*3],ga-.2,P[a*3+2]],[P[c*3],gc-.2,P[c*3+2]],[P[c*3],yc,P[c*3+2]],[P[a*3],ya,P[a*3+2]],[nx,0,nz],[.62,.6,.57]);}}else{for(let v=b;v<b+n;v++){const jj=FX?DRJ.get(i):null,L=jj?jj[v-b]:null,t=MHs(P[v*3],P[v*3+2]);let y=t;if(L){y=0;for(const [l2,sq] of L){const h=l2._hm;y+=h?Math.min(Math.max(t,h(sq)),h.dn(sq)):t;}y/=L.length;}P[v*3+1]=y+o;if(Math.abs(y-t)>.02)mark(v);}}}// szalag: keresztben vízszintes (a középvonal magassága), így nincs átlós törés a négyszögekben
   {const FX=(HMODEL&&!DBG.noField)?HMODEL.field:null,Y=(x,z,hm,q)=>{const t=MHs(x,z);return(hm?Math.min(Math.max(t,hm(q)),hm.dn(q)):t)+.04;};for(const k of RDR){const r=FX?RDL.get(k):null,hm=r&&r[0]._hm;rseg[k+2]=Y(rseg[k],rseg[k+1],hm,r&&r[1]);rseg[k+5]=Y(rseg[k+3],rseg[k+4],hm,r&&r[2]);}}
   for(const k of TDR){tseg[k+2]=MHs(tseg[k],tseg[k+1])+.12;tseg[k+5]=MHs(tseg[k+3],tseg[k+4])+.12;}
 

@@ -1,0 +1,1 @@
+Megyeri {"tjunc": 1, "tjw": [[1, -502, -47]], "nodes": 1442, "mismatch": 0, "worst": [], "bridgeSegs": 493, "deck": [103.2, 111.7]}
